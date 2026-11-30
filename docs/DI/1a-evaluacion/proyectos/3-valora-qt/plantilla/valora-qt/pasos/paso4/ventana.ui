@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VentanaPrincipal</class>
+ <widget class="QMainWindow" name="VentanaPrincipal">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>460</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>valora-qt</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QGroupBox" name="grpNueva">
+      <property name="title">
+       <string>Nueva valoración</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <layout class="QFormLayout" name="formNotas">
+         <item row="0" column="0">
+          <widget class="QLabel" name="lblDocente">
+           <property name="text">
+            <string>&amp;Docente:</string>
+           </property>
+           <property name="buddy">
+            <cstring>selDocente</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="SelectorNota" name="selDocente">
+           <property name="focusPolicy">
+            <enum>Qt::FocusPolicy::StrongFocus</enum>
+           </property>
+           <property name="accessibleName">
+            <string>Nota de docente</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="lblMateriales">
+           <property name="text">
+            <string>&amp;Materiales:</string>
+           </property>
+           <property name="buddy">
+            <cstring>selMateriales</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="SelectorNota" name="selMateriales">
+           <property name="focusPolicy">
+            <enum>Qt::FocusPolicy::StrongFocus</enum>
+           </property>
+           <property name="accessibleName">
+            <string>Nota de materiales</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="lblClases">
+           <property name="text">
+            <string>&amp;Clases:</string>
+           </property>
+           <property name="buddy">
+            <cstring>selClases</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="SelectorNota" name="selClases">
+           <property name="focusPolicy">
+            <enum>Qt::FocusPolicy::StrongFocus</enum>
+           </property>
+           <property name="accessibleName">
+            <string>Nota de clases</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <spacer name="espacioGuardar">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnGuardar">
+           <property name="autoDefault">
+            <bool>true</bool>
+           </property>
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="toolTip">
+            <string>Guarda la valoración (Ctrl+S). Se activa cuando las tres categorías tienen nota</string>
+           </property>
+           <property name="text">
+            <string>&amp;Guardar valoración</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="grpResumen">
+      <property name="title">
+       <string>Resumen</string>
+      </property>
+      <layout class="QGridLayout" name="gridResumen">
+       <item row="0" column="0">
+        <widget class="QLabel" name="lblTotal">
+         <property name="text">
+          <string>Aún no hay valoraciones</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="lblMediaDocente">
+         <property name="text">
+          <string>Docente: –</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="lblMediaMateriales">
+         <property name="text">
+          <string>Materiales: –</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="lblMediaClases">
+         <property name="text">
+          <string>Clases: –</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="lblGlobal">
+         <property name="styleSheet">
+          <string>font-weight: bold;</string>
+         </property>
+         <property name="text">
+          <string>Nota global: –</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuValora">
+    <property name="title">
+     <string>&amp;Valoración</string>
+    </property>
+    <addaction name="actionGuardar"/>
+    <addaction name="separator"/>
+    <addaction name="actionSalir"/>
+   </widget>
+   <addaction name="menuValora"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionGuardar">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="text">
+    <string>Guardar valoración</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
+  </action>
+  <action name="actionSalir">
+   <property name="text">
+    <string>Salir</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Q</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>SelectorNota</class>
+   <extends>QWidget</extends>
+   <header>selector_nota.h</header>
+  </customwidget>
+ </customwidgets>
+ <tabstops>
+  <tabstop>selDocente</tabstop>
+  <tabstop>selMateriales</tabstop>
+  <tabstop>selClases</tabstop>
+  <tabstop>btnGuardar</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

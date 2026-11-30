@@ -1,5 +1,4 @@
 # Publica la web del repositorio en GitHub Pages.
-# Explicación paso a paso: PUBLICACION.md (en la web, «Acerca de → Publicación con GitHub Actions»).
 
 name: Publicar web
 
@@ -31,8 +30,6 @@ jobs:
           python-version: "3.12"
       # Versiones fijas: la web publicada sale igual que la generada en local
       - run: pip install "mkdocs-material==9.8.0" "mkdocs==1.6.1"
-      # Copia el contenido del repo a docs/ y añade la portada y los estilos
-      - run: bash scripts/build-site.sh
       # Genera el HTML en site/. Con --strict, un enlace roto hace fallar la acción y no se publica nada
       - run: NO_MKDOCS_2_WARNING=1 mkdocs build --strict
       # Empaqueta site/ como artefacto para el trabajo siguiente

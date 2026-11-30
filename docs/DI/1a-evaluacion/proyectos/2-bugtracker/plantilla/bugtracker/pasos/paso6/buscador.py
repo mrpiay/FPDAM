@@ -1,0 +1,67 @@
+"""El componente Buscador: una etiqueta, una caja de texto y un botón «Limpiar»."""
+from PySide6.QtCore import Property, Signal
+from PySide6.QtWidgets import QHBoxLayout, QLabel, QLineEdit, QPushButton, QWidget
+
+
+class Buscador(QWidget):
+    """Campo de búsqueda reutilizable: etiqueta, caja de texto y botón «Limpiar».
+
+    Propiedad:
+        texto (str): el texto que se busca. Valor por defecto: "" (vacío).
+    Método:
+        limpiar(): borra el texto y devuelve el foco a la caja.
+    Señal:
+        busquedaCambiada(str): se emite cada vez que cambia el texto, con el texto nuevo.
+    """
+
+    # La señal propia se declara en la clase, no dentro de __init__: así Qt la convierte
+    # en una señal de verdad de cada Buscador, con su connect y su emit
+    busquedaCambiada = Signal(str)
+
+    def __init__(self, etiqueta="&Buscar:", parent=None):
+        super().__init__(parent)
+
+        # Composición: el componente está hecho de otros tres controles.
+        # Empiezan por _ porque son internos: quien usa el Buscador no los toca
+        self._etiqueta = QLabel(etiqueta)
+        self._caja = QLineEdit()
+        self._caja.setPlaceholderText("Escribe para filtrar")
+        # El nombre accesible sale de la etiqueta, sin & ni dos puntos («Buscar»): así contiene
+        # el texto que se ve, con cualquier etiqueta (WCAG 2.5.3, «Etiqueta en el nombre»)
+        self._caja.setAccessibleName(self._etiqueta.text().replace("&", "").rstrip(":"))
+        # El atajo de la etiqueta (Alt+B) lleva el foco a la caja
+        self._etiqueta.setBuddy(self._caja)
+        self._boton = QPushButton("Limpiar")
+        self._boton.setAccessibleName("Limpiar búsqueda")
+        self._boton.setToolTip("Borra el texto de búsqueda")
+
+        # Los tres en una fila. Sin márgenes: el layout de la ventana ya pone los suyos
+        capa = QHBoxLayout(self)
+        capa.setContentsMargins(0, 0, 0, 0)
+        capa.addWidget(self._etiqueta)
+        capa.addWidget(self._caja)
+        capa.addWidget(self._boton)
+
+        # Las conexiones internas: la caja avisa al Buscador, y el botón lo limpia
+        self._caja.textChanged.connect(self._al_cambiar_texto)
+        self._boton.clicked.connect(self.limpiar)
+
+    def _al_cambiar_texto(self, texto):
+        # El Buscador reenvía el cambio con su propia señal: fuera solo se conoce busquedaCambiada
+        self.busquedaCambiada.emit(texto)
+
+    def limpiar(self):
+        """Borra el texto y devuelve el foco a la caja."""
+        self._caja.clear()
+        self._caja.setFocus()
+
+    # La propiedad «texto»: se lee y se escribe como un atributo (buscador.texto = "Error"),
+    # pero por dentro llama a estos dos métodos
+    def _get_texto(self):
+        return self._caja.text()
+
+    def _set_texto(self, valor):
+        self._caja.setText(valor)
+
+    # notify dice qué señal avisa de que la propiedad ha cambiado
+    texto = Property(str, _get_texto, _set_texto, notify=busquedaCambiada)

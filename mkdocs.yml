@@ -1,20 +1,16 @@
-site_name: Programación didáctica DAM
-site_description: Programaciones, unidades y proyectos de los módulos MP0483, MP0485, MP0488 y MP0489 del CFGS DAM (Galicia), basados en el RD 405/2023.
+site_name: DAM · Apuntes, prácticas y proyectos
 site_url: https://mrpiay.github.io/FPDAM/
 repo_url: https://github.com/mrpiay/FPDAM
-repo_name: mrpiay/FPDAM
-edit_uri: ""
-# El contenido vive en la raíz del repo; scripts/build-site.sh lo copia a docs/ antes de compilar.
 docs_dir: docs
+use_directory_urls: true
 
+# Tema y estilos de FPDAM: rojo #c22622, gris oscuro #333333, pie propio y segunda barra
 theme:
   name: material
   custom_dir: web/overrides
   language: es
   icon:
     logo: material/school
-    repo: fontawesome/brands/github
-  favicon: assets/favicon.svg
   palette:
     scheme: default
     primary: custom
@@ -22,6 +18,8 @@ theme:
   features:
     - navigation.tabs
     - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.path
     - navigation.top
     - search.suggest
     - search.highlight
@@ -34,148 +32,260 @@ extra_css:
 
 extra_javascript:
   - assets/external-links.js
-  - assets/modulos.js
+  - assets/partes.js
+  - assets/subbarra.js
 
 plugins:
   - search:
       lang: es
 
 markdown_extensions:
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - tables
   - admonition
   - attr_list
   - md_in_html
   - toc:
       permalink: true
+      # Anclajes como los de GitHub (con tildes), que son los que usan los enlaces de los md
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences
+
+not_in_nav: |
+  /**/LEEME.md
+  /**/README-buscador.md
 
 nav:
-  - Inicio: index.md
-  - "1.º DAM":
-    - "MP0483 · Sistemas informáticos":
-      - Ficha del módulo: 1DAM/0483-sistemas-informaticos/README.md
-      - Programación didáctica: 1DAM/0483-sistemas-informaticos/programacion-didactica.md
-      - Currículo oficial (BOE): 1DAM/0483-sistemas-informaticos/curriculo-boe.md
-      - Unidades:
-        - "UD01 · Hardware y arquitectura de un sistema informático": 1DAM/0483-sistemas-informaticos/unidades/UD01-hardware-y-arquitectura/README.md
-        - "UD02 · Sistemas operativos, virtualización e instalación": 1DAM/0483-sistemas-informaticos/unidades/UD02-sistemas-operativos-y-virtualizacion/README.md
-        - "UD03 · Almacenamiento, sistemas de archivos y cifrado": 1DAM/0483-sistemas-informaticos/unidades/UD03-almacenamiento-y-sistemas-de-archivos/README.md
-        - "UD04 · Administración local: usuarios, permisos, procesos y servicios": 1DAM/0483-sistemas-informaticos/unidades/UD04-administracion-local-del-sistema/README.md
-        - "UD05 · Automatización, copias de seguridad y entorno de desarrollo": 1DAM/0483-sistemas-informaticos/unidades/UD05-automatizacion-copias-y-entorno-de-desarrollo/README.md
-        - "UD06 · Redes de ordenadores y direccionamiento IP": 1DAM/0483-sistemas-informaticos/unidades/UD06-redes-y-direccionamiento-ip/README.md
-        - "UD07 · Configuración, diagnóstico y seguridad de red en los sistemas operativos": 1DAM/0483-sistemas-informaticos/unidades/UD07-configuracion-y-diagnostico-de-red/README.md
-        - "UD08 · Recursos compartidos, servidores y dominios": 1DAM/0483-sistemas-informaticos/unidades/UD08-recursos-en-red-y-dominios/README.md
-        - "UD09 · Documentación técnica y aplicaciones de propósito general": 1DAM/0483-sistemas-informaticos/unidades/UD09-documentacion-y-aplicaciones-de-proposito-general/README.md
-      - Decisiones:
-        - Índice: 1DAM/0483-sistemas-informaticos/decisiones/README.md
-        - "DEC-SI-01 · Plataforma de virtualización": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-01-virtualizacion.md
-        - "DEC-SI-02 · Sistema operativo libre (distribución Linux)": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-02-distribucion-linux.md
-        - "DEC-SI-03 · Sistema propietario y servicio de dominio": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-03-windows-y-dominio.md
-        - "DEC-SI-04 · Simulación de redes": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-04-simulador-redes.md
-        - "DEC-SI-05 · Shells, *scripting* y planificación de tareas": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-05-shell-scripting.md
-        - "DEC-SI-06 · Copias de seguridad y cifrado": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-06-copias-de-seguridad.md
-        - "DEC-SI-07 · Herramientas colaborativas y de documentación": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-07-herramientas-colaborativas-y-documentacion.md
-        - "DEC-SI-08 · Contenidos añadidos no nombrados en los contenidos básicos": 1DAM/0483-sistemas-informaticos/decisiones/DEC-SI-08-contenidos-adicionales.md
-    - "MP0485 · Programación":
-      - Ficha del módulo: 1DAM/0485-programacion/README.md
-      - Programación didáctica: 1DAM/0485-programacion/programacion-didactica.md
-      - Currículo oficial (BOE): 1DAM/0485-programacion/curriculo-boe.md
-      - Unidades:
-        - "UD01 · Estructura de un programa, entorno y elementos del lenguaje": 1DAM/0485-programacion/unidades/UD01-estructura-programa/README.md
-        - "UD02 · Utilización de objetos y clases predefinidas": 1DAM/0485-programacion/unidades/UD02-objetos-clases-predefinidas/README.md
-        - "UD03 · Estructuras de control, excepciones, aserciones y depuración": 1DAM/0485-programacion/unidades/UD03-estructuras-control-excepciones/README.md
-        - "UD04 · Desarrollo de clases": 1DAM/0485-programacion/unidades/UD04-desarrollo-clases/README.md
-        - "UD05 · Arrays, cadenas y expresiones regulares": 1DAM/0485-programacion/unidades/UD05-arrays-cadenas-regex/README.md
-        - "UD06 · Herencia, polimorfismo, interfaces y composición": 1DAM/0485-programacion/unidades/UD06-herencia-interfaces/README.md
-        - "UD07 · Colecciones, genéricos y operaciones agregadas": 1DAM/0485-programacion/unidades/UD07-colecciones-genericos-streams/README.md
-        - "UD08 · Entrada/salida, ficheros y documentos JSON/XML": 1DAM/0485-programacion/unidades/UD08-entrada-salida-ficheros/README.md
-        - "UD09 · Interfaces gráficas con JavaFX y eventos": 1DAM/0485-programacion/unidades/UD09-interfaces-graficas-javafx/README.md
-        - "UD10 · Acceso a bases de datos relacionales con JDBC": 1DAM/0485-programacion/unidades/UD10-bases-datos-jdbc/README.md
-        - "UD11 · Bases de datos orientadas a objetos (ObjectDB / JPA)": 1DAM/0485-programacion/unidades/UD11-bases-datos-objetos/README.md
-      - Decisiones:
-        - Índice: 1DAM/0485-programacion/decisiones/README.md
-        - "DEC-PROG-01 · Lenguaje de programación": 1DAM/0485-programacion/decisiones/DEC-PROG-01-lenguaje.md
-        - "DEC-PROG-02 · Entorno integrado de desarrollo": 1DAM/0485-programacion/decisiones/DEC-PROG-02-ide.md
-        - "DEC-PROG-03 · Librería de interfaces gráficas": 1DAM/0485-programacion/decisiones/DEC-PROG-03-gui.md
-        - "DEC-PROG-04 · Base de datos orientada a objetos": 1DAM/0485-programacion/decisiones/DEC-PROG-04-bd-orientada-objetos.md
-        - "DEC-PROG-05 · Acceso a bases de datos relacionales": 1DAM/0485-programacion/decisiones/DEC-PROG-05-acceso-bd.md
-        - "DEC-PROG-06 · Control de versiones, construcción y flujo de trabajo": 1DAM/0485-programacion/decisiones/DEC-PROG-06-control-versiones-y-flujo.md
-        - "DEC-PROG-07 · Formatos y librerías de intercambio de datos": 1DAM/0485-programacion/decisiones/DEC-PROG-07-formato-intercambio-datos.md
-        - "DEC-PROG-08 · Pruebas automatizadas": 1DAM/0485-programacion/decisiones/DEC-PROG-08-pruebas.md
-  - "2.º DAM":
-    - "MP0488 · Desarrollo de interfaces":
-      - Ficha del módulo: 2DAM/0488-desarrollo-de-interfaces/README.md
-      - Programación didáctica: 2DAM/0488-desarrollo-de-interfaces/programacion-didactica.md
-      - Currículo oficial (BOE): 2DAM/0488-desarrollo-de-interfaces/curriculo-boe.md
-      - Unidades:
-        - "UD01 · Interfaces gráficas con JavaFX, FXML y Scene Builder": 2DAM/0488-desarrollo-de-interfaces/unidades/UD01-javafx-fxml-scene-builder/README.md
-        - "UD02 · Diseño de interfaces: usabilidad, accesibilidad, wireframes y mockups": 2DAM/0488-desarrollo-de-interfaces/unidades/UD02-usabilidad-accesibilidad/README.md
-        - "UD03 · Eventos, enlace a datos y arquitectura MVVM": 2DAM/0488-desarrollo-de-interfaces/unidades/UD03-eventos-enlace-datos/README.md
-        - "UD04 · Componentes visuales propios": 2DAM/0488-desarrollo-de-interfaces/unidades/UD04-componentes-visuales/README.md
-        - "UD05 · Informes con JasperReports": 2DAM/0488-desarrollo-de-interfaces/unidades/UD05-informes/README.md
-        - "UD06 · Interfaces naturales de usuario": 2DAM/0488-desarrollo-de-interfaces/unidades/UD06-interfaces-naturales/README.md
-        - "UD07 · Documentación de aplicaciones y sistemas de ayuda": 2DAM/0488-desarrollo-de-interfaces/unidades/UD07-documentacion-ayudas/README.md
-        - "UD08 · Distribución de aplicaciones": 2DAM/0488-desarrollo-de-interfaces/unidades/UD08-distribucion/README.md
-        - "UD09 · Pruebas de aplicaciones": 2DAM/0488-desarrollo-de-interfaces/unidades/UD09-pruebas/README.md
-      - Decisiones:
-        - Índice: 2DAM/0488-desarrollo-de-interfaces/decisiones/README.md
-        - "DEC-DI-01 · Framework de interfaces gráficas de escritorio": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-01-framework-gui.md
-        - "DEC-DI-02 · Herramienta de wireframes, mockups y prototipos": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-02-herramienta-prototipado.md
-        - "DEC-DI-03 · Tecnologías para interfaces naturales (RA2)": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-03-interfaces-naturales.md
-        - "DEC-DI-04 · Herramienta y librería de informes": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-04-informes.md
-        - "DEC-DI-05 · Sistema de ayuda y documentación": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-05-documentacion-y-ayuda.md
-        - "DEC-DI-06 · Empaquetado, instaladores, firma y distribución": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-06-empaquetado-y-distribucion.md
-        - "DEC-DI-07 · Herramientas de pruebas": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-07-pruebas.md
-        - "DEC-DI-08 · Contenidos añadidos fuera de los contenidos básicos": 2DAM/0488-desarrollo-de-interfaces/decisiones/DEC-DI-08-contenidos-anadidos.md
-    - "MP0489 · PMDM":
-      - Ficha del módulo: 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/README.md
-      - Programación didáctica: 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/programacion-didactica.md
-      - Currículo oficial (BOE): 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/curriculo-boe.md
-      - Unidades:
-        - "UD01 · Tecnologías móviles y entorno de desarrollo": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD01-tecnologias-y-entorno-movil/README.md
-        - "UD02 · Kotlin y estructura de una app Android": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD02-kotlin-y-estructura-de-una-app/README.md
-        - "UD03 · Interfaces de usuario con Jetpack Compose": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD03-interfaces-con-compose/README.md
-        - "UD04 · Arquitectura, navegación y persistencia": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD04-arquitectura-navegacion-persistencia/README.md
-        - "UD05 · Conectividad, servicios web, permisos y segundo plano": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD05-conectividad-servicios-web-segundo-plano/README.md
-        - "UD06 · Sensores, localización, mapas, pruebas y despliegue": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD06-sensores-localizacion-despliegue/README.md
-        - "UD07 · Programación multimedia": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD07-multimedia/README.md
-        - "UD08 · Análisis de motores de juegos: Godot 4 y Unity 6": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD08-motores-de-juegos/README.md
-        - "UD09 · Desarrollo de un juego 2D con Godot 4": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD09-juego-2d-godot/README.md
-        - "UD10 · Desarrollo de un juego 3D con Unity 6": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/unidades/UD10-juego-3d-unity/README.md
-      - Decisiones:
-        - Índice: 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/README.md
-        - "DEC-PMDM-01 · Plataforma y lenguaje para apps móviles": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-01-plataforma-y-lenguaje.md
-        - "DEC-PMDM-02 · Kit de interfaz de usuario": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-02-ui-toolkit.md
-        - "DEC-PMDM-03 · Persistencia de datos": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-03-persistencia.md
-        - "DEC-PMDM-04 · Red, servicios web, segundo plano y conectividad inalámbrica": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-04-red-y-servicios-web.md
-        - "DEC-PMDM-05 · Librerías multimedia": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-05-multimedia.md
-        - "DEC-PMDM-06 · Motor para el juego 2D": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-06-motor-2d.md
-        - "DEC-PMDM-07 · Motor para el juego 3D": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-07-motor-3d.md
-        - "DEC-PMDM-08 · Empaquetado y distribución": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-08-distribucion.md
-        - "DEC-PMDM-09 · Contenidos añadidos fuera de los contenidos básicos": 2DAM/0489-programacion-multimedia-y-dispositivos-moviles/decisiones/DEC-PMDM-09-contenidos-anadidos.md
-  - Normativa: normativa/README.md
-  - Plantillas:
-    - Criterios de decisión: plantillas/criterios-de-decision.md
-    - Plantilla de decisión: plantillas/decision.md
-    - Plantilla de unidad: plantillas/unidad-didactica.md
-  - FP·onboard:
-    - Presentación: fponboard/README.md
-    - Implantación en un centro: fponboard/implantacion.md
-    - Matriz de Capacidad: fponboard/matriz-de-capacidad.md
-    - Flujo de trabajo: fponboard/flujo-de-trabajo.md
-  - Acerca de:
-    - Sobre esta web: SOBRE-ESTA-WEB.md
-    - Publicación con GitHub Actions: PUBLICACION.md
-    - Hoja de ruta: ROADMAP.md
+  - "Inicio": index.md
+  - "1º DAM":
+    - "SI · Sistemas informáticos":
+      - SI/index.md
+      - "1ª evaluación":
+        - SI/1a-evaluacion/README.md
+        - "UD1 · Sistemas informáticos: hardware y software":
+          - SI/1a-evaluacion/UD1-hardware-y-software/README.md
+          - "Prácticas guiadas":
+            - "Hardware y software del equipo": SI/1a-evaluacion/UD1-hardware-y-software/practicas/01-hardware-y-software-del-equipo.md
+            - "Sistemas de numeración": SI/1a-evaluacion/UD1-hardware-y-software/practicas/02-sistemas-de-numeracion.md
+            - "Mi equipo por dentro": SI/1a-evaluacion/UD1-hardware-y-software/practicas/03-mi-equipo-por-dentro.md
+            - "Montaje y puesta en marcha": SI/1a-evaluacion/UD1-hardware-y-software/practicas/04-montaje-y-puesta-en-marcha.md
+          - "Apuntes":
+            - "Sistemas informáticos: hardware y software": SI/1a-evaluacion/UD1-hardware-y-software/apuntes.md
+            - "El equipo por dentro": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-el-equipo-por-dentro.md
+            - "Sistemas de numeración y unidades de información": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-sistemas-de-numeracion.md
+            - "Ampliación: las tarjetas de red con una máquina virtual": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-tarjetas-de-red.md
+        - "UD2 · Sistemas operativos: instalación":
+          - SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/README.md
+          - "Prácticas guiadas":
+            - "Ubuntu, WSL, Java y VS Code": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/01-ubuntu-wsl-java-y-vscode.md
+            - "Ubuntu Server en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/02-ubuntu-server-en-una-maquina-virtual.md
+            - "Los sistemas operativos del equipo": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/03-los-sistemas-operativos-del-equipo.md
+            - "El arranque por dentro": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/04-el-arranque-por-dentro.md
+            - "Mini servidor web": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/05-mini-servidor-web.md
+            - "Windows en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/practicas/06-windows-en-una-maquina-virtual.md
+          - "Apuntes":
+            - "Sistemas operativos: instalación": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/apuntes.md
+            - "Instalar Windows en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/apuntes-instalar-windows.md
+        - "UD3 · Linux: introducción a la terminal":
+          - SI/1a-evaluacion/UD3-linux-introduccion/README.md
+          - "Prácticas guiadas":
+            - "Gestión de archivos en el terminal": SI/1a-evaluacion/UD3-linux-introduccion/practicas/01-gestion-de-archivos-en-la-terminal.md
+          - "Apuntes":
+            - "Linux: el terminal": SI/1a-evaluacion/UD3-linux-introduccion/apuntes.md
+            - "Gestión de archivos en Linux": SI/1a-evaluacion/UD3-linux-introduccion/apuntes-gestion-de-archivos.md
+        - "Proyectos":
+          - "Proyecto · Dos sistemas en la misma máquina: el arranque dual": SI/1a-evaluacion/proyectos/proyecto-arranque-dual/guia.md
+        - "Cuestionarios":
+          - "C1 · UD1 · Hardware y software":
+            - "Preguntas": SI/1a-evaluacion/cuestionarios/C1.md
+            - "Soluciones": SI/1a-evaluacion/cuestionarios/C1-solucion.md
+          - "C2 · UD2 · Sistemas operativos e instalación":
+            - "Preguntas": SI/1a-evaluacion/cuestionarios/C2.md
+            - "Soluciones": SI/1a-evaluacion/cuestionarios/C2-solucion.md
+        - "Repaso":
+          - "Repaso · banco de preguntas": SI/1a-evaluacion/repaso/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": SI/1a-evaluacion/repaso/banco-preguntas-solucion.md
+          - "Repaso · simulacro del P1": SI/1a-evaluacion/repaso/simulacro-P1.md
+          - "Repaso · simulacro del P2": SI/1a-evaluacion/repaso/simulacro-P2.md
+      - "Currículo oficial": SI/curriculo-oficial.md
+    - "PROG · Programación":
+      - PROG/index.md
+      - "1ª evaluación":
+        - PROG/1a-evaluacion/README.md
+        - "UD1 · Fundamentos de Java":
+          - PROG/1a-evaluacion/UD1-fundamentos-de-java/README.md
+          - "Programas guiados":
+            - "Paquetes, carpetas y compilación en la terminal": PROG/1a-evaluacion/UD1-fundamentos-de-java/programas/01-paquetes-y-compilacion.md
+            - "Tipos, operadores y consola": PROG/1a-evaluacion/UD1-fundamentos-de-java/programas/02-tipos-operadores-y-consola.md
+            - "Conversiones y formatos": PROG/1a-evaluacion/UD1-fundamentos-de-java/programas/03-conversiones-y-formatos.md
+          - "Apuntes":
+            - "Fundamentos de Java": PROG/1a-evaluacion/UD1-fundamentos-de-java/apuntes.md
+            - "Ejemplos · Paquetes, carpetas y compilación": PROG/1a-evaluacion/UD1-fundamentos-de-java/apuntes-paquetes-y-compilacion.md
+        - "UD2 · Control de flujo y excepciones":
+          - PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/README.md
+          - "Programas guiados":
+            - "Decidir con if y switch": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/programas/01-seleccion.md
+            - "Repetir: bucles y saltos": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/programas/02-bucles-y-saltos.md
+            - "Excepciones y pruebas": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/programas/03-excepciones-y-pruebas.md
+          - "Apuntes":
+            - "Control de flujo y excepciones": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/apuntes.md
+        - "UD3 · Funciones":
+          - PROG/1a-evaluacion/UD3-funciones/README.md
+          - "Programas guiados":
+            - "Métodos": PROG/1a-evaluacion/UD3-funciones/programas/01-metodos.md
+            - "Sobrecarga y recursividad": PROG/1a-evaluacion/UD3-funciones/programas/02-sobrecarga-y-recursividad.md
+          - "Apuntes":
+            - "Funciones": PROG/1a-evaluacion/UD3-funciones/apuntes.md
+        - "UD4 · Arrays, cadenas y regex":
+          - PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/README.md
+          - "Programas guiados":
+            - "Arrays: las ausencias de la semana": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/programas/01-arrays-ausencias.md
+            - "Matrices: crear, recorrer y sumar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/programas/02-matrices.md
+            - "Cadenas y caracteres": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/programas/03-cadenas-y-caracteres.md
+            - "Ordenar y buscar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/programas/04-ordenar-y-buscar.md
+            - "Expresiones regulares: comprobar y limpiar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/programas/05-expresiones-regulares.md
+          - "Apuntes":
+            - "Arrays y cadenas": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/apuntes.md
+            - "Expresiones regulares": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/apuntes-expresiones-regulares.md
+        - "Proyectos":
+          - "Proyecto 1 · cafeteria": PROG/1a-evaluacion/proyectos/proyecto-1-menu-y-calculos/guia.md
+          - "Proyecto 2 · valora-java": PROG/1a-evaluacion/proyectos/proyecto-2-valora-java/guia.md
+        - "Cuestionarios":
+          - "C1 · UD1 · Fundamentos de Java":
+            - "Preguntas": PROG/1a-evaluacion/cuestionarios/C1.md
+            - "Soluciones": PROG/1a-evaluacion/cuestionarios/C1-solucion.md
+          - "C2 · UD2 · Control de flujo y excepciones":
+            - "Preguntas": PROG/1a-evaluacion/cuestionarios/C2.md
+            - "Soluciones": PROG/1a-evaluacion/cuestionarios/C2-solucion.md
+          - "C3 · UD3 · Funciones":
+            - "Preguntas": PROG/1a-evaluacion/cuestionarios/C3.md
+            - "Soluciones": PROG/1a-evaluacion/cuestionarios/C3-solucion.md
+          - "C4 · UD4 · Arrays, cadenas y regex":
+            - "Preguntas": PROG/1a-evaluacion/cuestionarios/C4.md
+            - "Soluciones": PROG/1a-evaluacion/cuestionarios/C4-solucion.md
+        - "Repaso":
+          - "Repaso · banco de preguntas": PROG/1a-evaluacion/repaso/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": PROG/1a-evaluacion/repaso/banco-preguntas-solucion.md
+          - "Repaso · simulacro del P1": PROG/1a-evaluacion/repaso/simulacro-P1.md
+          - "Repaso · simulacro del P2": PROG/1a-evaluacion/repaso/simulacro-P2.md
+      - "Currículo oficial": PROG/curriculo-oficial.md
+  - "2º DAM":
+    - "DI · Desarrollo de interfaces":
+      - DI/index.md
+      - "1ª evaluación":
+        - DI/1a-evaluacion/README.md
+        - "UD1 · Diseño de interfaces, experiencia de usuario y accesibilidad":
+          - DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/README.md
+          - "Apuntes":
+            - "Diseño de interfaces, usabilidad y accesibilidad": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/apuntes.md
+            - "Prototipos y auditoría de accesibilidad": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/apuntes-prototipos-y-auditoria.md
+        - "UD2 · Desarrollo de interfaces gráficas con PySide6 y Qt Designer":
+          - DI/1a-evaluacion/UD2-pyside6-y-qt-designer/README.md
+          - "Apuntes":
+            - "Interfaces gráficas con PySide6 y Qt Designer": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md
+            - "UD2 y UD3 · Ampliación: contar con SQL y el componente en Qt Designer": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes-ampliacion.md
+        - "UD3 · Creación de componentes visuales reutilizables":
+          - DI/1a-evaluacion/UD3-componentes-reutilizables/README.md
+          - "Apuntes":
+            - "Componentes visuales reutilizables": DI/1a-evaluacion/UD3-componentes-reutilizables/apuntes.md
+        - "UD4 · Interfaces naturales y multimodales":
+          - DI/1a-evaluacion/UD4-interfaces-naturales/README.md
+          - "Apuntes":
+            - "Interfaces naturales": DI/1a-evaluacion/UD4-interfaces-naturales/apuntes.md
+            - "Reconocer, diseñar y probar una interfaz natural": DI/1a-evaluacion/UD4-interfaces-naturales/apuntes-reconocer-disenar-y-probar.md
+        - "Proyectos":
+          - "Proyecto 1 · listareas": DI/1a-evaluacion/proyectos/1-listareas/guia.md
+          - "Proyecto 2 · bugtracker": DI/1a-evaluacion/proyectos/2-bugtracker/guia.md
+          - "Proyecto 3 · valora-qt": DI/1a-evaluacion/proyectos/3-valora-qt/guia.md
+        - "Cuestionarios":
+          - "C1 · UD1 · Diseño de interfaces, experiencia de usuario y accesibilidad":
+            - "Preguntas": DI/1a-evaluacion/cuestionarios/C1.md
+            - "Soluciones": DI/1a-evaluacion/cuestionarios/C1-solucion.md
+          - "C2 · UD2 · PySide6 y Qt Designer":
+            - "Preguntas": DI/1a-evaluacion/cuestionarios/C2.md
+            - "Soluciones": DI/1a-evaluacion/cuestionarios/C2-solucion.md
+          - "C3 · UD3 · Componentes visuales reutilizables":
+            - "Preguntas": DI/1a-evaluacion/cuestionarios/C3.md
+            - "Soluciones": DI/1a-evaluacion/cuestionarios/C3-solucion.md
+          - "C4 · UD4 · Interfaces naturales y multimodales":
+            - "Preguntas": DI/1a-evaluacion/cuestionarios/C4.md
+            - "Soluciones": DI/1a-evaluacion/cuestionarios/C4-solucion.md
+        - "Repaso":
+          - "Repaso · banco de preguntas": DI/1a-evaluacion/repaso/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": DI/1a-evaluacion/repaso/banco-preguntas-solucion.md
+          - "Repaso · simulacro del P1": DI/1a-evaluacion/repaso/simulacro-P1.md
+          - "Repaso · simulacro del P2": DI/1a-evaluacion/repaso/simulacro-P2.md
+          - "Repaso · simulacro del P3": DI/1a-evaluacion/repaso/simulacro-P3.md
+      - "Currículo oficial": DI/curriculo-oficial.md
+    - "PMDM · Programación multimedia y dispositivos móviles":
+      - PMDM/index.md
+      - "1ª evaluación":
+        - PMDM/1a-evaluacion/README.md
+        - "UD1 · Tecnologías y entornos de desarrollo para dispositivos móviles":
+          - PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/README.md
+          - "Miniapps":
+            - "hola": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/miniapps/01-hola.md
+          - "Apuntes":
+            - "Tecnologías y entornos de desarrollo": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/apuntes.md
+        - "UD2 · Desarrollo de aplicaciones móviles e interfaces de usuario":
+          - PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/README.md
+          - "Miniapps":
+            - "estrellas": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/miniapps/01-estrellas.md
+            - "giro": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/miniapps/02-giro.md
+            - "formulario": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/miniapps/03-formulario.md
+            - "navegacion": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/miniapps/04-navegacion.md
+            - "tableta": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/miniapps/05-tableta.md
+          - "Apuntes":
+            - "Aplicaciones móviles e interfaces de usuario": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md
+        - "UD3 · Persistencia, conectividad y servicios del dispositivo móvil":
+          - PMDM/1a-evaluacion/UD3-persistencia-y-servicios/README.md
+          - "Miniapps":
+            - "almacen": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/01-almacen.md
+            - "ajustes": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/02-ajustes.md
+            - "descarga": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/03-descarga.md
+            - "sensores": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/04-sensores.md
+            - "ubicacion": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/05-ubicacion.md
+            - "aviso": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/miniapps/06-aviso.md
+          - "Apuntes":
+            - "Persistencia, conectividad y servicios del dispositivo móvil": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md
+        - "UD4 · Desarrollo de aplicaciones multimedia":
+          - PMDM/1a-evaluacion/UD4-multimedia/README.md
+          - "Miniapps":
+            - "sonido": PMDM/1a-evaluacion/UD4-multimedia/miniapps/01-sonido.md
+            - "animacion": PMDM/1a-evaluacion/UD4-multimedia/miniapps/02-animacion.md
+            - "camara": PMDM/1a-evaluacion/UD4-multimedia/miniapps/03-camara.md
+            - "video": PMDM/1a-evaluacion/UD4-multimedia/miniapps/04-video.md
+          - "Apuntes":
+            - "Desarrollo de aplicaciones multimedia": PMDM/1a-evaluacion/UD4-multimedia/apuntes.md
+        - "Proyectos":
+          - "Proyecto 1 · valora": PMDM/1a-evaluacion/proyectos/1-valora/guia.md
+          - "Proyecto 2 · valora": PMDM/1a-evaluacion/proyectos/2-valora/guia.md
+          - "Proyecto 3 · valora": PMDM/1a-evaluacion/proyectos/3-valora/guia.md
+        - "Cuestionarios":
+          - "C1 · UD1 · Tecnologías y entornos de desarrollo":
+            - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C1.md
+            - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C1-solucion.md
+          - "C2 · UD2 · Aplicaciones móviles e interfaces de usuario":
+            - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C2.md
+            - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C2-solucion.md
+          - "C3 · UD3 · Persistencia, conectividad y servicios del dispositivo móvil":
+            - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C3.md
+            - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C3-solucion.md
+          - "C4 · UD4 · Desarrollo de aplicaciones multimedia":
+            - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C4.md
+            - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C4-solucion.md
+        - "Repaso":
+          - "Repaso · banco de preguntas": PMDM/1a-evaluacion/repaso/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": PMDM/1a-evaluacion/repaso/banco-preguntas-solucion.md
+          - "Repaso · simulacro del P1": PMDM/1a-evaluacion/repaso/simulacro-P1.md
+          - "Repaso · simulacro del P2": PMDM/1a-evaluacion/repaso/simulacro-P2.md
+          - "Repaso · simulacro del P3": PMDM/1a-evaluacion/repaso/simulacro-P3.md
+      - "Currículo oficial": PMDM/curriculo-oficial.md
+  - "Libros": libros.md
