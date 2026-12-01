@@ -58,14 +58,14 @@ La **nota global** es una media ponderada: la media de cada categoría por su pe
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ GESTOS          gestos.py         la cámara y el modelo       │  pasos 6 y 7
+│ GESTOS          gestos.py         la cámara y el modelo      │  pasos 6 y 7
 └──────────────────────────────┬───────────────────────────────┘
                                │ gestoDetectado("Thumb_Up")
 ┌──────────────────────────────▼───────────────────────────────┐
 │ INTERFAZ  ventana.ui → ui_ventana.py   el diseño (Designer)  │  pasos 4, 5 y 8
 │           ventana.py                   recoge lo pulsado     │
 │           dialogo_pesos.py             pide los pesos        │
-│           ventana_gestos.py            la ventana, con gestos│
+│           ventana_gestos.py            la ventana con gestos │
 │           main.py                      abre la ventana       │
 └───────┬───────▲────────────────┬─────────────────┬───────────┘
         │ usa   │ notaCambiada   │ resumir()       │ guarda y lee

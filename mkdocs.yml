@@ -11,6 +11,11 @@ theme:
   language: es
   icon:
     logo: material/school
+  # JetBrains Mono para el código: tiene los caracteres de las cajas (─ │ ┌ ┐) y las flechas
+  # con el mismo ancho que las letras; Roboto Mono no los tiene y las cajas se descuadran
+  font:
+    text: Roboto
+    code: JetBrains Mono
   palette:
     scheme: default
     primary: custom
