@@ -6,7 +6,7 @@ Las unidades UD1 (Sistemas informáticos: hardware y software) y UD2 (Sistemas o
 
 - **Prácticas guiadas.** Cada tema se aprende con una práctica paso a paso, en el propio equipo o en una máquina virtual, con un «Comprueba que…» en cada paso. Cuando un paso necesita una explicación, enlaza al apartado de los apuntes que la tiene: a los apuntes se llega desde las prácticas.
 - **Proyecto.** Al final, en las semanas 12 y 13, un proyecto junta las dos unidades sin nada nuevo que explicar: dos sistemas operativos en la misma máquina virtual, con arranque dual y documentados. Es la actividad guiada (**A1**) que se califica.
-- **Cuestionarios.** Uno por unidad (**C1** y **C2**), sobre sus apuntes y sus prácticas. Las preguntas de la introducción a la terminal están en el C2.
+- **Cuestionarios.** Uno por cada unidad completa (**C1** de la UD1 y **C2** de la UD2), sobre sus apuntes y sus prácticas. La UD3 no tiene cuestionario propio en esta evaluación: las preguntas de su introducción a la terminal están en el C2.
 - **Exámenes.** Un examen parcial al terminar la UD1 (**P1**), otro al terminar la UD2 (**P2**, con la introducción a la terminal) y el examen final (**F**), con todo. Para cada examen parcial hay un **simulacro**, del mismo tamaño que el examen y con las respuestas debajo de cada pregunta, y el [banco de preguntas](repaso/banco-preguntas.md), con sus [soluciones](repaso/banco-preguntas-solucion.md), tiene más preguntas del mismo tipo para practicar; en el plan, junto a cada examen parcial, se enlazan su simulacro y las preguntas del banco que le corresponden.
 
 ## Cómo se califica
