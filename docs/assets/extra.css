@@ -151,3 +151,7 @@
 /* La cabecera muestra siempre el nombre de la web: al bajar no cambia al título de la página (ya se ve en el menú lateral y en la ruta) */
 .md-header__topic + .md-header__topic { display: none; }
 .md-header__title--active .md-header__topic { opacity: 1; transform: none; pointer-events: auto; z-index: 0; }
+
+/* En las tablas, el código de la primera columna (nombres de archivos, métodos y pruebas) no se parte:
+   la columna se ensancha lo necesario y, si la tabla no cabe, se desplaza en horizontal */
+.md-typeset table:not([class]) td:first-child code { white-space: nowrap; word-break: normal; }
