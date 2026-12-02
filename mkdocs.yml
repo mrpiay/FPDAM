@@ -292,5 +292,13 @@ nav:
           - "Repaso · simulacro del P1": PMDM/1a-evaluacion/repaso/simulacro-P1.md
           - "Repaso · simulacro del P2": PMDM/1a-evaluacion/repaso/simulacro-P2.md
           - "Repaso · simulacro del P3": PMDM/1a-evaluacion/repaso/simulacro-P3.md
+          - "Puertas lógicas":
+            - PMDM/1a-evaluacion/repaso/puertas-logicas/README.md
+            - "Flutter":
+              - "Práctica": PMDM/1a-evaluacion/repaso/puertas-logicas/flutter/practica.md
+              - "Teoría": PMDM/1a-evaluacion/repaso/puertas-logicas/flutter/teoria.md
+            - "Android":
+              - "Práctica": PMDM/1a-evaluacion/repaso/puertas-logicas/android/practica.md
+              - "Teoría": PMDM/1a-evaluacion/repaso/puertas-logicas/android/teoria.md
       - "Currículo oficial": PMDM/curriculo-oficial.md
   - "Libros": libros.md
