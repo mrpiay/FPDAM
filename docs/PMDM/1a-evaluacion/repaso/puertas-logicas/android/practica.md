@@ -37,6 +37,8 @@ Cada paso de la **Parte 2** explica lo mismo:
 
 Cada palabra técnica enlaza, la primera vez que aparece, con su explicación en la [teoría](teoria.md). Aquí se explica **por qué se usa**; allí, **qué es**.
 
+**El código de los pasos no lleva los `import`.** Nadie se los sabe de memoria: Android Studio los escribe a medida que hacen falta. Al escribir o pegar un nombre que el archivo aún no conoce, como `Box`, `dp` o `Color`, sale en rojo. Con el cursor encima se pulsa **Alt + Intro** › **Import**, y Android Studio añade la línea al principio del archivo ([paquetes e imports](teoria.md#paquetes-e-imports)). Si propone varias con el mismo nombre, se elige la que empieza por `androidx`. Los `import` que sobran salen en gris y se quitan con **Ctrl + Alt + O**.
+
 ## Índice
 
 - [Parte 1 · Diseño](#parte-1--diseño)
@@ -151,7 +153,7 @@ Lo que sabe y lo que no sabe cada pieza:
 | `SelectorPuerta` | Pantalla | Cómo se deslizan las puertas y cuál queda en el centro | Qué pasa cuando se elige una: solo avisa |
 | `Panel` | Pantalla | Dibujar un rectángulo de color con un texto | Qué es un circuito o una puerta: recibe el texto hecho |
 
-Los `import` de cada archivo lo confirman:
+Los `import` que Android Studio va añadiendo a cada archivo lo confirman:
 
 - `Puerta.kt` y `Circuito.kt` no importan nada: son Kotlin puro, sin Android.
 - `CircuitoViewModel.kt` importa `ViewModel` y `StateFlow`, pero nada de Compose.
@@ -298,12 +300,16 @@ Se construye **de abajo arriba**: primero el modelo, que no depende de nada; des
    - **Package name:** `com.example.puertaslogicas`
    - **Minimum SDK:** API 24
 3. Pulsa *Finish* y espera a que Gradle termine. Abajo, la barra de progreso desaparece.
-4. Ejecuta la app con **Run** (el triángulo verde) en el emulador.
+4. Ejecuta la app en el emulador:
+   - Arriba, en la barra de herramientas, el desplegable de dispositivos muestra el emulador, por ejemplo *Pixel 9*. Si dice *No Devices*, se crea uno en *Device Manager* ([el emulador](teoria.md#el-emulador)).
+   - Pulsa **Run**, el triángulo verde de esa barra (**Mayús + F10**). La primera vez tarda: Gradle compila, el emulador arranca y la app se instala.
+   - La app se ve a la derecha, en la ventana *Running Devices*.
 5. Borra la carpeta `ui` del paquete (clic derecho > *Delete*). Tiene el tema de la plantilla, y esta app usa sus propios colores.
 
 **Lo importante.**
 
 - El código está en `app/src/main/java/com/example/puertaslogicas/`. En la vista **Android** del panel *Project* se ve como `kotlin+java > com.example.puertaslogicas`.
+- **Después de cada cambio se vuelve a pulsar Run**: Android Studio compila e instala la versión nueva. **Stop**, el cuadrado rojo, para la app.
 - Al borrar `ui`, `MainActivity.kt` se queda en rojo, porque usaba el tema de la plantilla. Se arregla en el paso 6, al cambiar su contenido.
 
 **Comprueba que…** antes de borrar `ui`, en el emulador sale una pantalla blanca con «Hello Android!».
@@ -442,21 +448,6 @@ fun Boolean.comoBit(): String = if (this) "1" else "0"
 ```kotlin
 package com.example.puertaslogicas
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
 // Los colores de la app
 val VERDE = Color(0xFF2E7D32)   // 1
 val ROJO = Color(0xFFC62828)    // 0
@@ -520,16 +511,6 @@ fun PanelPreview() {
 
 ```kotlin
 package com.example.puertaslogicas
-
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 
 // Las puertas, una al lado de otra, desplazables. Cuenta la que queda en el centro
 @Composable
@@ -595,27 +576,6 @@ fun SelectorPuerta(
 ```kotlin
 package com.example.puertaslogicas
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
 // La pantalla: el título y tres paneles, uno debajo de otro. De momento guarda ella misma el circuito
 @Composable
 fun PantallaPuertas() {
@@ -674,12 +634,6 @@ fun PantallaPuertas() {
 ```kotlin
 package com.example.puertaslogicas
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.material3.MaterialTheme
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -698,7 +652,7 @@ class MainActivity : ComponentActivity() {
 - **`var circuito by remember { mutableStateOf(Circuito()) }`** es el estado de la pantalla ([`remember` y `mutableStateOf`](teoria.md#remember-y-mutablestateof)).
   - `mutableStateOf` crea un valor que **Compose vigila**: cuando cambia, vuelve a ejecutar la pantalla.
   - `remember` lo **conserva** entre una ejecución y la siguiente; sin él, cada vez se crearía un `Circuito()` nuevo.
-  - [`by`](teoria.md#by-getvalue-y-setvalue) deja usar `circuito` como una variable normal. Por eso hacen falta los `import` de `getValue` y `setValue`.
+  - [`by`](teoria.md#by-getvalue-y-setvalue) deja usar `circuito` como una variable normal. Para eso el archivo necesita los `import` de `getValue` y `setValue`: si `by` sale en rojo, **Alt + Intro** sobre él los añade.
 - **Cada toque crea una copia**: `circuito = circuito.copy(a = !circuito.a)`. Al asignar un circuito nuevo, Compose redibuja.
 - **`{ circuito = circuito.copy(puerta = it) }`**: en una lambda de un solo parámetro, [`it`](teoria.md#lambdas-y-tipos-función) es ese parámetro, aquí la puerta que avisa el carrusel.
 - **El alto se reparte con [`weight`](teoria.md#weight).** Los pesos son 1, 2, 2 y 2, que suman 7: el título ocupa 1/7 del alto y los demás, 2/7 cada uno. En la fila de A y B, cada panel tiene `weight(1f)`: la mitad del ancho.
@@ -734,12 +688,6 @@ Es decir: **la pantalla no es un buen sitio para guardar el estado**. El paso 7 
 ```kotlin
 package com.example.puertaslogicas
 
-import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-
 // Guarda el circuito fuera de la pantalla, para que no se pierda al girar el móvil
 class CircuitoViewModel : ViewModel() {
 
@@ -766,26 +714,6 @@ class CircuitoViewModel : ViewModel() {
 
 ```kotlin
 package com.example.puertaslogicas
-
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 // La pantalla: el título y tres paneles, uno debajo de otro. Dibuja el circuito y avisa al ViewModel
 @Composable
@@ -849,7 +777,8 @@ Los cambios en la pantalla son solo estos:
 | `onClick = { circuito = circuito.copy(a = !circuito.a) }` | `onClick = viewModel::cambiarA` |
 | `onClick = { circuito = circuito.copy(b = !circuito.b) }` | `onClick = viewModel::cambiarB` |
 | `onPuerta = { circuito = circuito.copy(puerta = it) }` | `onPuerta = viewModel::elegirPuerta` |
-| `import` de `mutableStateOf`, `remember` y `setValue` | `import` de `collectAsState` y `viewModel` |
+
+`collectAsState` y `viewModel` salen en rojo hasta añadir su `import` con **Alt + Intro**; los de `remember` y `mutableStateOf` quedan en gris y se quitan con **Ctrl + Alt + O**.
 
 Los paneles, el carrusel y los pesos no cambian. **Cambia quién guarda el circuito**, no cómo se dibuja.
 
@@ -909,10 +838,11 @@ Los paneles, el carrusel y los pesos no cambian. **Cambia quién guarda el circu
 
 | Lo que pasa | Lo que suele faltar |
 |---|---|
-| `Unresolved reference 'viewModel'` | La dependencia del paso 1, o pulsar **Sync Now** |
+| Un nombre en rojo, como `Box`, `dp` o `Color` (`Unresolved reference`) | Su `import`: **Alt + Intro** › **Import** |
+| `Unresolved reference 'viewModel'` y Alt + Intro no lo propone | La dependencia del paso 1, o pulsar **Sync Now** |
 | `MainActivity.kt` en rojo, con `PuertasLogicasTheme` o `Greeting` | Sustituir todo su contenido (paso 6.2) |
 | `'when' expression must be exhaustive` | Una puerta de la lista sin su línea en `when` (paso 2) |
-| Error en `by remember` que habla de `setValue` | El `import` de `setValue` (paso 6) |
+| Error en `by` que habla de `getValue` o `setValue` | Sus `import`: **Alt + Intro** sobre `by` (paso 6) |
 | `Val cannot be reassigned` | `var` en `circuito` con `remember` (paso 6), o asignar el circuito en la pantalla con el ViewModel (paso 7) |
 | La vista previa no sale | Pulsar *Build & Refresh*, o que el proyecto compile entero |
 | Al pulsar no cambia nada | `onClick` en el panel, o que la pantalla lea el circuito del ViewModel con `collectAsState()` |

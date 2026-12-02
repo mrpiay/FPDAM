@@ -37,6 +37,8 @@ Cada paso de la **Parte 2** explica lo mismo:
 
 Cada palabra técnica enlaza, la primera vez que aparece, con su explicación en la [teoría](teoria.md). Aquí se explica **por qué se usa**; allí, **qué es**.
 
+**El código de los pasos no lleva los `import`.** Nadie se los sabe de memoria: VS Code los escribe a medida que hacen falta. Al escribir o pegar un nombre que el archivo aún no conoce, como `Puerta`, `Container` o `ChangeNotifier`, sale en rojo. Con el cursor encima se pulsa **Ctrl + .** › **Import library…**, y VS Code añade la línea al principio del archivo ([librerías e import](teoria.md#librerías-e-import)). Para los widgets, se elige `package:material_ui/material_ui.dart`. Los `import` que sobran salen subrayados y se quitan con **Mayús + Alt + O**.
+
 ## Índice
 
 - [Parte 1 · Diseño](#parte-1--diseño)
@@ -153,7 +155,7 @@ Lo que sabe y lo que no sabe cada pieza:
 | `SelectorPuerta` | Pantalla | Cómo se deslizan las puertas y cuál queda en el centro | Qué pasa cuando se elige una: solo avisa |
 | `Panel` | Pantalla | Dibujar un rectángulo de color con un texto | Qué es un circuito o una puerta: recibe el texto hecho |
 
-Los `import` de cada archivo lo confirman:
+Los `import` que VS Code va añadiendo a cada archivo lo confirman:
 
 - `puerta.dart` no importa nada, y `circuito.dart` solo importa `puerta.dart`: son Dart puro, sin Flutter.
 - `circuito_view_model.dart` importa el modelo y `material_ui`, pero solo para `ChangeNotifier`: no usa ningún widget.
@@ -297,13 +299,18 @@ Se construye **de abajo arriba**: primero el modelo, que no depende de nada; des
    ```
 
 2. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
-3. Abajo a la derecha, en la barra de estado, elige el emulador como dispositivo. Si no está encendido, al pulsar ahí sale la lista para arrancarlo.
-4. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda en compilar.
+3. Elige el emulador como dispositivo:
+   - Abajo a la derecha, en la barra de estado, se ve el dispositivo elegido. Al pulsarlo se abre la lista: elige el emulador. Si está apagado, al elegirlo arranca.
+   - Si no hay ninguno, se crea en el *Device Manager* de Android Studio ([el emulador](teoria.md#el-emulador)).
+4. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
+   - La app se ve en la ventana del emulador.
+   - Arriba aparece una barra pequeña con los botones de la app en marcha: recargar, reiniciar y parar.
 
 **Lo importante.**
 
 - **La carpeta y el nombre del paquete no son iguales.** El nombre de un paquete de Dart solo admite minúsculas, cifras y `_`, así que es `puertas_logicas`; la carpeta es `puertas-logicas-flutter`, como el programa.
 - **`--org com.example`** forma el identificador de la app en Android, `com.example.puertas_logicas`, y **`--platforms android`** crea solo la parte de Android.
+- **Mientras la app está en marcha, basta con guardar**: el cambio llega solo al emulador (se ve en el paso 6). **Mayús + F5**, o el cuadrado rojo de la barra, para la app.
 - El código está en `lib/`. La plantilla trae un único archivo, `main.dart`, con una app de ejemplo: un contador.
 
 **Comprueba que…** en el emulador sale la app de ejemplo, con un contador y un botón **+** que lo aumenta.
@@ -397,8 +404,6 @@ enum Puerta {
 **Cómo.**
 
 ```dart
-import 'puerta.dart';
-
 // El circuito: dos entradas y una puerta. Es todo lo que hay que saber para dibujar la pantalla
 class Circuito {
   const Circuito({this.a = false, this.b = false, this.puerta = Puerta.and});
@@ -428,7 +433,7 @@ extension Bit on bool {
 
 **Lo importante.**
 
-- **`import 'puerta.dart';`** trae `Puerta`, que está en otro archivo ([`import`](teoria.md#librerías-e-import)).
+- **`Puerta` está en otro archivo**: sale en rojo hasta que **Ctrl + .** añade `import 'puerta.dart';` ([`import`](teoria.md#librerías-e-import)).
 - **El constructor tiene [parámetros con nombre](teoria.md#parámetros-con-nombre-required-y-valor-por-defecto)**, entre llaves, y los tres tienen valor por defecto. Así, `Circuito()` es el circuito del inicio: 0, 0 y AND (R1), y `Circuito(a: true)` cambia solo A.
 - **`this.a` en el constructor** guarda el argumento en la propiedad `a`, sin escribir nada más.
 - **Las tres propiedades son [`final`](teoria.md#var-final-y-const)**: un circuito no se puede cambiar. Para «cambiarlo», se hace una copia.
@@ -450,8 +455,6 @@ extension Bit on bool {
 **Cómo.**
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
 // Los colores de la app
 const verde = Color(0xFF2E7D32); // 1
 const rojo = Color(0xFFC62828); // 0
@@ -501,7 +504,7 @@ class Panel extends StatelessWidget {
 
 **Lo importante.**
 
-- **`import 'package:material_ui/material_ui.dart';`** trae los widgets de Flutter y de Material. Lo llevan todos los archivos de la pantalla.
+- **Los widgets vienen de `material_ui`**: el primero que se escribe sale en rojo, y **Ctrl + .** añade `import 'package:material_ui/material_ui.dart';`, que trae todos los de Flutter y Material. Lo llevan todos los archivos de la pantalla.
 - **Los colores son constantes**, escritos en [hexadecimal](teoria.md#los-colores): `0xFF2E7D32` es opaco (`FF`) y luego rojo, verde y azul. `colorDe` decide el color de un valor en un solo sitio.
 - **`Panel` es un [`StatelessWidget`](teoria.md#statelesswidget)**: un trozo de pantalla que no guarda nada que cambie. Su método `build` dice cómo se dibuja.
 - **Las propiedades dicen todo lo que el panel necesita**:
@@ -525,11 +528,6 @@ class Panel extends StatelessWidget {
 **Cómo.**
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'panel.dart';
-import 'puerta.dart';
-
 // Las puertas, una al lado de otra, desplazables. Cuenta la que queda en el centro
 class SelectorPuerta extends StatefulWidget {
   const SelectorPuerta({
@@ -611,12 +609,6 @@ class _SelectorPuertaState extends State<SelectorPuerta> {
 **6.1 · La pantalla.**
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'circuito.dart';
-import 'panel.dart';
-import 'selector_puerta.dart';
-
 // La pantalla: el título y tres paneles, uno debajo de otro. De momento guarda ella misma el circuito
 class PantallaPuertas extends StatefulWidget {
   const PantallaPuertas({super.key});
@@ -709,10 +701,6 @@ class _PantallaPuertasState extends State<PantallaPuertas> {
 **6.2 · El arranque.** Sustituye todo el contenido de `main.dart` por:
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'pantalla_puertas.dart';
-
 void main() {
   runApp(
     const MaterialApp(
@@ -762,11 +750,6 @@ Entonces, ¿para qué el paso 7? Porque ahora **la pantalla hace dos trabajos**:
 **7.1 · El ViewModel.**
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'circuito.dart';
-import 'puerta.dart';
-
 // Guarda el circuito fuera de la pantalla, y avisa a quien escuche cada vez que cambia
 class CircuitoViewModel extends ChangeNotifier {
   // Solo el ViewModel lo cambia; la pantalla lo lee con el getter circuito
@@ -795,13 +778,6 @@ class CircuitoViewModel extends ChangeNotifier {
 **7.2 · La pantalla, con el ViewModel.** `pantalla_puertas.dart` queda así:
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'circuito.dart';
-import 'circuito_view_model.dart';
-import 'panel.dart';
-import 'selector_puerta.dart';
-
 // La pantalla: el título y tres paneles, uno debajo de otro. Dibuja el circuito y avisa al ViewModel
 class PantallaPuertas extends StatelessWidget {
   const PantallaPuertas({super.key, required this.viewModel});
@@ -893,11 +869,6 @@ class PantallaPuertas extends StatelessWidget {
 **7.3 · El arranque.** `main.dart` queda así:
 
 ```dart
-import 'package:material_ui/material_ui.dart';
-
-import 'circuito_view_model.dart';
-import 'pantalla_puertas.dart';
-
 // El ViewModel se crea una sola vez, al arrancar, y se da a la pantalla
 void main() {
   final viewModel = CircuitoViewModel();
@@ -989,7 +960,7 @@ Los paneles, el carrusel y los `Expanded` no cambian. **Cambia quién guarda el 
 | Lo que pasa | Lo que suele faltar |
 |---|---|
 | `flutter create` dice que el nombre no es válido | `--project-name puertas_logicas`, con `_`: el nombre de un paquete de Dart no admite `-` |
-| `Undefined class 'Puerta'` o `Undefined name 'Puerta'`, u otra clase en rojo | El `import` de su archivo, como `import 'puerta.dart';` |
+| `Undefined class 'Puerta'` o `Undefined name 'Puerta'`, u otra clase en rojo | Su `import`: **Ctrl + .** › **Import library…** |
 | `The type 'Puerta' is not exhaustively matched by the switch cases` | Una puerta de la lista sin su línea en el `switch` (paso 2) |
 | `'a' can't be used as a setter because it's final` | Asignar una propiedad `final`: hay que hacer una copia con `copyWith` |
 | El proyecto no compila por `test/widget_test.dart` | Borrar la carpeta `test` (paso 1.2) |

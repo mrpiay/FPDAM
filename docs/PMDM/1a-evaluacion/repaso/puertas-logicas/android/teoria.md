@@ -153,7 +153,7 @@ Los archivos del mismo paquete se usan entre sí sin más. Para usar algo de otr
 import androidx.compose.material3.Text
 ```
 
-Si una palabra sale en rojo porque falta su `import`, con **Alt + Intro** Android Studio lo propone.
+**No hace falta saberse los `import`: los escribe Android Studio.** Si una palabra sale en rojo porque falta el suyo, se pulsa **Alt + Intro** › **Import** con el cursor encima. Si propone varias con el mismo nombre, la buena es la que empieza por `androidx`. Los que sobran salen en gris y **Ctrl + Alt + O** los quita. Por eso el código de la práctica no los muestra.
 
 El principio del paquete dice de dónde viene cada cosa:
 
@@ -657,8 +657,8 @@ Un estado es un objeto que **guarda** un valor: para leerlo o cambiarlo habría 
 
 `by` necesita dos `import`:
 
-- **`getValue`**, para leer: `import androidx.compose.runtime.getValue`;
-- **`setValue`**, para asignar, solo si la variable es `var`: `import androidx.compose.runtime.setValue`.
+- **`getValue`**, para leer;
+- **`setValue`**, para asignar, solo si la variable es `var`.
 
 Si falta alguno, la línea del `by` sale en rojo con un error que nombra `getValue` o `setValue`. Con **Alt + Intro** se añade.
 

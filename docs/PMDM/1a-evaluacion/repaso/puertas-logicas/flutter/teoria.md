@@ -152,7 +152,7 @@ import 'puerta.dart';                           // de otro archivo de lib/
 - **`package:…`** trae algo de un [paquete](#pubspecyaml-y-los-paquetes). `material_ui.dart` trae todos los widgets de Flutter y de Material.
 - **Un nombre de archivo solo**, sin `package:`, trae otro archivo de la misma carpeta.
 
-Si una palabra sale en rojo porque falta su `import`, con **Ctrl + .** VS Code lo propone.
+**No hace falta saberse los `import`: los escribe VS Code.** Si una palabra sale en rojo porque falta el suyo, se pulsa **Ctrl + .** › **Import library…** con el cursor encima. Para los widgets, la buena es `package:material_ui/material_ui.dart`. Los que sobran salen subrayados y **Mayús + Alt + O** los quita. Por eso el código de la práctica no los muestra.
 
 ### Comentarios y punto y coma
 

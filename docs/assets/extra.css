@@ -155,3 +155,29 @@
 /* En las tablas, el código de la primera columna (nombres de archivos, métodos y pruebas) no se parte:
    la columna se ensancha lo necesario y, si la tabla no cabe, se desplaza en horizontal */
 .md-typeset table:not([class]) td:first-child code { white-space: nowrap; word-break: normal; }
+
+/* Diagramas con cajas en los bloques de código: la JetBrains Mono de Google Fonts no trae
+   los caracteres de caja (─ │ ┌) ni las flechas ▲ ▼, y el navegador los toma de otra fuente
+   con otra anchura, así que las cajas se descuadran. Se sirve la fuente completa, y las
+   estrellas ★ ☆ (que no tiene) salen de DejaVu Sans Mono ajustada a la misma anchura. */
+@font-face {
+  font-family: "JetBrains Mono Completa";
+  src: url("fuentes/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono Completa";
+  src: url("fuentes/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Estrellas Mono";
+  src: url("fuentes/estrellas-mono.woff2") format("woff2");
+  unicode-range: U+2605-2606;
+  font-display: swap;
+}
+body {
+  --md-code-font-family: "JetBrains Mono Completa", "Estrellas Mono", SFMono-Regular, Consolas, Menlo, monospace;
+}
