@@ -619,7 +619,49 @@ fun TituloPreview() {
 
 - La función **no tiene parámetros**: dentro se llama a lo que se quiere ver, con datos de ejemplo.
 - `widthDp` y `heightDp` dicen el tamaño de la vista previa, en `dp`.
+- `showSystemUi = true`, en lugar del tamaño, dibuja la pantalla entera dentro de un móvil.
+- La vista previa es una imagen. Con **Start Interactive Mode**, el botón encima de ella, funciona como la app: se pulsa y se desliza con el ratón. Lo que no puede es girar el móvil: eso se prueba en el emulador.
 - Si no se actualiza, se pulsa **Build & Refresh**, encima de la vista previa. Solo se dibuja si el proyecto compila.
+
+### La pantalla en piezas, de arriba abajo
+
+Una pantalla se escribe **como se describe**: primero sus partes grandes, con nombre, y después cada parte por dentro. Es el diseño **descendente**, o de arriba abajo.
+
+```kotlin
+@Composable
+fun PantallaPuertas() {
+    Column {
+        Titulo()
+        Entradas()
+        Resultado()
+    }
+}
+```
+
+Leída así, la función dice **qué hay** en la pantalla, no cómo se dibuja cada cosa. Cada pieza es otra composable, que a su vez se divide en otras más pequeñas hasta llegar a lo que ya existe, como `Text` o `Box`.
+
+**Se construye por niveles:**
+
+1. **El esqueleto.** La función de arriba, con todas sus piezas. Cada pieza ya tiene su **firma** completa, lo que recibe y a quién avisa, pero por dentro es **provisional**: un rectángulo con su nombre. Ya se puede ver en la [vista previa](#la-vista-previa) cómo se reparte la pantalla.
+2. **Las piezas.** Se cambia lo de dentro de cada una, de una en una. La función de arriba no se toca, porque las firmas no cambian.
+3. **Los detalles.** Lo más complicado va en su propia pieza, también dividida en otras más pequeñas.
+
+**Una función, un nivel.** Cada composable se queda en su nivel: la pantalla coloca las piezas, una pieza coloca sus paneles, y el panel se dibuja. Si una función mezcla niveles, por ejemplo la pantalla con el detalle de cada panel, se saca una pieza con nombre.
+
+**El tamaño lo decide quien usa la pieza.** La pieza recibe `modifier` y lo completa por dentro:
+
+```kotlin
+// En la pantalla: cuánto alto ocupa
+Resultado(circuito, Modifier.weight(2f))
+
+// En la pieza: además, todo el ancho
+@Composable
+fun Resultado(circuito: Circuito, modifier: Modifier = Modifier) {
+    Panel(circuito.operacion, colorDe(circuito.salida), modifier.fillMaxWidth())
+}
+```
+
+`weight` solo lo puede poner la pantalla, que es la que tiene la `Column`. La pieza no sabe dónde está: solo usa el sitio que le dan.
 
 ---
 
@@ -702,6 +744,7 @@ HorizontalPager(
 - **La última lambda** dibuja cada página. Recibe su número, empezando en 0.
 - **`contentPadding`** deja un margen a los lados: la página del centro es más estrecha y se ven trozos de las vecinas. `PaddingValues(horizontal = …)` es un margen solo a izquierda y derecha.
 - **`pageSpacing`** es el espacio entre páginas.
+- **`PagerState`** es el tipo del estado del carrusel. Como cualquier objeto, se puede pasar a otra composable por parámetro: `fun CarruselDePuertas(carrusel: PagerState)`. Así, una pieza dibuja el carrusel y otra mira en qué página está, y las dos usan el mismo.
 
 El estado dice en qué página está, de dos formas:
 

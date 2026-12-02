@@ -464,7 +464,7 @@ onPuerta: viewModel.elegirPuerta,    // lo mismo que (puerta) => viewModel.elegi
 
 ### Anotaciones
 
-Una **anotación** empieza por `@` y da información sobre lo que va debajo, como `@override`. La leen el analizador y el compilador.
+Una **anotación** empieza por `@` y da información sobre lo que va debajo, como `@override` o `@Preview`. La leen el analizador y el compilador.
 
 ### Palabras y símbolos de Dart
 
@@ -677,6 +677,55 @@ void main() {
 }
 ```
 
+### La vista previa de widgets
+
+Una función marcada con **`@Preview`** que devuelve un widget se dibuja en el panel **Flutter Widget Preview** de VS Code, sin ejecutar la app en el emulador. Sirve para ver cómo queda una parte de la pantalla mientras se escribe.
+
+```dart
+@Preview(name: 'Título', size: Size(360, 80))
+Widget tituloPreview() => const Titulo(texto: 'Puertas lógicas');
+```
+
+- La función **no tiene parámetros** y está fuera de cualquier clase: dentro se crea lo que se quiere ver, con datos de ejemplo.
+- `name` es el nombre que sale encima de la vista previa, y `size` su tamaño, un **`Size`** con el ancho y el alto en píxeles lógicos.
+- El panel se abre con su icono en la barra de la izquierda, o con **Ctrl + Mayús + P** › *Flutter: Show Widget Preview*. Muestra las vistas previas del archivo abierto.
+- La vista previa es la app de verdad, en pequeño: se pulsa y se desliza con el ratón. Lo que no puede es girar el móvil: eso se prueba en el emulador.
+- Al guardar un archivo, se actualiza sola.
+- `Preview` viene de `package:flutter/widget_previews.dart`, que **Ctrl + .** añade.
+
+### La pantalla en piezas, de arriba abajo
+
+Una pantalla se escribe **como se describe**: primero sus partes grandes, con nombre, y después cada parte por dentro. Es el diseño **descendente**, o de arriba abajo.
+
+```dart
+Column(
+  children: [
+    Titulo(),
+    Entradas(),
+    Resultado(),
+  ],
+)
+```
+
+Leído así, el `build` dice **qué hay** en la pantalla, no cómo se dibuja cada cosa. Cada pieza es otro widget, que a su vez se divide en otros más pequeños hasta llegar a los que ya existen, como `Text` o `Container`.
+
+**Se construye por niveles:**
+
+1. **El esqueleto.** La pantalla, con todas sus piezas. Cada pieza ya tiene su **constructor** completo, lo que recibe y a quién avisa, pero su `build` es **provisional**: un rectángulo con su nombre. Ya se puede ver en la [vista previa](#la-vista-previa-de-widgets) cómo se reparte la pantalla.
+2. **Las piezas.** Se cambia el `build` de cada una, de una en una. La pantalla no se toca, porque los constructores no cambian.
+3. **Los detalles.** Lo más complicado va en su propia pieza, también dividida en otras más pequeñas.
+
+**Una clase, un nivel.** Cada widget se queda en su nivel: la pantalla coloca las piezas, una pieza coloca sus paneles, y el panel se dibuja. Si un `build` mezcla niveles, por ejemplo la pantalla con el detalle de cada panel, se saca una pieza con nombre.
+
+**El tamaño lo decide quien usa la pieza.** La pantalla mete cada pieza en un [`Expanded`](#expanded), y la pieza ocupa todo el sitio que le dan:
+
+```dart
+// En la pantalla: cuánto alto ocupa
+Expanded(flex: 2, child: Resultado(circuito: circuito)),
+```
+
+`Expanded` solo lo puede poner la pantalla, que es la que tiene la `Column`. La pieza no sabe dónde está: solo usa el sitio que le dan.
+
 ---
 
 ## 4. El estado
@@ -719,6 +768,8 @@ class _InterruptorState extends State<Interruptor> {
 - **`setState(() => …)`** cambia el estado **y avisa** a Flutter, que vuelve a ejecutar `build`.
 - **El objeto de estado dura** mientras el widget siga en el mismo sitio del árbol: en cada reconstrucción, el widget se crea de nuevo, pero el estado es el mismo.
 - **`dispose`** se ejecuta cuando el widget desaparece del árbol, para liberar lo que el estado haya creado.
+
+Un `StatelessWidget` que pasa a guardar algo se convierte en `StatefulWidget` sin cambiar su constructor, así que quien lo usa no cambia. VS Code lo hace solo: con el cursor en el nombre de la clase, **Ctrl + .** › *Convert to StatefulWidget*.
 
 ### Elevar el estado
 
