@@ -86,7 +86,11 @@ La herramienta que **compila** el proyecto y **descarga las librerías** que nec
 
 ### Librerías y dependencias
 
-Una **librería** es código hecho por otros que se añade al proyecto para no programarlo desde cero. La plantilla *Empty Activity* ya trae Kotlin, Compose y Material 3. Lo que no trae, como el ViewModel para Compose, se añade en dos sitios.
+Una **librería** es código hecho por otros que se añade al proyecto para no programarlo desde cero. La plantilla *Empty Activity* ya trae Kotlin, Compose y Material 3.
+
+**Lo que no trae no se escribe a mano.** Cuando se usa algo de una librería que falta, sale en rojo, y **Alt + Intro** propone *Add dependency on…*. Android Studio escribe entonces dos líneas, que se explican abajo para entenderlas, no para memorizarlas. Nadie se las sabe: se las deja escribir al editor o se copian de la documentación de la librería.
+
+Las dos líneas van en dos sitios.
 
 **1 · En el catálogo**, `libs.versions.toml`, que tiene dos secciones que importan aquí:
 
@@ -191,7 +195,7 @@ a = true                         // ahora vale true
 - Si se intenta asignar otra vez un `val`, el proyecto no compila: `Val cannot be reassigned`.
 - Se prefiere `val` siempre que se puede: el código es más fácil de seguir si los valores no cambian por sorpresa.
 - Kotlin deduce el tipo de lo que se asigna. También se puede escribir detrás de `:`: `val a: Boolean = false`.
-- Un `val` escrito fuera de todo, al nivel del archivo, es una **constante**: se puede usar desde cualquier archivo del paquete. Su nombre suele ir en mayúsculas, como `VERDE`.
+- Un `val` escrito fuera de todo, al nivel del archivo, es una **constante**: se puede usar desde cualquier archivo del paquete. Su nombre suele ir en mayúsculas, como `ENCENDIDO`.
 
 ### Tipos básicos
 
@@ -251,15 +255,6 @@ fun negar(valor: Boolean): Boolean {
 - Si la función es **una sola expresión**, se escribe con `=`, sin llaves ni `return`: `fun negar(valor: Boolean): Boolean = !valor`.
 - Se llama con su nombre y los argumentos: `negar(true)` da `false`.
 - Una función que **no devuelve nada** no pone tipo, o pone **`Unit`**, que significa «nada»: `fun cambiarA() { … }`.
-
-### Plantillas de texto
-
-Dentro de un texto, **`${expresión}`** pone su valor:
-
-```kotlin
-val a = true
-"A vale ${negar(a)}"      // "A vale false"
-```
 
 ### Tipos que admiten null
 
@@ -440,12 +435,11 @@ Resumen de todo lo que aparece en el código de la práctica:
 | `val` y `var` | Un valor fijo o una variable ([`val` y `var`](#val-y-var)) | `val circuito = …` |
 | `true` y `false` | Los dos valores de un `Boolean` | |
 | `&&`, `\|\|`, `!`, `==`, `!=` | Los [operadores lógicos](#operadores-lógicos) | `a != b` |
-| `if` y `else` | Una cosa u otra según una condición; dan un valor ([`if` y `when`](#if-y-when-como-expresiones)) | `if (valor) VERDE else ROJO` |
+| `if` y `else` | Una cosa u otra según una condición; dan un valor ([`if` y `when`](#if-y-when-como-expresiones)) | `if (valor) ENCENDIDO else APAGADO` |
 | `when` y `->` | Elige entre varios casos | `AND -> a && b` |
 | `fun` | Declara una [función](#funciones) | `fun cambiarA() { … }` |
 | `:` | Detrás de una variable, un parámetro o una función, su tipo; detrás de una clase, de quién [hereda](#herencia) | `val a: Boolean`, `: ViewModel()` |
 | `=` | Asigna un valor, o da el resultado de una función de una sola expresión | `fun … = if (…) …` |
-| `${…}` | Mete un valor en un texto ([plantillas](#plantillas-de-texto)) | `"${a.comoBit()}"` |
 | `null`, `?`, `?.` | Ningún valor, tipo que [admite `null`](#tipos-que-admiten-null) y uso solo si no es `null` | `onClick?.invoke()` |
 | `{ … }`, `->` e `it` | Una [lambda](#lambdas-y-tipos-función), su flecha y su parámetro cuando es uno solo | `{ it.copy(a = !it.a) }` |
 | `class` | Declara una [clase](#clases-y-constructores) | `class CircuitoViewModel` |
@@ -458,7 +452,7 @@ Resumen de todo lo que aparece en el código de la práctica:
 | `::` | Una [referencia a una función](#referencias-a-funciones) | `viewModel::cambiarA` |
 | `@…` | Una [anotación](#anotaciones) | `@Composable` |
 | `by` | Delega la lectura y la escritura en otro objeto; se explica con el estado ([`by`](#by-getvalue-y-setvalue)) | `val circuito by …` |
-| `0xFF2E7D32` | Un número en [hexadecimal](#tipos-básicos) | `Color(0xFF2E7D32)` |
+| `0xFF00FF00` | Un número en [hexadecimal](#tipos-básicos) | `Color(0xFF00FF00)` |
 | `2f`, `0.3f` | Números `Float` | `weight(2f)` |
 
 ---
@@ -490,12 +484,14 @@ fun Titulo() {
 
 ### Los colores
 
-**`Color(0xFF2E7D32)`** es un color escrito en hexadecimal. Detrás de `0x` van cuatro parejas de cifras, de `00` a `FF`:
+**`Color(0xFF00FF00)`** es un color escrito en hexadecimal. Detrás de `0x` van cuatro parejas de cifras, de `00` (nada) a `FF` (el máximo):
 
 - la opacidad: `FF` es opaco;
-- y luego el rojo, el verde y el azul: `2E`, `7D` y `32` dan un verde oscuro.
+- y luego el rojo, el verde y el azul: `00`, `FF` y `00` dan un verde puro, el más intenso.
 
-**`Color.White`** y los demás colores con nombre ya vienen hechos.
+Con poca luz de cada uno sale un color oscuro: `Color(0xFF1B3A1F)` es un verde casi negro.
+
+**`Color.White`**, **`Color.Black`**, **`Color.Gray`** y los demás colores con nombre ya vienen hechos.
 
 ### Text
 
@@ -547,8 +543,10 @@ Box(
 | `fillMaxSize()` | Ocupa todo el ancho y todo el alto disponibles |
 | `fillMaxWidth()` | Ocupa todo el ancho |
 | `fillMaxHeight()` | Ocupa todo el alto |
+| `fillMaxWidth(0.5f)` | Ocupa una parte del ancho: `0.5f` es la mitad, `0.3f` el 30 % |
 | `padding(16.dp)` | Deja un margen por dentro, por los cuatro lados |
 | `background(color, forma)` | Pinta el fondo con ese color y esa forma ([color y formas](#color-y-formas)) |
+| `border(6.dp, color, forma)` | Dibuja un borde de ese grosor, color y forma ([color y formas](#color-y-formas)) |
 | `clickable { … }` | Hace que se pueda pulsar; se explica [más abajo](#clickable) |
 | `weight(2f)` | Ocupa una parte del sitio, en proporción a los demás; se explica [más abajo](#weight) |
 
@@ -562,9 +560,21 @@ Cómo se da color a un elemento:
 
 - el color de un texto, con el parámetro `color` de [`Text`](#text);
 - el fondo de cualquier elemento, con `Modifier.background(color, forma)`;
-- el color, escrito en [hexadecimal](#los-colores) o con su nombre.
+- un borde, con `Modifier.border(grosor, color, forma)`: solo la línea de alrededor, sin fondo.
 
-La **forma** del fondo se da con **`RoundedCornerShape(16.dp)`**: un rectángulo con las esquinas redondeadas, de 16 dp de radio. Sin forma, el fondo es un rectángulo con las esquinas en ángulo recto.
+El color se escribe en [hexadecimal](#los-colores) o con su nombre.
+
+La **forma** del fondo o del borde se da con **`RoundedCornerShape(16.dp)`**: un rectángulo con las esquinas redondeadas, de 16 dp de radio. Sin forma, es un rectángulo con las esquinas en ángulo recto.
+
+```kotlin
+Box(Modifier.border(6.dp, Color.Black, RoundedCornerShape(16.dp)))   // un marco negro
+```
+
+**Lo claro que es un color.** `color.luminance()` da un número de 0 (negro) a 1 (blanco). Sirve para elegir el color de un texto que se lea sobre ese fondo:
+
+```kotlin
+color = if (fondo.luminance() > 0.5f) Color.Black else Color.White
+```
 
 ### clickable
 
@@ -591,6 +601,19 @@ Column(Modifier.fillMaxSize()) {
 - Es la forma de dar tamaños en **porcentaje**: el reparto es el mismo en cualquier pantalla, también al girarla.
 - Solo se puede usar en algo que está directamente dentro de una `Column` o una `Row`.
 
+### Spacer
+
+**`Spacer`** es un hueco: no dibuja nada, solo ocupa sitio. Con `weight` ocupa la misma parte que ocuparía otro elemento:
+
+```kotlin
+Row {
+    Box(Modifier.weight(1f)) { … }   // la mitad del ancho
+    Spacer(Modifier.weight(1f))      // la otra mitad, vacía
+}
+```
+
+Sin el `Spacer`, el `Box` sería el único con peso y ocuparía todo el ancho.
+
 ### BoxWithConstraints
 
 Una `Box` que dice **cuánto sitio tiene**. Dentro, `maxWidth` y `maxHeight` son el ancho y el alto disponibles, en `dp`. Sirve cuando un tamaño depende del sitio que hay:
@@ -600,6 +623,8 @@ BoxWithConstraints(modifier) {
     val margen = maxWidth * 0.3f   // el 30 % del ancho
 }
 ```
+
+Como en una `Box`, lo de dentro va uno encima de otro: lo que se escribe después queda encima.
 
 ### Material 3 y el tema
 
@@ -657,7 +682,7 @@ Resultado(circuito, Modifier.weight(2f))
 // En la pieza: además, todo el ancho
 @Composable
 fun Resultado(circuito: Circuito, modifier: Modifier = Modifier) {
-    Panel(circuito.operacion, colorDe(circuito.salida), modifier.fillMaxWidth())
+    Panel(circuito.salida.comoBit(), colorDe(circuito.salida), modifier.fillMaxWidth())
 }
 ```
 
@@ -736,7 +761,7 @@ HorizontalPager(
     contentPadding = PaddingValues(horizontal = 100.dp),
     pageSpacing = 12.dp
 ) { pagina ->
-    Text("Página ${pagina}")
+    Text(Puerta.entries[pagina].name)
 }
 ```
 

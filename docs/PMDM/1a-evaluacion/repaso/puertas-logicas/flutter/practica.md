@@ -1,6 +1,6 @@
 # PMDM · Repaso · Puertas lógicas · práctica en Flutter
 
-**puertas-logicas-flutter** es una calculadora de puertas lógicas: dos entradas, A y B, que valen 0 o 1, una puerta que se elige deslizando y, abajo, la operación con su resultado.
+**puertas-logicas-flutter** es una calculadora de puertas lógicas: dos entradas, A y B, que valen 0 o 1, una puerta que se elige deslizando y, abajo, la salida: lo que da la puerta con esas entradas.
 
 | Al abrir la app | Con A = 1 y la puerta XOR | Con la puerta NOT |
 |---|---|---|
@@ -74,10 +74,10 @@ La pantalla tiene, de arriba abajo, el título y tres paneles de color:
 
 1. **El título**, «Puertas lógicas», en negro y sin panel.
 2. **Las entradas A y B**, una al lado de la otra. Cada una muestra 0 o 1; al pulsarla, cambia.
-3. **Las puertas** AND, OR, NOT y XOR, una al lado de otra. Se deslizan con el dedo, y la que cuenta es la que queda en el centro, en azul.
-4. **La operación y su resultado**, por ejemplo «1 XOR 0 = 1».
+3. **La puerta**, en un marco fijo en el centro. Los nombres de las puertas, AND, OR, NOT y XOR, están en fila y se deslizan con el dedo, pasando por el marco: la que cuenta es la del marco, en negro, y a los lados se ven las vecinas, en gris.
+4. **La salida**, 0 o 1, del mismo ancho que una entrada y en el centro.
 
-Los colores dicen el valor de un vistazo: **verde es 1 y rojo es 0**.
+Los colores dicen el valor de un vistazo, como un LED: **verde encendido es 1 y verde casi negro, apagado, es 0**.
 
 Una puerta lógica recibe valores de 0 o 1 y da otro ([operadores lógicos](teoria.md#operadores-lógicos)):
 
@@ -97,10 +97,10 @@ Lo que tiene que hacer la app son sus [requisitos](teoria.md#requisitos-y-decisi
 
 | | Requisito |
 |---|---|
-| **R1** | Al abrir la app, A y B valen 0 y la puerta es AND: abajo se lee «0 AND 0 = 0» |
-| **R2** | Al pulsar A o B, su valor cambia de 0 a 1 o de 1 a 0. El panel se ve verde si vale 1 y rojo si vale 0 |
-| **R3** | Las puertas se deslizan horizontalmente; la del centro se ve en azul y es la que se usa |
-| **R4** | Abajo se ve la operación con su resultado, en verde o en rojo según el resultado. Con NOT, que no usa B, el panel de B se ve gris y la operación no lleva B: «NOT 1 = 0» |
+| **R1** | Al abrir la app, A y B valen 0 y la puerta es AND: la salida es 0 |
+| **R2** | Al pulsar A o B, su valor cambia de 0 a 1 o de 1 a 0. El panel se ve encendido si vale 1 y apagado si vale 0 |
+| **R3** | Los nombres de las puertas se deslizan horizontalmente; la que queda en el marco del centro se ve en negro y es la que se usa |
+| **R4** | Abajo se ve la salida, encendida o apagada según su valor. Con NOT, que no usa B, la entrada B no se ve, y A sigue ocupando la mitad del ancho |
 | **R5** | Al girar el móvil no se pierde nada: ni las entradas ni la puerta |
 | **R6** | La app se puede instalar en cualquier móvil Android sin el entorno de desarrollo |
 
@@ -111,12 +111,12 @@ Antes de programar, cada requisito se dice en palabras técnicas, y de ahí sale
 | Requisito | Qué necesita, en palabras técnicas | Con qué se hace | Paso |
 |---|---|---|---|
 | R1, R4 | Saber qué puertas hay y cómo calcula cada una | Un [`enum`](teoria.md#enum) con una función que usa [`switch`](teoria.md#el-operador--y-switch-como-expresiones) | 2 |
-| R1, R2, R4 | Un objeto con todo lo que hay que dibujar: A, B, la puerta, la salida y la operación | Una [clase](teoria.md#clases-y-constructores) con [getters](teoria.md#getters-propiedades-calculadas) y `copyWith` | 3 |
-| R2, R4 | Un rectángulo de color con un texto, que se pueda pulsar | Un [`StatelessWidget`](teoria.md#statelesswidget) con [`Container`](teoria.md#container-y-boxdecoration) y [`GestureDetector`](teoria.md#gesturedetector) | 4 |
+| R1, R2, R4 | Un objeto con todo lo que hay que dibujar: A, B, la puerta y la salida | Una [clase](teoria.md#clases-y-constructores) con [getters](teoria.md#getters-propiedades-calculadas) y `copyWith` | 3 |
+| R2, R4 | Un rectángulo de color con un texto que se lea sobre él, y que se pueda pulsar | Un [`StatelessWidget`](teoria.md#statelesswidget) con [`Container`](teoria.md#container-y-boxdecoration), [la luminancia](teoria.md#los-colores) y [`GestureDetector`](teoria.md#gesturedetector) | 4 |
 | R1 a R4 | La pantalla dividida en cuatro piezas con nombre, una debajo de otra, que se reparten el alto | [La pantalla en piezas](teoria.md#la-pantalla-en-piezas-de-arriba-abajo), con [`Column`](teoria.md#column-row-y-center) y [`Expanded`](teoria.md#expanded) | 5 |
 | R2 a R4 | Que la pantalla se redibuje sola cuando cambian los datos | El [estado](teoria.md#el-estado-y-la-reconstrucción): [`setState`](teoria.md#statefulwidget-y-setstate) | 5 |
-| R2, R4 | Las entradas, una al lado de otra, y la operación con su color | [`Row`](teoria.md#column-row-y-center) y el panel del paso 4 | 6 |
-| R3 | Paneles que se deslizan y saber cuál queda en el centro | [`PageView`](teoria.md#pageview-y-pagecontroller) y su `PageController`, en un [`StatefulWidget`](teoria.md#statefulwidget-y-setstate) | 7 |
+| R2, R4 | Las entradas, una al lado de otra; B solo si la puerta la usa, y la salida centrada, a la mitad del ancho | [`Row`](teoria.md#column-row-y-center), un `if` con [`Spacer`](teoria.md#spacer) y [`FractionallySizedBox`](teoria.md#fractionallysizedbox) | 6 |
+| R3 | Un marco fijo y, encima, nombres que se deslizan; saber cuál queda en el centro | [`Stack`](teoria.md#stack), un [borde](teoria.md#container-y-boxdecoration), [`PageView`](teoria.md#pageview-y-pagecontroller) y su `PageController`, en un [`StatefulWidget`](teoria.md#statefulwidget-y-setstate) | 7 |
 | R5 | Que el giro no borre el estado | En Flutter, el [giro no destruye la pantalla](teoria.md#el-giro-de-pantalla-en-flutter) | 7 |
 | R2 a R4 | Sacar el estado de la pantalla, a su propia capa | El [ViewModel](teoria.md#el-viewmodel), con [`ChangeNotifier`](teoria.md#changenotifier-y-notifylisteners) y [`ListenableBuilder`](teoria.md#listenablebuilder) | 8 |
 | R6 | Un archivo instalable | El [APK](teoria.md#el-apk) | 10 |
@@ -130,7 +130,7 @@ El código se reparte en tres [capas](teoria.md#las-capas). Cada una tiene un so
 │ PANTALLA (widgets de Flutter)                   pasos 4 a 8  │
 │   main.dart               arranca la app                     │
 │   pantalla_puertas.dart   la pantalla y sus piezas           │
-│   selector_puerta.dart    el carrusel de puertas             │
+│   selector_puerta.dart    el marco y el carrusel de puertas  │
 │   panel.dart              un rectángulo de color con texto   │
 └───────────────┬─────────────────────────────▲────────────────┘
                 │ avisa: cambiarA(),          │ entrega el circuito
@@ -144,7 +144,7 @@ El código se reparte en tres [capas](teoria.md#las-capas). Cada una tiene un so
 ┌───────────────▼──────────────────────────────────────────────┐
 │ MODELO (Dart, sin Flutter)                      pasos 2 y 3  │
 │   puerta.dart     las puertas y cómo calcula cada una        │
-│   circuito.dart   A, B y la puerta; la salida y la operación │
+│   circuito.dart   A, B y la puerta; la salida                │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -153,12 +153,12 @@ Lo que sabe y lo que no sabe cada pieza:
 | Pieza | Capa | Lo que sabe | Lo que **no** sabe |
 |---|---|---|---|
 | `Puerta` | Modelo | Qué puertas hay, si usan B y cómo calcula cada una | Que hay una pantalla, colores o paneles |
-| `Circuito` | Modelo | Cuánto valen A y B, qué puerta hay, la salida y cómo se escribe la operación | Quién lo cambia ni cómo se dibuja |
+| `Circuito` | Modelo | Cuánto valen A y B, qué puerta hay y cuál es la salida | Quién lo cambia ni cómo se dibuja |
 | `CircuitoViewModel` | ViewModel | Cuál es el circuito ahora, cómo cambiarlo y que tiene que avisar | Que se dibuja con paneles o qué colores hay |
 | `PantallaPuertas` | Pantalla | Qué piezas hay, en qué orden y cuánto alto ocupa cada una. Da a cada pieza el circuito y a quién avisar | Cómo se dibuja cada pieza por dentro |
-| `Titulo`, `Entradas`, `Entrada` y `Resultado` | Pantalla | Cómo se dibuja su parte: qué texto y qué color lleva cada panel | Quién guarda el circuito ni qué pasa al pulsar: solo avisan |
-| `SelectorPuerta` | Pantalla | Cómo se deslizan las puertas y cuál queda en el centro | Qué pasa cuando se elige una: solo avisa |
-| `Panel` | Pantalla | Dibujar un rectángulo de color con un texto | Qué es un circuito o una puerta: recibe el texto hecho |
+| `Titulo`, `Entradas`, `Entrada` y `Resultado` | Pantalla | Cómo se dibuja su parte: qué paneles hay, con qué texto y qué color | Quién guarda el circuito ni qué pasa al pulsar: solo avisan |
+| `SelectorPuerta` | Pantalla | Cómo se deslizan los nombres de las puertas y cuál queda en el marco | Qué pasa cuando se elige una: solo avisa |
+| `Panel` | Pantalla | Dibujar un rectángulo de color con un texto que se lea sobre él | Qué es un circuito o una puerta: recibe el texto hecho |
 
 Los `import` que VS Code va añadiendo a cada archivo lo confirman:
 
@@ -166,7 +166,7 @@ Los `import` que VS Code va añadiendo a cada archivo lo confirman:
 - `circuito_view_model.dart` importa el modelo y `material_ui`, pero solo para `ChangeNotifier`: no usa ningún widget.
 - Solo los archivos de la pantalla usan widgets.
 
-Por eso **el modelo se puede cambiar sin tocar la pantalla**, y al revés. Por ejemplo, para añadir la puerta NAND basta con una línea más en la lista de `Puerta` y otra en su `switch`: el carrusel, los colores y la operación la incluyen solos.
+Por eso **el modelo se puede cambiar sin tocar la pantalla**, y al revés. Por ejemplo, para añadir la puerta NAND basta con una línea más en la lista de `Puerta` y otra en su `switch`: el carrusel y la salida la incluyen solos.
 
 ## 4. La conexión entre capas
 
@@ -210,18 +210,18 @@ ListenableBuilder(
 | Pieza | Lo que se calcula | Antes | Después |
 |---|---|---|---|
 | `Entrada` de A | `valor.comoBit()`, con `valor: circuito.a` | `'0'` | `'1'` |
-| `Entrada` de A | `colorDe(valor)` | `rojo` | `verde` |
+| `Entrada` de A | `colorDe(valor)` | `apagado` | `encendido` |
 | `Resultado` | `circuito.salida`, es decir, `Puerta.and.calcular(true, false)` | `false` | `false` |
-| `Resultado` | `circuito.operacion` | `'0 AND 0 = 0'` | `'1 AND 0 = 0'` |
-| `Resultado` | `colorDe(circuito.salida)` | `rojo` | `rojo` |
+| `Resultado` | `circuito.salida.comoBit()` | `'0'` | `'0'` |
+| `Resultado` | `colorDe(circuito.salida)` | `apagado` | `apagado` |
 
-**5 · Se ve el cambio.** El panel A se pone verde con un 1, y abajo se lee «1 AND 0 = 0».
+**5 · Se ve el cambio.** El panel A se enciende con un 1. La salida sigue apagada, con un 0, porque 1 AND 0 es 0.
 
-Nadie ha dicho «pon el panel A en verde». La pantalla **siempre dibuja lo que dice el circuito**: para cambiar lo que se ve, se cambia el circuito.
+Nadie ha dicho «enciende el panel A». La pantalla **siempre dibuja lo que dice el circuito**: para cambiar lo que se ve, se cambia el circuito.
 
 ### Al deslizar hasta otra puerta (R3, R4)
 
-**1 · El carrusel cambia de página.** `SelectorPuerta` tiene un [`PageView`](teoria.md#pageview-y-pagecontroller). Cuando otra puerta pasa a estar en el centro, más de la mitad, ejecuta su `onPageChanged`, que es el método `_avisar`, con el número de esa página:
+**1 · El carrusel cambia de página.** `SelectorPuerta` tiene un marco fijo y, encima, un [`PageView`](teoria.md#pageview-y-pagecontroller) con los nombres. Cuando otro nombre pasa a estar en el centro, más de la mitad, ejecuta su `onPageChanged`, que es el método `_avisar`, con el número de esa página:
 
 ```dart
 onPageChanged: _avisar,
@@ -233,10 +233,10 @@ void _avisar(int pagina) => widget.onPuerta(Puerta.values[pagina]);
 
 **3 · La pantalla se reconstruye.**
 
-- `SelectorPuerta` recibe la puerta nueva en `widget.puerta`, y a cada `PaginaPuerta` le dice si es la elegida: `elegida: Puerta.values[pagina] == widget.puerta`. La elegida se pinta de azul.
-- Si la puerta es NOT, `circuito.puerta.usaB` es `false`: `Entradas` crea la entrada B con `usada: false`, y `Entrada` la pinta de gris. `Resultado` escribe `circuito.operacion` sin B, «NOT 1 = 0».
+- `SelectorPuerta` recibe la puerta nueva en `widget.puerta`, y a cada `PaginaPuerta` le dice si es la elegida: `elegida: Puerta.values[pagina] == widget.puerta`. La elegida se escribe en negro, y las demás en gris.
+- Si la puerta es NOT, `circuito.puerta.usaB` es `false`: `Entradas` no crea la entrada B, sino un `Spacer`, un hueco del mismo ancho, y A sigue a la mitad. `Resultado` muestra `circuito.salida`, que con NOT solo depende de A.
 
-El carrusel tiene **su propio estado**, la página en la que está, en su `PageController`. Pero **no decide** qué puerta usa el circuito, ni siquiera cuál se pinta de azul: solo avisa. Quien lo decide es el ViewModel.
+El carrusel tiene **su propio estado**, la página en la que está, en su `PageController`. Pero **no decide** qué puerta usa el circuito, ni siquiera cuál se escribe en negro: solo avisa. Quien lo decide es el ViewModel.
 
 ### Al girar el móvil (R5)
 
@@ -281,16 +281,16 @@ Lo mismo pasa dentro de la pantalla: `PantallaPuertas` da a cada pieza lo que ti
 | Decisión | Por qué |
 |---|---|
 | La salida es un **getter** (`get`), no un valor guardado | Se calcula cada vez a partir de A, B y la puerta, así que nunca puede quedar desfasada |
-| La operación («1 XOR 0 = 1») también se calcula en `Circuito` | Solo depende de los datos del circuito. La pantalla recibe el texto hecho y no hace cuentas |
 | `Circuito` tiene sus propiedades **`final`**, y cada cambio es una copia con **`copyWith`** | Nadie puede cambiar un circuito por dentro. Dart no escribe `copyWith` solo, así que se escribe a mano: es una función corta |
 | Las puertas son un **`enum`**, y `usaB` va en su **constructor** | Cada puerta es un valor fijo con sus datos. Para añadir una puerta basta con añadirla a la lista y al `switch`. Si falta en el `switch`, la app no compila: no se puede olvidar |
 | `_circuito` es **privado**, y hacia fuera solo se ve el getter `circuito` | Solo el ViewModel puede cambiar el circuito. La pantalla puede leerlo, pero no cambiarlo |
 | **La pantalla se divide en piezas con nombre**: `Titulo`, `Entradas`, `SelectorPuerta` y `Resultado`. Cada clase se queda en un solo nivel | `PantallaPuertas` se lee como el dibujo de la app, de arriba abajo, sin detalles. Cada pieza se entiende sola, tiene su vista previa y se cambia sin tocar las demás |
-| **Un solo widget `Panel`** para las entradas, las puertas y la operación | Los tres son lo mismo: un rectángulo de color con un texto. `Panel` no guarda nada: recibe lo que muestra y, si se puede pulsar, qué hacer. El título no es un panel: es solo un texto |
+| **Un solo widget `Panel`** para las entradas y la salida | Las tres son lo mismo: un rectángulo de color con un texto. `Panel` no guarda nada: recibe lo que muestra y, si se puede pulsar, qué hacer. El título no es un panel: es solo un texto |
 | El alto se reparte con **`Expanded`** (`flex` 1, 2, 2 y 2) | El título y cada fila de paneles ocupan una parte del alto, sea cual sea el tamaño de la pantalla, también en horizontal |
-| Los colores, **en constantes**, en un solo sitio | Si cambia un color, se cambia en una línea, y se ve qué significa cada uno |
+| Los colores, **en constantes**, en un solo sitio, y como un LED: encendido y apagado | Si cambia un color, se cambia en una línea, y se ve qué significa cada uno. El texto del panel se pone negro o blanco según lo claro que sea el fondo, así se lee siempre |
 | El ViewModel se crea **en `main`**, una sola vez | Así hay un solo circuito para toda la app, y ninguna reconstrucción crea otro |
-| Con NOT, B **se puede seguir pulsando**, aunque se vea gris | B conserva su valor, y al volver a otra puerta se usa. NOT simplemente no la mira |
+| Con NOT, **B no se dibuja**, y en su sitio queda un hueco | Lo que no cuenta no se ve. B conserva su valor en el circuito, y al volver a otra puerta reaparece con él. El hueco hace que A no cambie de tamaño |
+| **La puerta es un marco fijo**, y lo que se desliza son los nombres | Siempre hay una sola puerta, la del marco. Los nombres vecinos, en gris y muy cerca, dicen que hay más y que se pueden deslizar |
 
 ---
 
@@ -302,9 +302,9 @@ La pantalla se construye **de arriba abajo**, por niveles ([la pantalla en pieza
 
 | Paso | Nivel | Qué se ve en la vista previa |
 |---|---|---|
-| 5 | **El esqueleto**: la pantalla con sus cuatro piezas, que de momento son paneles con su nombre | Cuatro paneles, uno debajo de otro |
+| 5 | **El esqueleto**: la pantalla con sus cuatro piezas, que de momento son paneles grises con su nombre | Cuatro paneles, uno debajo de otro |
 | 6 | **Las piezas**: el título, las entradas y el resultado de verdad | La app, menos el carrusel |
-| 7 | **El detalle**: el carrusel de puertas | La app entera |
+| 7 | **El detalle**: el marco y el carrusel de puertas | La app entera |
 
 Así, cada paso cambia **un solo nivel**, y lo de arriba ya no se toca: la pantalla del paso 5 se queda como está.
 
@@ -312,30 +312,47 @@ La pantalla guarda primero el circuito ella misma, con [`setState`](teoria.md#st
 
 ## Paso 0 · Crear el proyecto
 
-**Qué se quiere.** Un proyecto nuevo de Flutter, que se ejecute en el emulador.
+**Qué se quiere.** Un proyecto nuevo de Flutter, que se ejecute en el emulador y en Chrome.
 
-**Dónde.** En una [terminal](teoria.md#la-terminal-y-la-orden-flutter), dentro de la carpeta donde se guardan los proyectos ([el proyecto y sus carpetas](teoria.md#el-proyecto-y-sus-carpetas)).
+**Dónde.** En una [terminal](teoria.md#la-terminal-y-la-orden-flutter), dentro de `C:\dam2627\pmdm`, la carpeta de los proyectos de PMDM.
 
 **Cómo.**
 
-1. Crea el proyecto:
+1. Abre una terminal en VS Code, con *Terminal > New Terminal*, y entra en la carpeta de los proyectos:
 
    ```
-   flutter create --project-name puertas_logicas --org com.example --platforms android puertas-logicas-flutter
+   cd C:\dam2627\pmdm
    ```
 
-2. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
-3. Elige el emulador como dispositivo:
+2. Crea el proyecto:
+
+   ```
+   flutter create --project-name puertas_logicas --org com.example --platforms android,web puertas-logicas-flutter
+   ```
+
+3. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
+4. Elige el emulador como dispositivo:
    - Abajo a la derecha, en la barra de estado, se ve el dispositivo elegido. Al pulsarlo se abre la lista: elige el emulador. Si está apagado, al elegirlo arranca.
    - Si no hay ninguno, se crea en el *Device Manager* de Android Studio ([el emulador](teoria.md#el-emulador)).
-4. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
+   - También se puede elegir **Chrome**: la app se abre en una ventana del navegador, sin emulador ([Flutter en Chrome](teoria.md#flutter-en-chrome)).
+5. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
    - La app se ve en la ventana del emulador.
    - Arriba aparece una barra pequeña con los botones de la app en marcha: recargar, reiniciar y parar.
 
 **Lo importante.**
 
-- **La carpeta y el nombre del paquete no son iguales.** El nombre de un paquete de Dart solo admite minúsculas, cifras y `_`, así que es `puertas_logicas`; la carpeta es `puertas-logicas-flutter`, como el programa.
-- **`--org com.example`** forma el identificador de la app en Android, `com.example.puertas_logicas`, y **`--platforms android`** crea solo la parte de Android.
+- **La orden de crear, pieza a pieza**, de izquierda a derecha:
+
+  | Pieza | Qué dice |
+  |---|---|
+  | `flutter create` | Crea un proyecto nuevo, copiando la plantilla de Flutter |
+  | `--project-name puertas_logicas` | El nombre del **paquete**: el proyecto es un [paquete de Dart](teoria.md#el-proyecto-también-es-un-paquete), y este es su nombre. Queda en la primera línea de `pubspec.yaml` (`name: puertas_logicas`), en los `import` de los archivos de `lib/` (`package:puertas_logicas/puerta.dart`) y en el identificador de la app. Solo admite minúsculas, cifras y `_` |
+  | `--org com.example` | La organización: el principio del identificador de la app en Android. Con el nombre del paquete detrás, queda `com.example.puertas_logicas`, que distingue la app de cualquier otra en el móvil |
+  | `--platforms android,web` | Para qué sistemas se crea: Android y la web, la de Chrome. Van separados por una coma, **sin espacios** |
+  | `puertas-logicas-flutter` | La carpeta que se crea, dentro de la carpeta en la que está la terminal |
+
+- **Las opciones empiezan por `--`** y van antes de la carpeta. Su orden entre ellas da igual ([la orden flutter](teoria.md#la-terminal-y-la-orden-flutter)).
+- **La carpeta y el nombre del paquete no son iguales.** El paquete es `puertas_logicas`, con `_`; la carpeta es `puertas-logicas-flutter`, como el programa. Sin `--project-name`, Flutter tomaría el nombre de la carpeta, que lleva `-`, y no podría crear el proyecto.
 - **Mientras la app está en marcha, basta con guardar**: el cambio llega solo al emulador (se ve en el paso 7). **Mayús + F5**, o el cuadrado rojo de la barra, para la app.
 - El código está en `lib/`. La plantilla trae un único archivo, `main.dart`, con una app de ejemplo: un contador.
 
@@ -423,7 +440,7 @@ enum Puerta {
 
 ## Paso 3 · El circuito
 
-**Qué se quiere.** Un objeto con todo lo que hay que dibujar: cuánto valen A y B, qué puerta hay, la salida y la operación escrita (R1, R2, R4).
+**Qué se quiere.** Un objeto con todo lo que hay que dibujar: cuánto valen A y B, qué puerta hay y cuál es la salida (R1, R2, R4).
 
 **Dónde.** En un archivo nuevo, `lib/circuito.dart`.
 
@@ -440,11 +457,6 @@ class Circuito {
 
   // La salida no se guarda: se calcula cada vez, a partir de las entradas y la puerta
   bool get salida => puerta.calcular(a, b);
-
-  // La operación escrita, por ejemplo «1 XOR 0 = 1» o «NOT 1 = 0»
-  String get operacion => puerta.usaB
-      ? '${a.comoBit()} ${puerta.nombre} ${b.comoBit()} = ${salida.comoBit()}'
-      : '${puerta.nombre} ${a.comoBit()} = ${salida.comoBit()}';
 
   // Una copia del circuito, cambiando solo lo que se indique
   Circuito copyWith({bool? a, bool? b, Puerta? puerta}) =>
@@ -464,8 +476,7 @@ extension Bit on bool {
 - **`this.a` en el constructor** guarda el argumento en la propiedad `a`, sin escribir nada más.
 - **Las tres propiedades son [`final`](teoria.md#var-final-y-const)**: un circuito no se puede cambiar. Para «cambiarlo», se hace una copia.
 - **`const` delante del constructor** permite crear circuitos constantes, como `const Circuito()`, que Dart crea una sola vez.
-- **`salida` y `operacion` son [getters](teoria.md#getters-propiedades-calculadas).** No guardan nada: su `get` se ejecuta cada vez que se leen. Si cambia A, la salida ya es otra.
-- **`operacion` usa [interpolación](teoria.md#interpolación-de-texto)**: `${…}` mete un valor dentro de un `String`. El operador `? :` elige entre dos textos: con B o sin ella.
+- **`salida` es un [getter](teoria.md#getters-propiedades-calculadas).** No guarda nada: su `get` se ejecuta cada vez que se lee. Si cambia A, la salida ya es otra.
 - **`copyWith` hace la copia.** Recibe lo que cambia, todo opcional y [con `?`](teoria.md#tipos-que-admiten-null): si no se da, es `null`, y `a ?? this.a` usa entonces el valor de ahora. `circuito.copyWith(a: true)` es otro circuito, igual salvo A.
 - **`comoBit` es un [método de extensión](teoria.md#métodos-de-extensión)**: se escribe fuera de la clase, en `extension Bit on bool`, pero se usa como si fuera de `bool`. Por eso se puede escribir `circuito.a.comoBit()`, y dentro `this` es ese `bool`.
 - **`Circuito` no sabe nada de Flutter**: es la misma clase que se usaría en un programa de Dart por consola. Hace de **estado de la pantalla**: con él se sabe todo lo que se ve.
@@ -474,7 +485,7 @@ extension Bit on bool {
 
 ## Paso 4 · El panel
 
-**Qué se quiere.** Un rectángulo de color, con las esquinas redondeadas y un texto en el centro, que se pueda pulsar o no. Con él se hacen las entradas, las puertas y la operación (R2, R4).
+**Qué se quiere.** Un rectángulo de color, con las esquinas redondeadas y un texto en el centro, que se pueda pulsar o no. Con él se hacen las entradas y la salida, y, de momento, las piezas provisionales del esqueleto (R2, R4).
 
 **Dónde.** En un archivo nuevo, `lib/panel.dart`.
 
@@ -482,13 +493,14 @@ extension Bit on bool {
 
 ```dart
 // Los colores de la app
-const verde = Color(0xFF2E7D32); // 1
-const rojo = Color(0xFFC62828); // 0
-const azul = Color(0xFF1565C0); // la puerta elegida
-const gris = Color(0xFF607D8B); // las demás puertas y la entrada que no se usa
+const encendido = Color(0xFF00FF00); // 1: verde puro, como un LED encendido
+const apagado = Color(0xFF1B3A1F); // 0: verde casi negro, como un LED apagado
+const gris = Color(
+  0xFFCFD8DC,
+); // las piezas provisionales, mientras se construye la pantalla
 
-// El color de un valor: verde si es 1, rojo si es 0
-Color colorDe(bool valor) => valor ? verde : rojo;
+// El color de un valor: encendido si es 1, apagado si es 0
+Color colorDe(bool valor) => valor ? encendido : apagado;
 
 // Un rectángulo de color con un texto en el centro.
 // No guarda nada: recibe lo que tiene que mostrar y, si se puede pulsar, qué hacer al pulsarlo
@@ -514,10 +526,11 @@ class Panel extends StatelessWidget {
           color: color,
           borderRadius: BorderRadius.circular(16),
         ),
+        // Sobre un fondo claro, el texto va oscuro para que se lea; sobre uno oscuro, blanco
         child: Text(
           texto,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: color.computeLuminance() > 0.5 ? Colors.black : Colors.white,
             fontSize: 36,
             fontWeight: FontWeight.bold,
           ),
@@ -529,13 +542,14 @@ class Panel extends StatelessWidget {
 
 // Vista previa: VS Code dibuja el panel sin ejecutar la app (Flutter Widget Preview)
 @Preview(name: 'Panel', size: Size(160, 120))
-Widget panelPreview() => const Panel(texto: '1', color: verde);
+Widget panelPreview() => const Panel(texto: '1', color: encendido);
 ```
 
 **Lo importante.**
 
 - **Los widgets vienen de `material_ui`**: el primero que se escribe sale en rojo, y **Ctrl + .** añade `import 'package:material_ui/material_ui.dart';`, que trae todos los de Flutter y Material. Lo llevan todos los archivos de la pantalla.
-- **Los colores son constantes**, escritos en [hexadecimal](teoria.md#los-colores): `0xFF2E7D32` es opaco (`FF`) y luego rojo, verde y azul. `colorDe` decide el color de un valor en un solo sitio.
+- **Los colores son constantes**, escritos en [hexadecimal](teoria.md#los-colores): `0xFF00FF00` es opaco (`FF`) y luego rojo (`00`), verde (`FF`, el máximo) y azul (`00`): verde puro. `colorDe` decide el color de un valor en un solo sitio. `gris` es para las piezas provisionales del paso 5.
+- **El color del texto depende del fondo.** `color.computeLuminance()` dice lo claro que es un color, de 0 (negro) a 1 (blanco). Sobre un fondo claro, como el verde encendido o el gris, el texto va negro; sobre uno oscuro, blanco. Por eso el `TextStyle` ya no es `const`: depende del color que se recibe.
 - **`Panel` es un [`StatelessWidget`](teoria.md#statelesswidget)**: un trozo de pantalla que no guarda nada que cambie. Su método `build` dice cómo se dibuja.
 - **Las propiedades dicen todo lo que el panel necesita**:
   - `texto` y `color`, obligatorios: [`required`](teoria.md#parámetros-con-nombre-required-y-valor-por-defecto);
@@ -548,7 +562,7 @@ Widget panelPreview() => const Panel(texto: '1', color: verde);
 - **El texto se mide en [píxeles lógicos](teoria.md#los-tamaños-píxeles-lógicos)**: `fontSize: 36`.
 - **`@Preview`** marca `panelPreview` como [vista previa](teoria.md#la-vista-previa-de-widgets): VS Code la dibuja sin ejecutar la app. `Preview` sale en rojo hasta que **Ctrl + .** añade su `import`, `package:flutter/widget_previews.dart`.
 
-**Comprueba que…** en el panel **Flutter Widget Preview** (su icono en la barra de la izquierda de VS Code, o **Ctrl + Mayús + P** › *Flutter: Show Widget Preview*) sale un rectángulo verde con un 1. La primera vez tarda en arrancar.
+**Comprueba que…** en el panel **Flutter Widget Preview** (su icono en la barra de la izquierda de VS Code, o **Ctrl + Mayús + P** › *Flutter: Show Widget Preview*) sale un rectángulo verde encendido con un 1, en negro. La primera vez tarda en arrancar.
 
 ## Paso 5 · El esqueleto de la pantalla
 
@@ -642,7 +656,7 @@ class Entradas extends StatelessWidget {
   }
 }
 
-// La operación con su resultado. De momento, un panel gris con su nombre
+// La salida. De momento, un panel gris con su nombre
 class Resultado extends StatelessWidget {
   const Resultado({super.key, required this.circuito});
 
@@ -662,7 +676,7 @@ Widget pantallaPuertasPreview() => const PantallaPuertas();
 **5.2 · El carrusel, de momento solo la puerta que recibe.** En `selector_puerta.dart`:
 
 ```dart
-// Las puertas, una al lado de otra, desplazables. De momento, solo la puerta que recibe
+// La puerta, con su nombre. De momento, un panel gris con el nombre de la puerta que recibe
 class SelectorPuerta extends StatelessWidget {
   const SelectorPuerta({
     super.key,
@@ -675,7 +689,7 @@ class SelectorPuerta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Panel(texto: puerta.nombre, color: azul);
+    return Panel(texto: puerta.nombre, color: gris);
   }
 }
 ```
@@ -685,10 +699,14 @@ class SelectorPuerta extends StatelessWidget {
 ```dart
 void main() {
   runApp(
-    const MaterialApp(
+    MaterialApp(
       title: 'puertas-logicas-flutter',
       debugShowCheckedModeBanner: false,
-      home: PantallaPuertas(),
+      // En el ordenador, el carrusel también se arrastra con el ratón (por ejemplo, en Chrome)
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: PointerDeviceKind.values.toSet(),
+      ),
+      home: const PantallaPuertas(),
     ),
   );
 }
@@ -707,14 +725,16 @@ void main() {
 - **[`Scaffold`](teoria.md#scaffold-y-safearea)** es el armazón de la pantalla, con el fondo del tema, y **[`SafeArea`](teoria.md#scaffold-y-safearea)** aparta el contenido de la barra de estado y de la de navegación. **`Padding`** deja 16 de margen alrededor.
 - **`pantallaPuertasPreview`** dibuja la pantalla entera, con `size: Size(360, 640)`: el tamaño de un móvil, en píxeles lógicos.
 - **`main`** es lo primero que se ejecuta. `runApp` arranca la app con un [`MaterialApp`](teoria.md#material-3-y-materialapp), que le da el tema de Material 3, y `home` es la pantalla que se ve. `debugShowCheckedModeBanner: false` quita la etiqueta «DEBUG» de la esquina.
+- **`scrollBehavior`** dice con qué se puede arrastrar lo que se desliza, como el carrusel de las puertas. Flutter, de serie, deja arrastrar con el dedo y con el touchpad, pero **no con el ratón**. `PointerDeviceKind.values.toSet()` son todos los dispositivos, ratón incluido: así, en Chrome, el carrusel se arrastra con el ratón igual que con el dedo en el móvil ([arrastrar con el ratón](teoria.md#scrollbehavior-arrastrar-con-el-ratón)).
+- **El `const` va en `PantallaPuertas()` y no en `MaterialApp`**: `copyWith` crea el objeto al ejecutarse, así que `MaterialApp` ya no puede ser constante.
 
-**Comprueba que…** con `pantalla_puertas.dart` abierto, el panel **Flutter Widget Preview** muestra cuatro paneles, uno debajo de otro: «Título», «Entradas» y «Resultado» en gris, y «AND» en azul. El título ocupa la mitad que los demás.
+**Comprueba que…** con `pantalla_puertas.dart` abierto, el panel **Flutter Widget Preview** muestra cuatro paneles grises, uno debajo de otro: «Título», «Entradas», «AND» y «Resultado». El título ocupa la mitad que los demás.
 
 ![El esqueleto de la pantalla](img/esqueleto.png)
 
 ## Paso 6 · Las piezas
 
-**Qué se quiere.** El título, las entradas A y B y el resultado, de verdad: A y B cambian al pulsarlas, y abajo se ve la operación (R1, R2, R4).
+**Qué se quiere.** El título, las entradas A y B y la salida, de verdad: A y B cambian al pulsarlas, B desaparece con una puerta que no la usa, y abajo se ve la salida (R1, R2, R4).
 
 **Dónde.** En `lib/pantalla_puertas.dart`.
 
@@ -736,7 +756,7 @@ class Titulo extends StatelessWidget {
   }
 }
 
-// Las entradas A y B, una al lado de otra. B se ve gris si la puerta no la usa
+// Las entradas A y B, una al lado de otra. B solo se dibuja si la puerta la usa
 class Entradas extends StatelessWidget {
   const Entradas({
     super.key,
@@ -754,45 +774,38 @@ class Entradas extends StatelessWidget {
     return Row(
       spacing: 16,
       children: [
-        Expanded(
-          child: Entrada(valor: circuito.a, usada: true, onTap: onA),
-        ),
-        Expanded(
-          child: Entrada(
-            valor: circuito.b,
-            usada: circuito.puerta.usaB,
-            onTap: onB,
-          ),
-        ),
+        Expanded(child: Entrada(valor: circuito.a, onTap: onA)),
+        if (circuito.puerta.usaB)
+          Expanded(child: Entrada(valor: circuito.b, onTap: onB))
+        else
+          const Spacer(), // el hueco de B: A sigue a la mitad del ancho
       ],
     );
   }
 }
 
-// Una entrada: 0 o 1, en verde o en rojo, o en gris si no se usa. Se pulsa para cambiarla
+// Una entrada: 0 o 1, encendida o apagada. Se pulsa para cambiarla
 class Entrada extends StatelessWidget {
   const Entrada({
     super.key,
     required this.valor,
-    required this.usada,
     required this.onTap,
   });
 
   final bool valor;
-  final bool usada;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Panel(
       texto: valor.comoBit(),
-      color: usada ? colorDe(valor) : gris,
+      color: colorDe(valor),
       onTap: onTap,
     );
   }
 }
 
-// La operación con su resultado, en verde o en rojo según la salida
+// La salida: 1 o 0, encendida o apagada, en el centro y a la mitad del ancho, como una entrada
 class Resultado extends StatelessWidget {
   const Resultado({super.key, required this.circuito});
 
@@ -800,7 +813,15 @@ class Resultado extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Panel(texto: circuito.operacion, color: colorDe(circuito.salida));
+    return Center(
+      child: FractionallySizedBox(
+        widthFactor: 0.5,
+        child: Panel(
+          texto: circuito.salida.comoBit(),
+          color: colorDe(circuito.salida),
+        ),
+      ),
+    );
   }
 }
 ```
@@ -808,27 +829,28 @@ class Resultado extends StatelessWidget {
 **Lo importante.**
 
 - **Cada pieza se queda en su nivel.** `Entradas` dice que hay dos entradas, una al lado de otra; cómo es una entrada lo dice `Entrada`. `Entrada` y `Resultado` usan el `Panel` del paso 4.
-- **`Entradas` recibe el circuito entero, y a cada `Entrada` le da solo lo que necesita**: su valor, si se usa y qué hacer al pulsarla. `Entrada` no sabe qué es un circuito.
-- **`usada: circuito.puerta.usaB`**: la entrada B se ve gris con una puerta que no usa B. La A siempre se usa.
+- **`Entradas` recibe el circuito entero, y a cada `Entrada` le da solo lo que necesita**: su valor y qué hacer al pulsarla. `Entrada` no sabe qué es un circuito.
 - **[`Row`](teoria.md#column-row-y-center)** pone las entradas una al lado de otra. Cada una va en un `Expanded` sin `flex`, que vale 1: la mitad del ancho.
+- **`if (circuito.puerta.usaB) … else …`, dentro de la lista `children`**, decide si B se dibuja ([`if` en una lista](teoria.md#if-dentro-de-una-lista)). Si no, se pone un [`Spacer`](teoria.md#spacer), un hueco vacío que ocupa lo mismo que un `Expanded`: así A sigue ocupando la mitad y no se estira. La A siempre se dibuja.
+- **`Resultado`** pone el panel de la salida en el centro, con `Center`, y a la mitad del ancho, con [`FractionallySizedBox`](teoria.md#fractionallysizedbox)`(widthFactor: 0.5)`: mide lo mismo que una entrada.
 - **`onA` y `onB` son de tipo [`VoidCallback`](teoria.md#funciones-anónimas-y-tipos-función)**: una función sin parámetros que no devuelve nada.
 - **El título es un [`Text`](teoria.md#text-y-textstyle) dentro de un `Center`**, sin fondo, y es `const`: nunca cambia.
 
 **Comprueba que…** en la vista previa de la pantalla:
 
-1. Se ven el título, A y B en rojo con un 0, AND en azul y, abajo, «0 AND 0 = 0» en rojo (R1).
-2. Al pulsar A con el ratón, se pone verde con un 1, y abajo se lee «1 AND 0 = 0» (R2).
+1. Se ven el título, A y B apagadas con un 0, el panel gris de AND y, abajo, la salida apagada con un 0 (R1).
+2. Al pulsar A con el ratón, se enciende con un 1; la salida sigue en 0. Al pulsar B, se encienden B y la salida (R2, R4).
 
 ## Paso 7 · El carrusel de puertas
 
-**Qué se quiere.** Las puertas, una al lado de otra, que se deslizan con el dedo. La del centro se ve en azul, y cuando otra pasa al centro se avisa de cuál es (R3).
+**Qué se quiere.** Un marco fijo en el centro y, encima, los nombres de las puertas en fila, que se deslizan con el dedo. El nombre de la puerta elegida se ve en negro y los vecinos en gris, y cuando otro pasa al centro se avisa de cuál es (R3).
 
 **Dónde.** En `lib/selector_puerta.dart`.
 
 **Cómo.** Sustituye todo el contenido de `selector_puerta.dart`, salvo los `import`, por:
 
 ```dart
-// Las puertas, una al lado de otra, desplazables. Cuenta la que queda en el centro
+// La puerta: un marco en el centro, con su nombre. Se deslizan los nombres, y cuenta el del marco
 class SelectorPuerta extends StatefulWidget {
   const SelectorPuerta({
     super.key,
@@ -845,22 +867,29 @@ class SelectorPuerta extends StatefulWidget {
 
 class _SelectorPuertaState extends State<SelectorPuerta> {
   // Dónde está el carrusel. Empieza en la puerta que se recibe,
-  // y cada puerta ocupa el 40 % del ancho, así que a los lados se ven las vecinas
+  // y cada nombre ocupa el 30 % del ancho, como el marco: a los lados se ven los vecinos, muy cerca
   late final PageController carrusel = PageController(
     initialPage: widget.puerta.index,
-    viewportFraction: 0.4,
+    viewportFraction: 0.3,
   );
 
+  // Un marco fijo en el centro y, por encima, los nombres de las puertas en fila, que se deslizan
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
-      controller: carrusel,
-      itemCount: Puerta.values.length,
-      onPageChanged: _avisar,
-      itemBuilder: (context, pagina) => PaginaPuerta(
-        puerta: Puerta.values[pagina],
-        elegida: Puerta.values[pagina] == widget.puerta,
-      ),
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const FractionallySizedBox(widthFactor: 0.3, child: Marco()),
+        PageView.builder(
+          controller: carrusel,
+          itemCount: Puerta.values.length,
+          onPageChanged: _avisar,
+          itemBuilder: (context, pagina) => PaginaPuerta(
+            puerta: Puerta.values[pagina],
+            elegida: Puerta.values[pagina] == widget.puerta,
+          ),
+        ),
+      ],
     );
   }
 
@@ -875,7 +904,22 @@ class _SelectorPuertaState extends State<SelectorPuerta> {
   }
 }
 
-// Una puerta del carrusel: azul si es la elegida, gris si no
+// El marco de la puerta: un borde negro grueso, que no se mueve
+class Marco extends StatelessWidget {
+  const Marco({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(width: 6),
+        borderRadius: BorderRadius.circular(16),
+      ),
+    );
+  }
+}
+
+// Una página del carrusel: el nombre de una puerta, en negro si es la elegida y en gris si no
 class PaginaPuerta extends StatelessWidget {
   const PaginaPuerta({super.key, required this.puerta, required this.elegida});
 
@@ -884,14 +928,20 @@ class PaginaPuerta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Panel(texto: puerta.nombre, color: elegida ? azul : gris),
+    return Center(
+      child: Text(
+        puerta.nombre,
+        style: TextStyle(
+          color: elegida ? Colors.black : Colors.grey,
+          fontSize: 36,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
     );
   }
 }
 
-// Vista previa: el carrusel solo, empezando en AND. Se puede deslizar
+// Vista previa: la puerta sola, empezando en AND. Se puede deslizar
 @Preview(name: 'Selector de puerta', size: Size(360, 160))
 Widget selectorPuertaPreview() =>
     SelectorPuerta(puerta: Puerta.and, onPuerta: (_) {});
@@ -903,22 +953,24 @@ Widget selectorPuertaPreview() =>
 - **Pasa de `StatelessWidget` a [`StatefulWidget`](teoria.md#statefulwidget-y-setstate)**, porque ahora guarda algo que tiene que durar entre una reconstrucción y la siguiente: el `PageController`, que sabe en qué página está el carrusel. Son dos clases:
   - `SelectorPuerta`, con lo que recibe: `puerta` y `onPuerta`;
   - `_SelectorPuertaState`, con lo que guarda, el carrusel, y el `build`. Dentro, `widget.puerta` es la puerta que recibe `SelectorPuerta`.
-- **Se lee igual que la pantalla, de arriba abajo.** El `build` dice que hay un carrusel de puertas; cada puerta es una `PaginaPuerta`, y lo que pasa al cambiar de página lo dice `_avisar`.
+- **Se lee igual que la pantalla, de arriba abajo.** El `build` dice que hay un `Marco` y, encima, un carrusel de puertas; cada nombre es una `PaginaPuerta`, y lo que pasa al cambiar de página lo dice `_avisar`.
+- **[`Stack`](teoria.md#stack)** pone sus `children` uno encima de otro: primero el marco y, encima, el carrusel. Con `fit: StackFit.expand`, todos ocupan el sitio entero. Si el marco fuera encima, taparía el carrusel y no se podría deslizar.
+- **`Marco`** es un `Container` sin fondo, con un borde negro de 6 y las esquinas redondeadas: `Border.all(width: 6)` en su [`BoxDecoration`](teoria.md#container-y-boxdecoration). No se mueve, porque no está dentro del carrusel. `FractionallySizedBox(widthFactor: 0.3)` lo deja en el 30 % del ancho, en el centro.
 - **`Puerta.values`** es la lista de las cuatro puertas, en el orden en que se escribieron, y **`puerta.index`** es la posición de una puerta en esa lista: `and` es 0 y `xor` es 3 ([`enum`](teoria.md#enum)). Así se pasa de una puerta a una página del carrusel y al revés.
 - **[`PageView.builder`](teoria.md#pageview-y-pagecontroller)** pone las páginas en fila y las desliza.
   - `itemCount` dice cuántas hay, e `itemBuilder` dibuja cada una: recibe su número (`pagina`) y devuelve la `PaginaPuerta` de su puerta.
   - `onPageChanged` se ejecuta cuando otra página pasa a estar en el centro. Es `_avisar`, un método con nombre: así se lee qué hace.
 - **`_avisar` empieza por `_`**: es [privado](teoria.md#privado-el-guion-bajo), solo lo usa este archivo. Recibe el número de la página y avisa con la puerta de esa página.
-- **El `PageController`** dice en qué página empieza (`initialPage`) y cuánto ocupa cada una: con `viewportFraction: 0.4`, el 40 % del ancho, y se ven las vecinas.
+- **El `PageController`** dice en qué página empieza (`initialPage`) y cuánto ocupa cada una: con `viewportFraction: 0.3`, el 30 % del ancho, como el marco. A los lados se ven los nombres vecinos, muy cerca, y se nota que hay que deslizar.
 - **`late final`** crea el `PageController` la primera vez que se usa, cuando ya existe `widget` ([`late`](teoria.md#late)).
 - **`dispose`** se ejecuta cuando el widget desaparece: libera el `PageController`.
-- **El azul sale de `widget.puerta`**, la puerta del circuito, y no de la página del carrusel: `PaginaPuerta` recibe `elegida`, y solo la elegida se pinta de azul. Así, lo que se ve en azul es siempre la puerta que se usa.
+- **El negro sale de `widget.puerta`**, la puerta del circuito, y no de la página del carrusel: `PaginaPuerta` recibe `elegida`, y solo la elegida se escribe en negro. Así, lo que se ve en negro es siempre la puerta que se usa.
 - **`selectorPuertaPreview`** dibuja el carrusel solo, sin pantalla ni circuito. `onPuerta: (_) {}` es una función que no hace nada: en la vista previa no hay nadie a quien avisar. El `_` es el nombre de un parámetro que no se usa.
 
 **Comprueba que…**
 
-1. En la vista previa del selector, AND sale en azul, en el centro, y OR en gris a la derecha. Se puede deslizar con el ratón, pero AND sigue en azul: en esa vista previa nadie cambia la puerta.
-2. En la vista previa de la pantalla, al pulsar A y deslizar hasta OR, OR pasa a azul y abajo se lee «1 OR 0 = 1», en verde (R3, R4).
+1. En la vista previa del selector, AND sale en negro, dentro del marco, y OR en gris a la derecha. Se puede deslizar con el ratón, pero AND sigue en negro: en esa vista previa nadie cambia la puerta.
+2. En la vista previa de la pantalla, al pulsar A y deslizar hasta OR, OR pasa a negro y la salida se enciende con un 1. Al deslizar hasta NOT, B desaparece y A no cambia de tamaño (R3, R4).
 3. **El giro, en el emulador**, porque la vista previa no gira. Ejecuta la app con **F5**, pulsa A, desliza hasta OR y gira el emulador: **todo sigue igual, A en 1 y la puerta OR** (R5).
 
 ¿Por qué no se pierde nada al girar, si el circuito está en la pantalla?
@@ -1033,6 +1085,10 @@ void main() {
     MaterialApp(
       title: 'puertas-logicas-flutter',
       debugShowCheckedModeBanner: false,
+      // En el ordenador, el carrusel también se arrastra con el ratón (por ejemplo, en Chrome)
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: PointerDeviceKind.values.toSet(),
+      ),
       home: PantallaPuertas(viewModel: viewModel),
     ),
   );
@@ -1052,7 +1108,7 @@ Los cambios en la pantalla y en `main` son solo estos:
 | `home: PantallaPuertas()` | `final viewModel = CircuitoViewModel();` y `home: PantallaPuertas(viewModel: viewModel)` |
 | Vista previa: `const PantallaPuertas()` | Vista previa: `PantallaPuertas(viewModel: CircuitoViewModel())` |
 
-Las piezas, el carrusel y los `Expanded` no cambian. **Cambia quién guarda el circuito**, no cómo se dibuja.
+Las piezas, el marco, el carrusel y los `Expanded` no cambian. **Cambia quién guarda el circuito**, no cómo se dibuja.
 
 **Lo importante.**
 
@@ -1082,14 +1138,13 @@ Las piezas, el carrusel y los `Expanded` no cambian. **Cambia quién guarda el c
 
 | Nº | Qué se hace | Qué tiene que pasar | Requisito |
 |---|---|---|---|
-| 1 | Abrir la app | A y B en rojo con un 0, AND en azul, «0 AND 0 = 0» en rojo | R1 |
-| 2 | Pulsar A | A en verde con un 1; «1 AND 0 = 0» | R2 |
-| 3 | Pulsar B | B en verde con un 1; «1 AND 1 = 1», en verde | R2, R4 |
-| 4 | Deslizar hasta XOR | XOR en el centro, en azul; «1 XOR 1 = 0», en rojo | R3, R4 |
-| 5 | Deslizar hasta NOT | B en gris; «NOT 1 = 0» | R4 |
-| 6 | Pulsar B | B sigue en gris, y la operación no cambia: NOT no usa B | R4 |
-| 7 | Girar el emulador con los botones de girar de su barra | Se ve lo mismo, NOT incluida | R5 |
-| 8 | Volver a girarlo y deslizar hasta OR | B vuelve a tener color, con el valor que tenía | R4, R5 |
+| 1 | Abrir la app | A y B apagadas con un 0, AND en el marco, la salida apagada con un 0 | R1 |
+| 2 | Pulsar A | A encendida con un 1; la salida sigue en 0 | R2 |
+| 3 | Pulsar B | B encendida con un 1; la salida, encendida con un 1 | R2, R4 |
+| 4 | Deslizar hasta XOR | XOR en negro en el marco, y sus vecinas en gris; la salida, apagada con un 0 | R3, R4 |
+| 5 | Deslizar hasta NOT | B desaparece y A sigue a la mitad del ancho; la salida, apagada con un 0 | R4 |
+| 6 | Girar el emulador con los botones de girar de su barra | Se ve lo mismo, NOT incluida | R5 |
+| 7 | Volver a girarlo y deslizar hasta OR | B reaparece, encendida con el 1 que tenía; la salida, encendida | R4, R5 |
 
 ## Paso 10 · Generar el APK
 
@@ -1131,15 +1186,15 @@ Las piezas, el carrusel y los `Expanded` no cambian. **Cambia quién guarda el c
 
 ## Los archivos del proyecto
 
-El proyecto terminado está en [`puertas-logicas-flutter.zip`](puertas-logicas-flutter.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
+El proyecto terminado está en [`puertas-logicas-flutter-final.zip`](puertas-logicas-flutter-final.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter-final` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
 
 | Archivo | Capa | Paso | Qué contiene |
 |---|---|---|---|
 | `pubspec.yaml` y `AndroidManifest.xml` | — | 1 | Los paquetes y el nombre de la app |
 | `lib/puerta.dart` | Modelo | 2 | Las puertas y cómo calcula cada una |
-| `lib/circuito.dart` | Modelo | 3 | El circuito, su salida, su operación y `copyWith`, y `comoBit` |
+| `lib/circuito.dart` | Modelo | 3 | El circuito, su salida y `copyWith`, y `comoBit` |
 | `lib/panel.dart` | Pantalla | 4 | Los colores y el panel |
-| `lib/pantalla_puertas.dart` | Pantalla | 5, 6 y 8 | La pantalla y sus piezas: el título, las entradas y el resultado |
-| `lib/selector_puerta.dart` | Pantalla | 5 y 7 | El carrusel de puertas y cada una de sus páginas |
+| `lib/pantalla_puertas.dart` | Pantalla | 5, 6 y 8 | La pantalla y sus piezas: el título, las entradas y la salida |
+| `lib/selector_puerta.dart` | Pantalla | 5 y 7 | El marco, el carrusel de puertas y cada una de sus páginas |
 | `lib/main.dart` | Pantalla | 5 y 8 | El arranque de la app |
 | `lib/circuito_view_model.dart` | ViewModel | 8 | El ViewModel |

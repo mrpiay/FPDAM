@@ -59,9 +59,9 @@ Una **terminal** es una ventana donde se escriben órdenes. **`flutter`** es la 
 
 Al crear un proyecto se le dan opciones, que empiezan por `--`:
 
-- **`--project-name puertas_logicas`**: el nombre del paquete de Dart. Solo admite minúsculas, cifras y `_`.
-- **`--org com.example`**: el principio del identificador de la app en Android, que queda `com.example.puertas_logicas`.
-- **`--platforms android`**: para qué sistemas se crea. Flutter también sirve para iOS, la web o el escritorio.
+- **`--project-name puertas_logicas`**: el nombre del paquete de Dart que es el proyecto ([el proyecto también es un paquete](#el-proyecto-también-es-un-paquete)). Queda en `pubspec.yaml`, en los `import` y en el identificador de la app. Solo admite minúsculas, cifras y `_`.
+- **`--org com.example`**: la organización, el principio del identificador de la app en Android. Con el nombre del paquete detrás, queda `com.example.puertas_logicas`.
+- **`--platforms android,web`**: para qué sistemas se crea: Android y la web. Flutter también sirve para iOS o el escritorio.
 - Al final va el nombre de la **carpeta**, que puede llevar `-`: `puertas-logicas-flutter`.
 
 ### El proyecto y sus carpetas
@@ -71,6 +71,7 @@ Al crear un proyecto se le dan opciones, que empiezan por `--`:
 | `lib/` | El código de la app, en archivos `.dart`. La app empieza en `lib/main.dart` |
 | `pubspec.yaml` | La configuración del proyecto: su nombre y sus paquetes |
 | `android/` | Un proyecto de Android que hace de envoltorio: arranca Flutter y le deja toda la pantalla ([Flutter en Android](#5-flutter-en-android)). Casi nunca se toca |
+| `web/` | La parte de la web: la página `index.html` en la que se carga la app en el navegador. No se toca |
 | `android/app/src/main/AndroidManifest.xml` | El manifiesto: describe la app ante Android. Su `android:label` es el nombre que se ve debajo del icono |
 | `test/` | Pruebas automáticas. La plantilla trae una del contador de ejemplo |
 | `build/` | Lo que genera la compilación, como el APK. Se crea solo |
@@ -105,6 +106,19 @@ dependencies:
 
 Al cambiar `pubspec.yaml`, se ejecuta `flutter pub get`; VS Code lo hace solo al guardarlo.
 
+#### El proyecto también es un paquete
+
+Cada proyecto de Flutter es, a su vez, un paquete, y su nombre es la primera línea de `pubspec.yaml`:
+
+```yaml
+name: puertas_logicas
+```
+
+- **Se elige al crearlo**, con `--project-name`, y no se cambia después: está escrito en varios archivos.
+- **Solo admite minúsculas, cifras y `_`**: `puertas_logicas` sí; `puertas-logicas` o `PuertasLogicas`, no. Por eso puede no coincidir con el nombre de la carpeta.
+- **Con él se importa cualquier archivo de `lib/`**: `import 'package:puertas_logicas/puerta.dart';` es lo mismo que `import 'puerta.dart';` desde otro archivo de `lib/`. VS Code a veces escribe la primera forma.
+- **Forma el identificador de la app en Android**, detrás de la organización (`--org`): `com.example.puertas_logicas`. Ese identificador distingue la app de cualquier otra en el móvil.
+
 ### El emulador
 
 Un **AVD** (*Android Virtual Device*) es un móvil Android simulado en el ordenador. Se crea con el *Device Manager* de Android Studio y se arranca desde la barra de estado de VS Code.
@@ -115,6 +129,14 @@ El emulador se maneja como un móvil, con el ratón:
 - **Deslizar** es arrastrar con el botón pulsado.
 - **Para girarlo**, se usan los botones de girar de su barra.
 - **Para desinstalar una app**, se mantiene pulsado su icono y se elige *App info* y luego **Uninstall**.
+
+### Flutter en Chrome
+
+Si el proyecto tiene la parte de la web (la carpeta `web/`), en la lista de dispositivos de la barra de estado sale **Chrome**. Al elegirlo y ejecutar con **F5**, la app se abre en una ventana de Chrome, sin emulador: es la forma más rápida de probarla en el ordenador.
+
+- Es la misma app, con el mismo código: lo que cambia es dónde se dibuja.
+- En el ordenador no hay dedo: se pulsa con el ratón. Para que lo que se desliza se arrastre también con el ratón hace falta `scrollBehavior` ([arrastrar con el ratón](#scrollbehavior-arrastrar-con-el-ratón)).
+- El giro de pantalla, el APK y todo lo de [Flutter en Android](#5-flutter-en-android) se prueban en el emulador o en el móvil.
 
 ### La recarga en caliente
 
@@ -170,7 +192,7 @@ var a = false;
 var a = false;                   // puede cambiar
 a = true;                        // ahora vale true
 final titulo = 'Puertas lógicas'; // se asigna una vez y no cambia
-const verde = Color(0xFF2E7D32);  // no cambia, y se conoce al compilar
+const encendido = Color(0xFF00FF00); // no cambia, y se conoce al compilar
 ```
 
 - **`var`** declara una variable que **puede cambiar**.
@@ -224,6 +246,21 @@ final nombre = switch (numero) {
 
 `_` recoge todo lo demás. Cuando `switch` mira algo que tiene una lista cerrada de valores, no hace falta `_` si se ponen todos: se ve más abajo, en [`enum`](#enum).
 
+### if dentro de una lista
+
+Una lista, entre corchetes, puede llevar un **`if`** delante de un elemento: el elemento solo se pone si se cumple la condición. Con **`else`**, se pone otro en su lugar:
+
+```dart
+final cosas = [
+  'A',
+  if (usaB) 'B' else 'hueco',
+];
+// con usaB = true:  ['A', 'B']
+// con usaB = false: ['A', 'hueco']
+```
+
+Sirve para los `children` de un widget: lo que no hace falta, no se dibuja.
+
 ### Funciones
 
 Una función se declara con el **tipo de lo que devuelve delante del nombre**, y sus parámetros con su tipo entre paréntesis:
@@ -237,15 +274,6 @@ bool negar(bool valor) {
 - Si la función es **una sola expresión**, se escribe con **`=>`**, sin llaves ni `return`: `bool negar(bool valor) => !valor;`.
 - Se llama con su nombre y los argumentos: `negar(true)` da `false`.
 - Una función que **no devuelve nada** lleva **`void`** delante: `void cambiarA() { … }`.
-
-### Interpolación de texto
-
-Dentro de un texto, **`${expresión}`** pone su valor. Si es solo una variable, basta con `$`:
-
-```dart
-'A vale ${negar(a)}'     // 'A vale false'
-'A vale $a'              // 'A vale true'
-```
 
 ### Tipos que admiten null
 
@@ -478,11 +506,10 @@ Resumen de todo lo que aparece en el código de la práctica:
 | `bool`, `String`, `int`, `double` | Los [tipos básicos](#tipos-básicos) | `final bool a;` |
 | `true` y `false` | Los dos valores de un `bool` | |
 | `&&`, `\|\|`, `!`, `==`, `!=` | Los [operadores lógicos](#operadores-lógicos) | `a != b` |
-| `? :` | Un valor u otro según una condición ([`?:`](#el-operador--y-switch-como-expresiones)) | `valor ? verde : rojo` |
+| `? :` | Un valor u otro según una condición ([`?:`](#el-operador--y-switch-como-expresiones)) | `valor ? encendido : apagado` |
 | `switch` y `=>` | Elige entre varios casos | `Puerta.and => a && b,` |
 | `void` y `return` | Una [función](#funciones) que no devuelve nada, y devolver un valor | `void cambiarA() { … }` |
 | `=>` | El resultado de una función de una sola expresión | `bool get salida => …;` |
-| `${…}` | Mete un valor en un texto ([interpolación](#interpolación-de-texto)) | `'${a.comoBit()}'` |
 | `null`, `?`, `??` | Ningún valor, tipo que [admite `null`](#tipos-que-admiten-null), y valor si es `null` | `a ?? this.a` |
 | `(…) => …` | Una [función anónima](#funciones-anónimas-y-tipos-función) | `(pagina) => …` |
 | `< >` | Un parámetro de tipo | `ValueChanged<Puerta>` |
@@ -496,7 +523,7 @@ Resumen de todo lo que aparece en el código de la práctica:
 | `_` al principio de un nombre | [Privado](#privado-el-guion-bajo) | `_circuito` |
 | `late` | Se calcula al usarlo por primera vez ([`late`](#late)) | `late final PageController …` |
 | `[ … ]` | Una lista | `children: [ … ]` |
-| `0xFF2E7D32` | Un número en [hexadecimal](#tipos-básicos) | `Color(0xFF2E7D32)` |
+| `0xFF00FF00` | Un número en [hexadecimal](#tipos-básicos) | `Color(0xFF00FF00)` |
 
 ---
 
@@ -546,12 +573,20 @@ Los tamaños de Flutter, como `16` o `fontSize: 36`, son **píxeles lógicos**: 
 
 ### Los colores
 
-**`Color(0xFF2E7D32)`** es un color escrito en hexadecimal. Detrás de `0x` van cuatro parejas de cifras, de `00` a `FF`:
+**`Color(0xFF00FF00)`** es un color escrito en hexadecimal. Detrás de `0x` van cuatro parejas de cifras, de `00` (nada) a `FF` (el máximo):
 
 - la opacidad: `FF` es opaco;
-- y luego el rojo, el verde y el azul: `2E`, `7D` y `32` dan un verde oscuro.
+- y luego el rojo, el verde y el azul: `00`, `FF` y `00` dan un verde puro, el más intenso.
 
-**`Colors.white`** y los demás colores de **`Colors`** ya vienen hechos.
+Con poca luz de cada uno sale un color oscuro: `Color(0xFF1B3A1F)` es un verde casi negro.
+
+**`Colors.white`**, **`Colors.black`**, **`Colors.grey`** y los demás colores de **`Colors`** ya vienen hechos.
+
+**Lo claro que es un color.** `color.computeLuminance()` da un número de 0 (negro) a 1 (blanco). Sirve para elegir el color de un texto que se lea sobre ese fondo:
+
+```dart
+color: fondo.computeLuminance() > 0.5 ? Colors.black : Colors.white,
+```
 
 ### Text y TextStyle
 
@@ -620,6 +655,7 @@ Container(
 ```
 
 - **`decoration: BoxDecoration(…)`** dibuja el fondo: su `color` y, con `borderRadius: BorderRadius.circular(16)`, las esquinas redondeadas, de 16 de radio.
+- **`border: Border.all(width: 6)`**, también en el `BoxDecoration`, dibuja un borde de 6 alrededor, negro si no se dice otro color. Sin `color`, la caja no tiene fondo: queda solo el borde, como un marco.
 - **`alignment: Alignment.center`** pone el `child` en el centro. Además, con `alignment`, el `Container` **ocupa todo el sitio que se le da**.
 
 ### GestureDetector
@@ -651,6 +687,50 @@ Column(
 - En una `Column` reparte el **alto**; en una `Row`, el **ancho**. Sin `flex`, vale 1: dos `Expanded` en una `Row` ocupan la mitad cada uno.
 - Es la forma de dar tamaños en **porcentaje**: el reparto es el mismo en cualquier pantalla, también al girarla.
 - Solo se puede usar directamente dentro de una `Column` o una `Row`.
+
+### Spacer
+
+**`Spacer`** es un hueco: no dibuja nada, solo ocupa sitio. En una `Row` o una `Column` ocupa lo mismo que un `Expanded`:
+
+```dart
+Row(
+  children: [
+    Expanded(child: …),   // la mitad del ancho
+    const Spacer(),       // la otra mitad, vacía
+  ],
+)
+```
+
+Sin el `Spacer`, el `Expanded` sería el único y ocuparía todo el ancho.
+
+### FractionallySizedBox
+
+**`FractionallySizedBox`** da a su `child` una parte del sitio que tiene. Con **`widthFactor: 0.5`**, la mitad del ancho; con `0.3`, el 30 %:
+
+```dart
+Center(
+  child: FractionallySizedBox(widthFactor: 0.5, child: …),
+)
+```
+
+Dentro de un `Center`, esa parte queda en el centro.
+
+### Stack
+
+**`Stack`** pone sus `children` **uno encima de otro**: el primero, abajo, y cada uno de los siguientes, encima del anterior.
+
+```dart
+Stack(
+  fit: StackFit.expand,
+  children: [
+    const Marco(),          // abajo
+    PageView.builder(…),    // encima
+  ],
+)
+```
+
+- **`fit: StackFit.expand`** hace que todos ocupen el sitio entero del `Stack`.
+- Lo de encima recibe los toques primero. Si una caja con borde fuera encima de un carrusel, se los quedaría y el carrusel no se podría deslizar.
 
 ### Scaffold y SafeArea
 
@@ -802,7 +882,7 @@ PageView.builder(
   controller: carrusel,
   itemCount: 4,
   onPageChanged: (pagina) { … },
-  itemBuilder: (context, pagina) => Text('Página $pagina'),
+  itemBuilder: (context, pagina) => Text(Puerta.values[pagina].nombre),
 )
 ```
 
@@ -822,6 +902,26 @@ late final PageController carrusel = PageController(
 - **`initialPage`**: la página en la que empieza.
 - **`viewportFraction`**: cuánto del ancho ocupa cada página. Con `0.4`, el 40 %, y se ven trozos de las vecinas.
 - Tiene que durar entre una reconstrucción y la siguiente, así que se guarda en el estado de un `StatefulWidget`, y se libera en su `dispose`: `carrusel.dispose()`.
+
+### ScrollBehavior: arrastrar con el ratón
+
+Flutter, de serie, deja arrastrar lo que se desliza (un `PageView`, una lista) con el dedo, el lápiz y el touchpad, pero **no con el ratón**: en el ordenador, la rueda o la barra de desplazamiento hacen ese trabajo. En un carrusel sin barra, como el de las puertas, en Chrome no habría forma cómoda de cambiar de página.
+
+Se cambia para toda la app en el `MaterialApp`, con `scrollBehavior`:
+
+```dart
+MaterialApp(
+  scrollBehavior: const MaterialScrollBehavior().copyWith(
+    dragDevices: PointerDeviceKind.values.toSet(),
+  ),
+  home: const PantallaPuertas(),
+)
+```
+
+- **`MaterialScrollBehavior`** es el comportamiento de serie, y **`copyWith`** lo copia con un cambio, como el [`copyWith`](#copias-copywith) de `Circuito`.
+- **`dragDevices`** es el conjunto de dispositivos con los que se puede arrastrar. `PointerDeviceKind.values` es la lista de todos (dedo, ratón, lápiz, touchpad…), y **`toSet()`** la convierte en conjunto.
+- **El `const` pasa de `MaterialApp` a la pantalla**: `copyWith` crea el objeto al ejecutarse, así que `MaterialApp` ya no puede ser `const`.
+- En el móvil no cambia nada: con el dedo ya se arrastraba.
 
 ---
 
@@ -917,7 +1017,7 @@ ListenableBuilder(
   listenable: viewModel,
   builder: (context, child) {
     final circuito = viewModel.circuito;
-    return Text(circuito.operacion);
+    return Text(circuito.salida.comoBit());
   },
 )
 ```

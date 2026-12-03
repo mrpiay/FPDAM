@@ -1,6 +1,6 @@
 # PMDM · Repaso · Puertas lógicas · práctica en Android
 
-**puertas-logicas-android** es una calculadora de puertas lógicas: dos entradas, A y B, que valen 0 o 1, una puerta que se elige deslizando y, abajo, la operación con su resultado.
+**puertas-logicas-android** es una calculadora de puertas lógicas: dos entradas, A y B, que valen 0 o 1, una puerta que se elige deslizando y, abajo, la salida: lo que da la puerta con esas entradas.
 
 | Al abrir la app | Con A = 1 y la puerta XOR | Con la puerta NOT |
 |---|---|---|
@@ -51,7 +51,7 @@ Cada palabra técnica enlaza, la primera vez que aparece, con su explicación en
   - [5. Decisiones de diseño](#5-decisiones-de-diseño)
 - [Parte 2 · Implementación](#parte-2--implementación)
   - [Paso 0 · Crear el proyecto](#paso-0--crear-el-proyecto)
-  - [Paso 1 · La librería del ViewModel](#paso-1--la-librería-del-viewmodel)
+  - [Paso 1 · Preparar el proyecto](#paso-1--preparar-el-proyecto)
   - [Paso 2 · Las puertas](#paso-2--las-puertas)
   - [Paso 3 · El circuito](#paso-3--el-circuito)
   - [Paso 4 · El panel](#paso-4--el-panel)
@@ -74,10 +74,10 @@ La pantalla tiene, de arriba abajo, el título y tres paneles de color:
 
 1. **El título**, «Puertas lógicas», en negro y sin panel.
 2. **Las entradas A y B**, una al lado de la otra. Cada una muestra 0 o 1; al pulsarla, cambia.
-3. **Las puertas** AND, OR, NOT y XOR, una al lado de otra. Se deslizan con el dedo, y la que cuenta es la que queda en el centro, en azul.
-4. **La operación y su resultado**, por ejemplo «1 XOR 0 = 1».
+3. **La puerta**, en un marco fijo en el centro. Los nombres de las puertas, AND, OR, NOT y XOR, están en fila y se deslizan con el dedo, pasando por el marco: la que cuenta es la del marco, en negro, y a los lados se ven las vecinas, en gris.
+4. **La salida**, 0 o 1, del mismo ancho que una entrada y en el centro.
 
-Los colores dicen el valor de un vistazo: **verde es 1 y rojo es 0**.
+Los colores dicen el valor de un vistazo, como un LED: **verde encendido es 1 y verde casi negro, apagado, es 0**.
 
 Una puerta lógica recibe valores de 0 o 1 y da otro ([operadores lógicos](teoria.md#operadores-lógicos)):
 
@@ -97,10 +97,10 @@ Lo que tiene que hacer la app son sus [requisitos](teoria.md#requisitos-y-decisi
 
 | | Requisito |
 |---|---|
-| **R1** | Al abrir la app, A y B valen 0 y la puerta es AND: abajo se lee «0 AND 0 = 0» |
-| **R2** | Al pulsar A o B, su valor cambia de 0 a 1 o de 1 a 0. El panel se ve verde si vale 1 y rojo si vale 0 |
-| **R3** | Las puertas se deslizan horizontalmente; la del centro se ve en azul y es la que se usa |
-| **R4** | Abajo se ve la operación con su resultado, en verde o en rojo según el resultado. Con NOT, que no usa B, el panel de B se ve gris y la operación no lleva B: «NOT 1 = 0» |
+| **R1** | Al abrir la app, A y B valen 0 y la puerta es AND: la salida es 0 |
+| **R2** | Al pulsar A o B, su valor cambia de 0 a 1 o de 1 a 0. El panel se ve encendido si vale 1 y apagado si vale 0 |
+| **R3** | Los nombres de las puertas se deslizan horizontalmente; la que queda en el marco del centro se ve en negro y es la que se usa |
+| **R4** | Abajo se ve la salida, encendida o apagada según su valor. Con NOT, que no usa B, la entrada B no se ve, y A sigue ocupando la mitad del ancho |
 | **R5** | Al girar el móvil no se pierde nada: ni las entradas ni la puerta |
 | **R6** | La app se puede instalar en cualquier móvil sin Android Studio |
 
@@ -111,13 +111,13 @@ Antes de programar, cada requisito se dice en palabras técnicas, y de ahí sale
 | Requisito | Qué necesita, en palabras técnicas | Con qué se hace | Paso |
 |---|---|---|---|
 | R1, R4 | Saber qué puertas hay y cómo calcula cada una | Una [`enum class`](teoria.md#enum-class) con una función que usa [`when`](teoria.md#if-y-when-como-expresiones) | 2 |
-| R1, R2, R4 | Un objeto con todo lo que hay que dibujar: A, B, la puerta, la salida y la operación | Una [`data class`](teoria.md#data-class-y-copy) con [propiedades calculadas](teoria.md#propiedades-calculadas) | 3 |
-| R2, R4 | Un rectángulo de color con un texto, que se pueda pulsar | Un [composable](teoria.md#funciones-composables) con [`Box`](teoria.md#column-row-y-box), [`background`](teoria.md#color-y-formas) y [`clickable`](teoria.md#clickable) | 4 |
+| R1, R2, R4 | Un objeto con todo lo que hay que dibujar: A, B, la puerta y la salida | Una [`data class`](teoria.md#data-class-y-copy) con [propiedades calculadas](teoria.md#propiedades-calculadas) | 3 |
+| R2, R4 | Un rectángulo de color con un texto que se lea sobre él, y que se pueda pulsar | Un [composable](teoria.md#funciones-composables) con [`Box`](teoria.md#column-row-y-box), [`background`](teoria.md#color-y-formas), [la luminancia](teoria.md#color-y-formas) y [`clickable`](teoria.md#clickable) | 4 |
 | R1 a R4 | La pantalla dividida en cuatro piezas con nombre, una debajo de otra, que se reparten el alto | [La pantalla en piezas](teoria.md#la-pantalla-en-piezas-de-arriba-abajo), con [`Column`](teoria.md#column-row-y-box) y [`weight`](teoria.md#weight) | 5 |
 | R2 a R4 | Que la pantalla se redibuje sola cuando cambian los datos | El [estado](teoria.md#el-estado-y-la-recomposición): [`remember` y `mutableStateOf`](teoria.md#remember-y-mutablestateof) | 5 |
-| R2, R4 | Las entradas, una al lado de otra, y la operación con su color | [`Row`](teoria.md#column-row-y-box) y el panel del paso 4 | 6 |
-| R3 | Paneles que se deslizan y saber cuál queda en el centro | [`HorizontalPager`](teoria.md#horizontalpager) y [`LaunchedEffect`](teoria.md#launchedeffect) | 7 |
-| R5 | Guardar el estado fuera de la pantalla, porque al girar se destruye | El [ViewModel](teoria.md#el-viewmodel), con [`StateFlow`](teoria.md#stateflow-y-mutablestateflow) ([el giro](teoria.md#el-ciclo-de-vida-y-el-giro-de-pantalla)) | 1 y 8 |
+| R2, R4 | Las entradas, una al lado de otra; B solo si la puerta la usa, y la salida centrada, a la mitad del ancho | [`Row`](teoria.md#column-row-y-box), un `if` con [`Spacer`](teoria.md#spacer) y [`fillMaxWidth(0.5f)`](teoria.md#modifier) | 6 |
+| R3 | Un marco fijo y, encima, nombres que se deslizan; saber cuál queda en el centro | [`border`](teoria.md#color-y-formas), [`HorizontalPager`](teoria.md#horizontalpager) y [`LaunchedEffect`](teoria.md#launchedeffect) | 7 |
+| R5 | Guardar el estado fuera de la pantalla, porque al girar se destruye | El [ViewModel](teoria.md#el-viewmodel), con [`StateFlow`](teoria.md#stateflow-y-mutablestateflow) ([el giro](teoria.md#el-ciclo-de-vida-y-el-giro-de-pantalla)) | 8 |
 | R6 | Un archivo instalable | El [APK](teoria.md#el-apk) | 10 |
 
 ## 3. Las capas: quién sabe qué
@@ -129,7 +129,7 @@ El código se reparte en tres [capas](teoria.md#las-capas). Cada una tiene un so
 │ PANTALLA (Compose)                              pasos 4 a 8  │
 │   MainActivity.kt     abre la pantalla                       │
 │   PantallaPuertas.kt  la pantalla y sus piezas               │
-│   SelectorPuerta.kt   el carrusel de puertas                 │
+│   SelectorPuerta.kt   el marco y el carrusel de puertas      │
 │   Panel.kt            un rectángulo de color con un texto    │
 └───────────────┬─────────────────────────────▲────────────────┘
                 │ avisa: cambiarA(),          │ entrega el circuito
@@ -142,7 +142,7 @@ El código se reparte en tres [capas](teoria.md#las-capas). Cada una tiene un so
 ┌───────────────▼──────────────────────────────────────────────┐
 │ MODELO (Kotlin, sin Android)                    pasos 2 y 3  │
 │   Puerta.kt     las puertas y cómo calcula cada una          │
-│   Circuito.kt   A, B y la puerta; la salida y la operación   │
+│   Circuito.kt   A, B y la puerta; la salida                  │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -151,12 +151,12 @@ Lo que sabe y lo que no sabe cada pieza:
 | Pieza | Capa | Lo que sabe | Lo que **no** sabe |
 |---|---|---|---|
 | `Puerta` | Modelo | Qué puertas hay, si usan B y cómo calcula cada una | Que hay una pantalla, colores o paneles |
-| `Circuito` | Modelo | Cuánto valen A y B, qué puerta hay, la salida y cómo se escribe la operación | Quién lo cambia ni cómo se dibuja |
+| `Circuito` | Modelo | Cuánto valen A y B, qué puerta hay y cuál es la salida | Quién lo cambia ni cómo se dibuja |
 | `CircuitoViewModel` | ViewModel | Cuál es el circuito ahora y cómo cambiarlo | Que se dibuja con paneles, qué colores hay o cuándo se gira el móvil |
 | `PantallaPuertas` | Pantalla | Qué piezas hay, en qué orden y cuánto alto ocupa cada una. Da a cada pieza el circuito y a quién avisar | Cómo se dibuja cada pieza por dentro |
-| `Titulo`, `Entradas`, `Entrada` y `Resultado` | Pantalla | Cómo se dibuja su parte: qué texto y qué color lleva cada panel | Quién guarda el circuito ni qué pasa al pulsar: solo avisan |
-| `SelectorPuerta` | Pantalla | Cómo se deslizan las puertas y cuál queda en el centro | Qué pasa cuando se elige una: solo avisa |
-| `Panel` | Pantalla | Dibujar un rectángulo de color con un texto | Qué es un circuito o una puerta: recibe el texto hecho |
+| `Titulo`, `Entradas`, `Entrada` y `Resultado` | Pantalla | Cómo se dibuja su parte: qué paneles hay, con qué texto y qué color | Quién guarda el circuito ni qué pasa al pulsar: solo avisan |
+| `SelectorPuerta` | Pantalla | Cómo se deslizan los nombres de las puertas y cuál queda en el marco | Qué pasa cuando se elige una: solo avisa |
+| `Panel` | Pantalla | Dibujar un rectángulo de color con un texto que se lea sobre él | Qué es un circuito o una puerta: recibe el texto hecho |
 
 Los `import` que Android Studio va añadiendo a cada archivo lo confirman:
 
@@ -164,7 +164,7 @@ Los `import` que Android Studio va añadiendo a cada archivo lo confirman:
 - `CircuitoViewModel.kt` importa `ViewModel` y `StateFlow`, pero nada de Compose.
 - Solo los archivos de la pantalla importan Compose.
 
-Por eso **el modelo se puede cambiar sin tocar la pantalla**, y al revés. Por ejemplo, para añadir la puerta NAND basta con una línea más en la lista de `Puerta` y otra en su `when`: el carrusel, los colores y la operación la incluyen solos.
+Por eso **el modelo se puede cambiar sin tocar la pantalla**, y al revés. Por ejemplo, para añadir la puerta NAND basta con una línea más en la lista de `Puerta` y otra en su `when`: el carrusel y la salida la incluyen solos.
 
 ## 4. La conexión entre capas
 
@@ -204,27 +204,27 @@ val circuito by viewModel.circuito.collectAsState()
 | Pieza | Lo que se calcula | Antes | Después |
 |---|---|---|---|
 | `Entrada` de A | `valor.comoBit()`, con `valor = circuito.a` | `"0"` | `"1"` |
-| `Entrada` de A | `colorDe(valor)` | `ROJO` | `VERDE` |
+| `Entrada` de A | `colorDe(valor)` | `APAGADO` | `ENCENDIDO` |
 | `Resultado` | `circuito.salida`, es decir, `Puerta.AND.calcular(true, false)` | `false` | `false` |
-| `Resultado` | `circuito.operacion` | `"0 AND 0 = 0"` | `"1 AND 0 = 0"` |
-| `Resultado` | `colorDe(circuito.salida)` | `ROJO` | `ROJO` |
+| `Resultado` | `circuito.salida.comoBit()` | `"0"` | `"0"` |
+| `Resultado` | `colorDe(circuito.salida)` | `APAGADO` | `APAGADO` |
 
-**5 · Se ve el cambio.** El panel A se pone verde con un 1, y abajo se lee «1 AND 0 = 0».
+**5 · Se ve el cambio.** El panel A se enciende con un 1. La salida sigue apagada, con un 0, porque 1 AND 0 es 0.
 
-Nadie ha dicho «pon el panel A en verde». La pantalla **siempre dibuja lo que dice el circuito**: para cambiar lo que se ve, se cambia el circuito.
+Nadie ha dicho «enciende el panel A». La pantalla **siempre dibuja lo que dice el circuito**: para cambiar lo que se ve, se cambia el circuito.
 
 ### Al deslizar hasta otra puerta (R3, R4)
 
-**1 · El carrusel se detiene.** `SelectorPuerta` crea el estado del carrusel, `carrusel`, que sabe en qué página está, y se lo da a sus dos piezas:
+**1 · El carrusel se detiene.** Los nombres se deslizan por detrás del marco, que no se mueve. `SelectorPuerta` crea el estado del carrusel, `carrusel`, que sabe en qué página está, y se lo da a sus dos piezas:
 
 ```
 SelectorPuerta        carrusel = rememberPagerState(…)
  ├─ AvisarAlParar     mira carrusel.settledPage: cambia solo cuando el carrusel se DETIENE
- └─ CarruselDePuertas el HorizontalPager
+ └─ CarruselDePuertas el Marco y, encima, el HorizontalPager
      └─ PaginaPuerta  enElCentro = pagina == carrusel.currentPage: cambia MIENTRAS se desliza
 ```
 
-- Con `currentPage`, `PaginaPuerta` pinta de azul la puerta del centro.
+- Con `currentPage`, `PaginaPuerta` escribe en negro el nombre del marco, y los demás en gris.
 - Con `settledPage`, `AvisarAlParar` avisa.
 
 **2 · `AvisarAlParar` avisa.** El bloque de su [`LaunchedEffect`](teoria.md#launchedeffect) se ejecuta cada vez que cambia `settledPage`, y llama a `onPuerta` con la puerta de esa página:
@@ -237,8 +237,8 @@ LaunchedEffect(carrusel.settledPage) { onPuerta(Puerta.entries[carrusel.settledP
 
 **4 · La pantalla se redibuja.** Si la puerta es NOT, `circuito.puerta.usaB` es `false`:
 
-- `Entradas` crea la entrada B con `usada = circuito.puerta.usaB`, es decir, `false`, y `Entrada` la pinta de gris;
-- `Resultado` escribe `circuito.operacion` sin B, por ejemplo «NOT 1 = 0».
+- `Entradas` no dibuja la entrada B: en su lugar pone un `Spacer`, un hueco del mismo ancho, y A sigue a la mitad;
+- `Resultado` muestra `circuito.salida`, que con NOT solo depende de A.
 
 El carrusel tiene **su propio estado**, la página en la que está, pero **no decide** qué puerta usa el circuito: solo avisa. Quien lo decide es el ViewModel.
 
@@ -288,15 +288,15 @@ Lo mismo pasa dentro de la pantalla: `PantallaPuertas` da a cada pieza lo que ti
 | Decisión | Por qué |
 |---|---|
 | La salida es una **propiedad calculada** (`get()`), no un valor guardado | Se calcula cada vez a partir de A, B y la puerta, así que nunca puede quedar desfasada |
-| La operación («1 XOR 0 = 1») también se calcula en `Circuito` | Solo depende de los datos del circuito. La pantalla recibe el texto hecho y no hace cuentas |
 | `Circuito` es una **`data class` con `val`**, y cada cambio es una copia con `copy` | Nadie puede cambiar un circuito por dentro. Cada cambio es un objeto nuevo, y el `StateFlow` sabe que ha cambiado porque el nuevo es distinto del anterior |
 | Las puertas son una **`enum class`**, y `usaB` va en su **constructor** | Cada puerta es un valor fijo con sus datos. Para añadir una puerta basta con añadirla a la lista y a `when`. Si falta en `when`, el proyecto no compila: no se puede olvidar |
 | `_circuito` es **`private`**, y hacia fuera solo se ve `circuito` como `StateFlow` | Solo el ViewModel puede cambiar el circuito. La pantalla puede leerlo, pero no cambiarlo |
 | **La pantalla se divide en piezas con nombre**: `Titulo`, `Entradas`, `SelectorPuerta` y `Resultado`. Cada función se queda en un solo nivel | `PantallaPuertas` se lee como el dibujo de la app, de arriba abajo, sin detalles. Cada pieza se entiende sola, tiene su vista previa y se cambia sin tocar las demás |
-| **Un solo composable `Panel`** para las entradas, las puertas y la operación | Los tres son lo mismo: un rectángulo de color con un texto. `Panel` no guarda nada: recibe lo que muestra y, si se puede pulsar, qué hacer. El título no es un panel: es solo un texto |
+| **Un solo composable `Panel`** para las entradas y la salida | Las tres son lo mismo: un rectángulo de color con un texto. `Panel` no guarda nada: recibe lo que muestra y, si se puede pulsar, qué hacer. El título no es un panel: es solo un texto |
 | El alto se reparte con **`weight`** (1, 2, 2 y 2) | El título y cada fila de paneles ocupan una parte del alto, sea cual sea el tamaño de la pantalla, también en horizontal |
-| Los colores, **en constantes**, en un solo sitio | Si cambia un color, se cambia en una línea, y se ve qué significa cada uno |
-| Con NOT, B **se puede seguir pulsando**, aunque se vea gris | B conserva su valor, y al volver a otra puerta se usa. NOT simplemente no la mira |
+| Los colores, **en constantes**, en un solo sitio, y como un LED: encendido y apagado | Si cambia un color, se cambia en una línea, y se ve qué significa cada uno. El texto del panel se pone oscuro o blanco según lo claro que sea el fondo, así se lee siempre |
+| Con NOT, **B no se dibuja**, y en su sitio queda un hueco | Lo que no cuenta no se ve. B conserva su valor en el circuito, y al volver a otra puerta reaparece con él. El hueco hace que A no cambie de tamaño |
+| **La puerta es un marco fijo**, y lo que se desliza son los nombres | Siempre hay una sola puerta, la del marco. Los nombres vecinos, en gris y muy cerca, dicen que hay más y que se pueden deslizar |
 
 ---
 
@@ -308,9 +308,9 @@ La pantalla se construye **de arriba abajo**, por niveles ([la pantalla en pieza
 
 | Paso | Nivel | Qué se ve en la vista previa |
 |---|---|---|
-| 5 | **El esqueleto**: la pantalla con sus cuatro piezas, que de momento son paneles con su nombre | Cuatro paneles, uno debajo de otro |
+| 5 | **El esqueleto**: la pantalla con sus cuatro piezas, que de momento son paneles grises con su nombre | Cuatro paneles, uno debajo de otro |
 | 6 | **Las piezas**: el título, las entradas y el resultado de verdad | La app, menos el carrusel |
-| 7 | **El detalle**: el carrusel de puertas | La app entera |
+| 7 | **El detalle**: el marco y el carrusel de puertas | La app entera |
 
 Así, cada paso cambia **un solo nivel**, y lo de arriba ya no se toca: la pantalla del paso 5 se queda como está.
 
@@ -334,50 +334,29 @@ La pantalla guarda primero el circuito ella misma, con [`remember`](teoria.md#re
    - Arriba, en la barra de herramientas, el desplegable de dispositivos muestra el emulador, por ejemplo *Pixel 9*. Si dice *No Devices*, se crea uno en *Device Manager* ([el emulador](teoria.md#el-emulador)).
    - Pulsa **Run**, el triángulo verde de esa barra (**Mayús + F10**). La primera vez tarda: Gradle compila, el emulador arranca y la app se instala.
    - La app se ve a la derecha, en la ventana *Running Devices*.
-5. Borra la carpeta `ui` del paquete (clic derecho > *Delete*). Tiene el tema de la plantilla, y esta app usa sus propios colores.
 
 **Lo importante.**
 
 - El código está en `app/src/main/java/com/example/puertaslogicas/`. En la vista **Android** del panel *Project* se ve como `kotlin+java > com.example.puertaslogicas`.
 - **Después de cada cambio se vuelve a pulsar Run**: Android Studio compila e instala la versión nueva. **Stop**, el cuadrado rojo, para la app.
-- Al borrar `ui`, `MainActivity.kt` se queda en rojo, porque usaba el tema de la plantilla. Se arregla en el paso 5, al cambiar su contenido.
 
-**Comprueba que…** antes de borrar `ui`, en el emulador sale una pantalla blanca con «Hello Android!».
+**Comprueba que…** en el emulador sale una pantalla blanca con «Hello Android!».
 
-## Paso 1 · La librería del ViewModel
+## Paso 1 · Preparar el proyecto
 
-**Qué se quiere.** Añadir la única [librería](teoria.md#librerías-y-dependencias) que no trae la plantilla: la del ViewModel para Compose. Hará falta en el paso 8 (R5).
+**Qué se quiere.** Quitar de la plantilla lo que no se va a usar.
 
-**Dónde.** En dos archivos de [Gradle](teoria.md#gradle), en *Gradle Scripts*:
+**Dónde.** En el panel *Project*, en el paquete `com.example.puertaslogicas`.
 
-| Archivo | Qué se añade |
-|---|---|
-| `libs.versions.toml` | El nombre de la librería y su versión |
-| `build.gradle.kts (Module :app)` | La dependencia: que la app la usa |
-
-**Cómo.**
-
-**1.1 · El catálogo.** En `libs.versions.toml`, en la sección `[libraries]`, añade debajo de la línea `androidx-lifecycle-runtime-ktx`:
-
-```toml
-androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleRuntimeKtx" }
-```
-
-**1.2 · La dependencia.** En `build.gradle.kts (Module :app)`, dentro de `dependencies { … }`, añade debajo de `implementation(libs.androidx.lifecycle.runtime.ktx)`:
-
-```kotlin
-implementation(libs.androidx.lifecycle.viewmodel.compose)
-```
-
-**1.3 · Sincroniza.** Arriba sale una barra con **Sync Now**. Púlsala y espera a que Gradle termine.
+**Cómo.** Borra la carpeta `ui` del paquete (clic derecho > *Delete*).
 
 **Lo importante.**
 
-- **El catálogo da nombre a la librería**, y `build.gradle.kts` la usa con ese nombre: los guiones del catálogo se escriben con puntos (`lifecycle-viewmodel-compose` → `lifecycle.viewmodel.compose`).
-- **`version.ref = "lifecycleRuntimeKtx"`** usa la versión que ya está en `[versions]`, la de la otra librería de `lifecycle`. Las dos van juntas, con la misma versión.
-- Sin **Sync Now**, Android Studio no descarga la librería, y `viewModel()` saldrá en rojo en el paso 8.
+- **`ui` tiene el tema de la plantilla**, y esta app usa sus propios colores.
+- **No hay que añadir ninguna librería a mano.** La plantilla ya trae Kotlin, Compose y Material 3. La única que falta, la del ViewModel, la añade Android Studio en el paso 8, cuando hace falta ([librerías y dependencias](teoria.md#librerías-y-dependencias)).
+- Al borrar `ui`, `MainActivity.kt` se queda en rojo, porque usaba el tema de la plantilla. Se arregla en el paso 5, al cambiar su contenido.
 
-**Comprueba que…** la sincronización termina sin errores, en la pestaña *Build* de abajo.
+**Comprueba que…** en el panel *Project* ya no está la carpeta `ui`.
 
 ## Paso 2 · Las puertas
 
@@ -423,7 +402,7 @@ enum class Puerta(val usaB: Boolean = true) {
 
 ## Paso 3 · El circuito
 
-**Qué se quiere.** Un objeto con todo lo que hay que dibujar: cuánto valen A y B, qué puerta hay, la salida y la operación escrita (R1, R2, R4).
+**Qué se quiere.** Un objeto con todo lo que hay que dibujar: cuánto valen A y B, qué puerta hay y cuál es la salida (R1, R2, R4).
 
 **Dónde.** En un archivo nuevo, `Circuito.kt` (*New > Kotlin Class/File*, **Data class**).
 
@@ -441,11 +420,6 @@ data class Circuito(
     // La salida no se guarda: se calcula cada vez, a partir de las entradas y la puerta
     val salida: Boolean
         get() = puerta.calcular(a, b)
-
-    // La operación escrita, por ejemplo «1 XOR 0 = 1» o «NOT 1 = 0»
-    val operacion: String
-        get() = if (puerta.usaB) "${a.comoBit()} ${puerta.name} ${b.comoBit()} = ${salida.comoBit()}"
-        else "${puerta.name} ${a.comoBit()} = ${salida.comoBit()}"
 }
 
 // Un Boolean escrito como 1 o 0
@@ -460,8 +434,7 @@ fun Boolean.comoBit(): String = if (this) "1" else "0"
   - `toString`, que lo escribe como `Circuito(a=true, b=false, puerta=AND)`.
 - **Las tres propiedades son `val`** ([`val` y `var`](teoria.md#val-y-var)): un circuito no se puede cambiar. Para «cambiarlo», se hace una copia.
 - **Las tres tienen valor por defecto**, así que `Circuito()` es el circuito del inicio: 0, 0 y AND (R1).
-- **`salida` y `operacion` son [propiedades calculadas](teoria.md#propiedades-calculadas).** No guardan nada: su `get()` se ejecuta cada vez que se leen. Si cambia A, la salida ya es otra.
-- **`operacion` usa [plantillas de texto](teoria.md#plantillas-de-texto)**: `${…}` mete un valor dentro de un `String`. Un `if` elige entre dos textos: con B o sin ella.
+- **`salida` es una [propiedad calculada](teoria.md#propiedades-calculadas).** No guarda nada: su `get()` se ejecuta cada vez que se lee. Si cambia A, la salida ya es otra.
 - **`comoBit` es una [función de extensión](teoria.md#funciones-de-extensión)**: se escribe fuera de la clase, pero se usa como si fuera de `Boolean`. Por eso se puede escribir `circuito.a.comoBit()`, y dentro de la función `this` es ese `Boolean`.
 - **`Circuito` no sabe nada de Android**: es la misma clase que se usaría en un programa de Kotlin por consola. Hace de **estado de la pantalla**: con él se sabe todo lo que se ve.
 
@@ -469,7 +442,7 @@ fun Boolean.comoBit(): String = if (this) "1" else "0"
 
 ## Paso 4 · El panel
 
-**Qué se quiere.** Un rectángulo de color, con las esquinas redondeadas y un texto en el centro, que se pueda pulsar o no. Con él se hacen las entradas, las puertas y la operación (R2, R4).
+**Qué se quiere.** Un rectángulo de color, con las esquinas redondeadas y un texto en el centro, que se pueda pulsar o no. Con él se hacen las entradas y la salida, y, de momento, las piezas provisionales del esqueleto (R2, R4).
 
 **Dónde.** En un archivo nuevo, `Panel.kt` (*New > Kotlin Class/File*, **File**).
 
@@ -479,13 +452,12 @@ fun Boolean.comoBit(): String = if (this) "1" else "0"
 package com.example.puertaslogicas
 
 // Los colores de la app
-val VERDE = Color(0xFF2E7D32)   // 1
-val ROJO = Color(0xFFC62828)    // 0
-val AZUL = Color(0xFF1565C0)    // la puerta elegida
-val GRIS = Color(0xFF607D8B)    // las demás puertas y la entrada que no se usa
+val ENCENDIDO = Color(0xFF00FF00)   // 1: verde puro, como un LED encendido
+val APAGADO = Color(0xFF1B3A1F)     // 0: verde casi negro, como un LED apagado
+val GRIS = Color(0xFFCFD8DC)        // las piezas provisionales, mientras se construye la pantalla
 
-// El color de un valor: verde si es 1, rojo si es 0
-fun colorDe(valor: Boolean): Color = if (valor) VERDE else ROJO
+// El color de un valor: encendido si es 1, apagado si es 0
+fun colorDe(valor: Boolean): Color = if (valor) ENCENDIDO else APAGADO
 
 // Un rectángulo de color con un texto en el centro.
 // No guarda nada: recibe lo que tiene que mostrar y, si se puede pulsar, qué hacer al pulsarlo
@@ -502,7 +474,13 @@ fun Panel(
             .clickable(enabled = onClick != null) { onClick?.invoke() },
         contentAlignment = Alignment.Center
     ) {
-        Text(texto, color = Color.White, fontSize = 36.sp, fontWeight = FontWeight.Bold)
+        // Sobre un fondo claro, el texto va oscuro para que se lea; sobre uno oscuro, blanco
+        Text(
+            texto,
+            color = if (color.luminance() > 0.5f) Color.Black else Color.White,
+            fontSize = 36.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -510,13 +488,14 @@ fun Panel(
 @Preview(widthDp = 160, heightDp = 120)
 @Composable
 fun PanelPreview() {
-    Panel("1", VERDE, Modifier.fillMaxSize())
+    Panel("1", ENCENDIDO, Modifier.fillMaxSize())
 }
 ```
 
 **Lo importante.**
 
-- **Los colores son constantes**, escritos en [hexadecimal](teoria.md#color-y-formas): `0xFF2E7D32` es opaco (`FF`) y luego rojo, verde y azul. `colorDe` decide el color de un valor en un solo sitio.
+- **Los colores son constantes**, escritos en [hexadecimal](teoria.md#color-y-formas): `0xFF00FF00` es opaco (`FF`) y luego rojo (`00`), verde (`FF`, el máximo) y azul (`00`): verde puro. `colorDe` decide el color de un valor en un solo sitio. `GRIS` es para las piezas provisionales del paso 5.
+- **El color del texto depende del fondo.** `color.luminance()` dice lo claro que es un color, de 0 (negro) a 1 (blanco). Sobre un fondo claro, como el verde encendido o el gris, el texto va negro; sobre uno oscuro, blanco.
 - **`@Composable`** marca una [función composable](teoria.md#funciones-composables): una función que dibuja una parte de la pantalla. Su nombre empieza por mayúscula, como `Panel`, `Box` o `Text`.
 - **Los parámetros dicen todo lo que el panel necesita**, y no guarda nada más:
   - `texto` y `color`, obligatorios;
@@ -529,7 +508,7 @@ fun PanelPreview() {
 - **El texto se mide en [`sp`](teoria.md#tamaños-dp-y-sp)** y las esquinas en `dp`.
 - **`@Preview`** dibuja `PanelPreview` en Android Studio sin ejecutar la app: es la [vista previa](teoria.md#la-vista-previa).
 
-**Comprueba que…** con `Panel.kt` abierto y el modo **Split** (arriba a la derecha del editor), la vista previa muestra un rectángulo verde con un 1. Si no sale, pulsa *Build & Refresh*.
+**Comprueba que…** con `Panel.kt` abierto y el modo **Split** (arriba a la derecha del editor), la vista previa muestra un rectángulo verde encendido con un 1, en negro. Si no sale, pulsa *Build & Refresh*.
 
 ## Paso 5 · El esqueleto de la pantalla
 
@@ -586,7 +565,7 @@ fun Entradas(
     Panel("Entradas", GRIS, modifier.fillMaxWidth())
 }
 
-// La operación con su resultado. De momento, un panel gris con su nombre
+// La salida. De momento, un panel gris con su nombre
 @Composable
 fun Resultado(circuito: Circuito, modifier: Modifier = Modifier) {
     Panel("Resultado", GRIS, modifier.fillMaxWidth())
@@ -605,14 +584,14 @@ fun PantallaPuertasPreview() {
 ```kotlin
 package com.example.puertaslogicas
 
-// Las puertas, una al lado de otra, desplazables. De momento, solo la puerta que recibe
+// La puerta, con su nombre. De momento, un panel gris con el nombre de la puerta que recibe
 @Composable
 fun SelectorPuerta(
     puerta: Puerta,
     onPuerta: (Puerta) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Panel(puerta.name, AZUL, modifier.fillMaxWidth())
+    Panel(puerta.name, GRIS, modifier.fillMaxWidth())
 }
 ```
 
@@ -651,13 +630,13 @@ class MainActivity : ComponentActivity() {
 - **`PantallaPuertasPreview`** dibuja la pantalla entera. Con `showSystemUi = true` sale dentro de un móvil, con la barra de estado.
 - **`MainActivity`** es la [Activity](teoria.md#la-activity): lo primero que abre Android. `setContent` dice qué se dibuja, y [`MaterialTheme`](teoria.md#material-3-y-el-tema) le da el tema de Material 3.
 
-**Comprueba que…** con `PantallaPuertas.kt` abierto y el modo **Split**, la vista previa muestra cuatro paneles, uno debajo de otro: «Título», «Entradas» y «Resultado» en gris, y «AND» en azul. El título ocupa la mitad que los demás.
+**Comprueba que…** con `PantallaPuertas.kt` abierto y el modo **Split**, la vista previa muestra cuatro paneles grises, uno debajo de otro: «Título», «Entradas», «AND» y «Resultado». El título ocupa la mitad que los demás.
 
 ![El esqueleto de la pantalla](img/esqueleto.png)
 
 ## Paso 6 · Las piezas
 
-**Qué se quiere.** El título, las entradas A y B y el resultado, de verdad: A y B cambian al pulsarlas, y abajo se ve la operación (R1, R2, R4).
+**Qué se quiere.** El título, las entradas A y B y la salida, de verdad: A y B cambian al pulsarlas, B desaparece con una puerta que no la usa, y abajo se ve la salida (R1, R2, R4).
 
 **Dónde.** En `PantallaPuertas.kt`.
 
@@ -672,7 +651,7 @@ fun Titulo(modifier: Modifier = Modifier) {
     }
 }
 
-// Las entradas A y B, una al lado de otra. B se ve gris si la puerta no la usa
+// Las entradas A y B, una al lado de otra. B solo se dibuja si la puerta la usa
 @Composable
 fun Entradas(
     circuito: Circuito,
@@ -681,45 +660,56 @@ fun Entradas(
     modifier: Modifier = Modifier
 ) {
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Entrada(valor = circuito.a, usada = true, onClick = onA, modifier = Modifier.weight(1f))
-        Entrada(valor = circuito.b, usada = circuito.puerta.usaB, onClick = onB, modifier = Modifier.weight(1f))
+        Entrada(valor = circuito.a, onClick = onA, modifier = Modifier.weight(1f))
+        if (circuito.puerta.usaB) {
+            Entrada(valor = circuito.b, onClick = onB, modifier = Modifier.weight(1f))
+        } else {
+            Spacer(Modifier.weight(1f))   // el hueco de B: A sigue a la mitad del ancho
+        }
     }
 }
 
-// Una entrada: 0 o 1, en verde o en rojo, o en gris si no se usa. Se pulsa para cambiarla
+// Una entrada: 0 o 1, encendida o apagada. Se pulsa para cambiarla
 @Composable
-fun Entrada(valor: Boolean, usada: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun Entrada(valor: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Panel(
         texto = valor.comoBit(),
-        color = if (usada) colorDe(valor) else GRIS,
+        color = colorDe(valor),
         modifier = modifier.fillMaxHeight(),
         onClick = onClick
     )
 }
 
-// La operación con su resultado, en verde o en rojo según la salida
+// La salida: 1 o 0, encendida o apagada, en el centro y a la mitad del ancho, como una entrada
 @Composable
 fun Resultado(circuito: Circuito, modifier: Modifier = Modifier) {
-    Panel(circuito.operacion, colorDe(circuito.salida), modifier.fillMaxWidth())
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Panel(
+            texto = circuito.salida.comoBit(),
+            color = colorDe(circuito.salida),
+            modifier = Modifier.fillMaxWidth(0.5f).fillMaxHeight()
+        )
+    }
 }
 ```
 
 **Lo importante.**
 
 - **Cada pieza se queda en su nivel.** `Entradas` dice que hay dos entradas, una al lado de otra; cómo es una entrada lo dice `Entrada`. `Entrada` y `Resultado` usan el `Panel` del paso 4.
-- **`Entradas` recibe el circuito entero, y a cada `Entrada` le da solo lo que necesita**: su valor, si se usa y qué hacer al pulsarla. `Entrada` no sabe qué es un circuito.
-- **`usada = circuito.puerta.usaB`**: la entrada B se ve gris con una puerta que no usa B. La A siempre se usa.
+- **`Entradas` recibe el circuito entero, y a cada `Entrada` le da solo lo que necesita**: su valor y qué hacer al pulsarla. `Entrada` no sabe qué es un circuito.
 - **[`Row`](teoria.md#column-row-y-box)** pone las entradas una al lado de otra. Cada una tiene `weight(1f)`: la mitad del ancho.
+- **`if (circuito.puerta.usaB)`** decide si B se dibuja. Si no, se pone un [`Spacer`](teoria.md#spacer), un hueco vacío, con el mismo `weight(1f)`: así A sigue ocupando la mitad y no se estira. La A siempre se dibuja.
+- **`Resultado`** pone el panel de la salida en un `Box` que ocupa todo el ancho, con el contenido en el centro. El panel ocupa la mitad del ancho, con [`fillMaxWidth(0.5f)`](teoria.md#modifier): mide lo mismo que una entrada.
 - **El título es un [`Text`](teoria.md#text) dentro de un `Box`**, sin fondo. El `Box` ocupa su parte del alto, y `contentAlignment = Alignment.Center` pone el texto en el centro. A 28 sp cabe también en horizontal, donde 1/7 del alto es poco.
 
 **Comprueba que…** en la vista previa de `PantallaPuertas.kt`:
 
-1. Se ven el título, A y B en rojo con un 0, AND en azul y, abajo, «0 AND 0 = 0» en rojo (R1).
-2. Con **Start Interactive Mode**, al pulsar A se pone verde con un 1, y abajo se lee «1 AND 0 = 0» (R2).
+1. Se ven el título, A y B apagadas con un 0, el panel gris de AND y, abajo, la salida apagada con un 0 (R1).
+2. Con **Start Interactive Mode**, al pulsar A se enciende con un 1; la salida sigue en 0. Al pulsar B, se encienden B y la salida (R2, R4).
 
 ## Paso 7 · El carrusel de puertas
 
-**Qué se quiere.** Las puertas, una al lado de otra, que se deslizan con el dedo. La del centro se ve en azul, y cuando el carrusel se detiene se avisa de cuál es (R3).
+**Qué se quiere.** Un marco fijo en el centro y, encima, los nombres de las puertas en fila, que se deslizan con el dedo. El nombre del marco se ve en negro y los vecinos en gris, y cuando el carrusel se detiene se avisa de cuál es (R3).
 
 **Dónde.** En `SelectorPuerta.kt`.
 
@@ -728,13 +718,9 @@ fun Resultado(circuito: Circuito, modifier: Modifier = Modifier) {
 ```kotlin
 package com.example.puertaslogicas
 
-// Las puertas, una al lado de otra, desplazables. Cuenta la que queda en el centro
+// La puerta: un marco en el centro, con su nombre. Se deslizan los nombres, y cuenta el del marco
 @Composable
-fun SelectorPuerta(
-    puerta: Puerta,
-    onPuerta: (Puerta) -> Unit,
-    modifier: Modifier = Modifier
-) {
+fun SelectorPuerta(puerta: Puerta, onPuerta: (Puerta) -> Unit, modifier: Modifier = Modifier) {
     val carrusel = rememberPagerState(initialPage = puerta.ordinal) { Puerta.entries.size }
     AvisarAlParar(carrusel, onPuerta)
     CarruselDePuertas(carrusel, modifier)
@@ -743,19 +729,18 @@ fun SelectorPuerta(
 // Cada vez que el carrusel se detiene en una puerta, avisa de cuál es
 @Composable
 fun AvisarAlParar(carrusel: PagerState, onPuerta: (Puerta) -> Unit) {
-    LaunchedEffect(carrusel.settledPage) {
-        onPuerta(Puerta.entries[carrusel.settledPage])
-    }
+    LaunchedEffect(carrusel.settledPage) { onPuerta(Puerta.entries[carrusel.settledPage]) }
 }
 
-// Las puertas en fila. Cada una ocupa el 40 % del ancho, y a los lados se ven las vecinas
+// Un marco fijo en el centro y, por encima, los nombres de las puertas en fila, que se deslizan.
+// Cada nombre ocupa el 30 % del ancho, como el marco, y a los lados se ven los vecinos, muy cerca
 @Composable
 fun CarruselDePuertas(carrusel: PagerState, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier) {
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Marco(Modifier.fillMaxWidth(0.3f).fillMaxHeight())
         HorizontalPager(
             state = carrusel,
-            contentPadding = PaddingValues(horizontal = maxWidth * 0.3f),
-            pageSpacing = 12.dp,
+            contentPadding = PaddingValues(horizontal = maxWidth * 0.35f),
             modifier = Modifier.fillMaxSize()
         ) { pagina ->
             PaginaPuerta(Puerta.entries[pagina], enElCentro = pagina == carrusel.currentPage)
@@ -763,13 +748,26 @@ fun CarruselDePuertas(carrusel: PagerState, modifier: Modifier = Modifier) {
     }
 }
 
-// Una puerta del carrusel: azul si está en el centro, gris si no
+// El marco de la puerta: un borde negro grueso, que no se mueve
 @Composable
-fun PaginaPuerta(puerta: Puerta, enElCentro: Boolean) {
-    Panel(puerta.name, if (enElCentro) AZUL else GRIS, Modifier.fillMaxSize())
+fun Marco(modifier: Modifier = Modifier) {
+    Box(modifier.border(6.dp, Color.Black, RoundedCornerShape(16.dp)))
 }
 
-// Vista previa: el carrusel solo, empezando en AND. En modo interactivo se puede deslizar
+// Una página del carrusel: el nombre de una puerta, en negro si está en el centro y en gris si no
+@Composable
+fun PaginaPuerta(puerta: Puerta, enElCentro: Boolean) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            puerta.name,
+            color = if (enElCentro) Color.Black else Color.Gray,
+            fontSize = 36.sp,
+            fontWeight = FontWeight.Bold
+        )
+    }
+}
+
+// Vista previa: la puerta sola, empezando en AND. En modo interactivo se puede deslizar
 @Preview(widthDp = 360, heightDp = 160)
 @Composable
 fun SelectorPuertaPreview() {
@@ -782,21 +780,23 @@ fun SelectorPuertaPreview() {
 - **`SelectorPuerta` mantiene su firma**: recibe la puerta y avisa con `onPuerta`. Por eso `PantallaPuertas` no cambia.
 - **Se lee igual que la pantalla, de arriba abajo.** `SelectorPuerta` crea el estado del carrusel y lo da a sus dos piezas:
   - `AvisarAlParar` avisa de la puerta cuando el carrusel se detiene;
-  - `CarruselDePuertas` dibuja las puertas en fila, y cada una es una `PaginaPuerta`.
+  - `CarruselDePuertas` dibuja el `Marco` y, encima, los nombres en fila; cada nombre es una `PaginaPuerta`.
 - **`Puerta.entries`** es la lista de las cuatro puertas, en el orden en que se escribieron, y **`puerta.ordinal`** es la posición de una puerta en esa lista: `AND` es 0 y `XOR` es 3 ([`enum class`](teoria.md#enum-class)). Así se pasa de una puerta a una página del carrusel y al revés.
 - **`rememberPagerState`** crea el estado del carrusel: la página inicial y cuántas páginas hay (`{ Puerta.entries.size }`). Su tipo es `PagerState`, y se pasa a las piezas como cualquier otro parámetro ([`HorizontalPager`](teoria.md#horizontalpager)).
 - **[`HorizontalPager`](teoria.md#horizontalpager)** pone las páginas en fila y las desliza. Su última lambda dibuja cada página: recibe su número (`pagina`) y dibuja la `PaginaPuerta` de su puerta.
-- **[`BoxWithConstraints`](teoria.md#boxwithconstraints)** dice cuánto mide el sitio disponible, `maxWidth`. Con `contentPadding` del 30 % a cada lado, cada puerta ocupa el 40 % del ancho y se ven las vecinas.
+- **[`BoxWithConstraints`](teoria.md#boxwithconstraints)** es un `Box`: lo que hay dentro va uno encima de otro, primero el marco y después el carrusel. Además, dice cuánto mide el sitio disponible, `maxWidth`.
+- **El marco y cada nombre ocupan el 30 % del ancho.** El marco, con `fillMaxWidth(0.3f)`. Cada nombre, porque `contentPadding` deja un 35 % libre a cada lado: 100 − 35 − 35 = 30. En esos lados se ven los nombres vecinos, muy cerca, y se nota que hay que deslizar.
+- **`Marco`** es un `Box` vacío con un borde negro de 6 dp y las esquinas redondeadas, con [`border`](teoria.md#color-y-formas). No se mueve, porque no está dentro del carrusel.
 - **`currentPage` y `settledPage` no son lo mismo.**
-  - `currentPage` cambia mientras se desliza: `CarruselDePuertas` la usa para pintar de azul la del centro.
+  - `currentPage` cambia mientras se desliza: `CarruselDePuertas` la usa para escribir en negro el nombre del marco.
   - `settledPage` cambia solo cuando el carrusel se detiene: `AvisarAlParar` la usa para avisar.
 - **[`LaunchedEffect`](teoria.md#launchedeffect)`(carrusel.settledPage)`** ejecuta su bloque al aparecer y cada vez que cambia `settledPage`. Así se avisa **una vez** por cada parada, y no en cada paso del deslizamiento.
 - **`SelectorPuertaPreview`** dibuja el carrusel solo, sin pantalla ni circuito. `onPuerta = {}` es una lambda que no hace nada: en la vista previa no hay nadie a quien avisar.
 
 **Comprueba que…**
 
-1. En la vista previa de `SelectorPuerta.kt`, AND sale en azul, en el centro, y OR en gris a la derecha. En modo interactivo se desliza con el ratón, y la puerta que queda en el centro pasa a azul.
-2. En la vista previa de `PantallaPuertas.kt`, en modo interactivo, al pulsar A y deslizar hasta OR, abajo se lee «1 OR 0 = 1», en verde (R3, R4).
+1. En la vista previa de `SelectorPuerta.kt`, AND sale en negro, dentro del marco, y OR en gris a la derecha. En modo interactivo se desliza con el ratón, y el nombre que queda en el marco pasa a negro.
+2. En la vista previa de `PantallaPuertas.kt`, en modo interactivo, al pulsar A y deslizar hasta OR, la salida se enciende con un 1. Al deslizar hasta NOT, B desaparece y A no cambia de tamaño (R3, R4).
 3. **El giro, en el emulador**, porque la vista previa no gira. Ejecuta la app con **Run**, pulsa A, desliza hasta OR y gira el emulador: **A vuelve a 0, pero la puerta sigue siendo OR.** R5 no se cumple.
 
 ¿Por qué se pierde A y no la puerta?
@@ -888,9 +888,11 @@ Los cambios son solo estos:
 | `onPuerta = { circuito = circuito.copy(puerta = it) }` | `onPuerta = viewModel::elegirPuerta` |
 | Vista previa: `PantallaPuertas()` | Vista previa: `PantallaPuertas(viewModel = CircuitoViewModel())` |
 
-`collectAsState` y `viewModel` salen en rojo hasta añadir su `import` con **Alt + Intro**; los de `remember` y `mutableStateOf` quedan en gris y se quitan con **Ctrl + Alt + O**.
+**La librería del ViewModel.** `viewModel()` sale en rojo, y aquí no basta con un `import`: su **librería** no está en el proyecto. Con el cursor encima, **Alt + Intro** propone *Add dependency on androidx.lifecycle:…*. Al elegirlo, Android Studio añade la librería a los archivos de Gradle, la descarga y escribe el `import` ([librerías y dependencias](teoria.md#librerías-y-dependencias)).
 
-Las piezas, el carrusel y los pesos no cambian. **Cambia quién guarda el circuito**, no cómo se dibuja.
+`collectAsState` sale en rojo hasta añadir su `import` con **Alt + Intro**; los de `remember` y `mutableStateOf` quedan en gris y se quitan con **Ctrl + Alt + O**.
+
+Las piezas, el marco, el carrusel y los pesos no cambian. **Cambia quién guarda el circuito**, no cómo se dibuja.
 
 **Lo importante.**
 
@@ -919,14 +921,13 @@ Las piezas, el carrusel y los pesos no cambian. **Cambia quién guarda el circui
 
 | Nº | Qué se hace | Qué tiene que pasar | Requisito |
 |---|---|---|---|
-| 1 | Abrir la app | A y B en rojo con un 0, AND en azul, «0 AND 0 = 0» en rojo | R1 |
-| 2 | Pulsar A | A en verde con un 1; «1 AND 0 = 0» | R2 |
-| 3 | Pulsar B | B en verde con un 1; «1 AND 1 = 1», en verde | R2, R4 |
-| 4 | Deslizar hasta XOR | XOR en el centro, en azul; «1 XOR 1 = 0», en rojo | R3, R4 |
-| 5 | Deslizar hasta NOT | B en gris; «NOT 1 = 0» | R4 |
-| 6 | Pulsar B | B sigue en gris, y la operación no cambia: NOT no usa B | R4 |
-| 7 | Girar el emulador con los botones de girar de su barra | Se ve lo mismo, NOT incluida | R5 |
-| 8 | Volver a girarlo y deslizar hasta OR | B vuelve a tener color, con el valor que tenía | R4, R5 |
+| 1 | Abrir la app | A y B apagadas con un 0, AND en el marco, la salida apagada con un 0 | R1 |
+| 2 | Pulsar A | A encendida con un 1; la salida sigue en 0 | R2 |
+| 3 | Pulsar B | B encendida con un 1; la salida, encendida con un 1 | R2, R4 |
+| 4 | Deslizar hasta XOR | XOR en negro en el marco, y sus vecinas en gris; la salida, apagada con un 0 | R3, R4 |
+| 5 | Deslizar hasta NOT | B desaparece y A sigue a la mitad del ancho; la salida, apagada con un 0 | R4 |
+| 6 | Girar el emulador con los botones de girar de su barra | Se ve lo mismo, NOT incluida | R5 |
+| 7 | Volver a girarlo y deslizar hasta OR | B reaparece, encendida con el 1 que tenía; la salida, encendida | R4, R5 |
 
 ## Paso 10 · Generar el APK
 
@@ -950,7 +951,7 @@ Las piezas, el carrusel y los pesos no cambian. **Cambia quién guarda el circui
 | Lo que pasa | Lo que suele faltar |
 |---|---|
 | Un nombre en rojo, como `Box`, `dp` o `Color` (`Unresolved reference`) | Su `import`: **Alt + Intro** › **Import** |
-| `Unresolved reference 'viewModel'` y Alt + Intro no lo propone | La dependencia del paso 1, o pulsar **Sync Now** |
+| `Unresolved reference 'viewModel'` y Alt + Intro no propone añadir la librería | Añadirla en *File > Project Structure > Dependencies*: **+** › *Library Dependency*, buscar `lifecycle-viewmodel-compose` y **OK** |
 | `MainActivity.kt` en rojo, con `PuertasLogicasTheme` o `Greeting` | Sustituir todo su contenido (paso 5.3) |
 | `'when' expression must be exhaustive` | Una puerta de la lista sin su línea en `when` (paso 2) |
 | Error en `by` que habla de `getValue` o `setValue` | Sus `import`: **Alt + Intro** sobre `by` (paso 5) |
@@ -962,15 +963,15 @@ Las piezas, el carrusel y los pesos no cambian. **Cambia quién guarda el circui
 
 ## Los archivos del proyecto
 
-El proyecto terminado está en [`puertas-logicas-android.zip`](puertas-logicas-android.zip). Para abrirlo, descomprímelo y, en Android Studio, elige *File > Open* y la carpeta `puertas-logicas-android`.
+El proyecto terminado está en [`puertas-logicas-android-final.zip`](puertas-logicas-android-final.zip). Para abrirlo, descomprímelo y, en Android Studio, elige *File > Open* y la carpeta `puertas-logicas-android-final`.
 
 | Archivo | Capa | Paso | Qué contiene |
 |---|---|---|---|
-| `gradle/libs.versions.toml` y `app/build.gradle.kts` | — | 1 | La librería del ViewModel |
+| `gradle/libs.versions.toml` y `app/build.gradle.kts` | — | 8 | La librería del ViewModel, que añade Android Studio |
 | `Puerta.kt` | Modelo | 2 | Las puertas y cómo calcula cada una |
-| `Circuito.kt` | Modelo | 3 | El circuito, su salida y su operación, y `comoBit` |
+| `Circuito.kt` | Modelo | 3 | El circuito y su salida, y `comoBit` |
 | `Panel.kt` | Pantalla | 4 | Los colores y el panel, con su vista previa |
-| `PantallaPuertas.kt` | Pantalla | 5, 6 y 8 | La pantalla y sus piezas: el título, las entradas y el resultado |
-| `SelectorPuerta.kt` | Pantalla | 5 y 7 | El carrusel de puertas y sus piezas |
+| `PantallaPuertas.kt` | Pantalla | 5, 6 y 8 | La pantalla y sus piezas: el título, las entradas y la salida |
+| `SelectorPuerta.kt` | Pantalla | 5 y 7 | El marco, el carrusel de puertas y sus piezas |
 | `MainActivity.kt` | Pantalla | 5 | La Activity |
 | `CircuitoViewModel.kt` | ViewModel | 8 | El ViewModel |
