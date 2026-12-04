@@ -280,6 +280,8 @@ nav:
             - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C4.md
             - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C4-solucion.md
         - "Simulacros":
+          - "Repaso · banco de preguntas del P1": PMDM/1a-evaluacion/simulacros/banco-preguntas-P1.md
+          - "Repaso · banco de preguntas del P1 · soluciones": PMDM/1a-evaluacion/simulacros/banco-preguntas-P1-solucion.md
           - "Repaso · banco de preguntas": PMDM/1a-evaluacion/simulacros/banco-preguntas.md
           - "Repaso · banco de preguntas · soluciones": PMDM/1a-evaluacion/simulacros/banco-preguntas-solucion.md
           - "Puertas lógicas":
