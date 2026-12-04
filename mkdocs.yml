@@ -114,11 +114,9 @@ nav:
           - "C2 · UD2 · Sistemas operativos e instalación":
             - "Preguntas": SI/1a-evaluacion/cuestionarios/C2.md
             - "Soluciones": SI/1a-evaluacion/cuestionarios/C2-solucion.md
-        - "Repaso":
-          - "Repaso · banco de preguntas": SI/1a-evaluacion/repaso/banco-preguntas.md
-          - "Repaso · banco de preguntas · soluciones": SI/1a-evaluacion/repaso/banco-preguntas-solucion.md
-          - "Repaso · simulacro del P1": SI/1a-evaluacion/repaso/simulacro-P1.md
-          - "Repaso · simulacro del P2": SI/1a-evaluacion/repaso/simulacro-P2.md
+        - "Simulacros":
+          - "Repaso · banco de preguntas": SI/1a-evaluacion/simulacros/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": SI/1a-evaluacion/simulacros/banco-preguntas-solucion.md
       - "Currículo oficial": SI/curriculo-oficial.md
     - "PROG · Programación":
       - PROG/index.md
@@ -175,11 +173,9 @@ nav:
           - "C4 · UD4 · Arrays, cadenas y regex":
             - "Preguntas": PROG/1a-evaluacion/cuestionarios/C4.md
             - "Soluciones": PROG/1a-evaluacion/cuestionarios/C4-solucion.md
-        - "Repaso":
-          - "Repaso · banco de preguntas": PROG/1a-evaluacion/repaso/banco-preguntas.md
-          - "Repaso · banco de preguntas · soluciones": PROG/1a-evaluacion/repaso/banco-preguntas-solucion.md
-          - "Repaso · simulacro del P1": PROG/1a-evaluacion/repaso/simulacro-P1.md
-          - "Repaso · simulacro del P2": PROG/1a-evaluacion/repaso/simulacro-P2.md
+        - "Simulacros":
+          - "Repaso · banco de preguntas": PROG/1a-evaluacion/simulacros/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": PROG/1a-evaluacion/simulacros/banco-preguntas-solucion.md
       - "Currículo oficial": PROG/curriculo-oficial.md
   - "2º DAM":
     - "DI · Desarrollo de interfaces":
@@ -222,12 +218,9 @@ nav:
           - "C4 · UD4 · Interfaces naturales y multimodales":
             - "Preguntas": DI/1a-evaluacion/cuestionarios/C4.md
             - "Soluciones": DI/1a-evaluacion/cuestionarios/C4-solucion.md
-        - "Repaso":
-          - "Repaso · banco de preguntas": DI/1a-evaluacion/repaso/banco-preguntas.md
-          - "Repaso · banco de preguntas · soluciones": DI/1a-evaluacion/repaso/banco-preguntas-solucion.md
-          - "Repaso · simulacro del P1": DI/1a-evaluacion/repaso/simulacro-P1.md
-          - "Repaso · simulacro del P2": DI/1a-evaluacion/repaso/simulacro-P2.md
-          - "Repaso · simulacro del P3": DI/1a-evaluacion/repaso/simulacro-P3.md
+        - "Simulacros":
+          - "Repaso · banco de preguntas": DI/1a-evaluacion/simulacros/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": DI/1a-evaluacion/simulacros/banco-preguntas-solucion.md
       - "Currículo oficial": DI/curriculo-oficial.md
     - "PMDM · Programación multimedia y dispositivos móviles":
       - PMDM/index.md
@@ -286,19 +279,16 @@ nav:
           - "C4 · UD4 · Desarrollo de aplicaciones multimedia":
             - "Preguntas": PMDM/1a-evaluacion/cuestionarios/C4.md
             - "Soluciones": PMDM/1a-evaluacion/cuestionarios/C4-solucion.md
-        - "Repaso":
-          - "Repaso · banco de preguntas": PMDM/1a-evaluacion/repaso/banco-preguntas.md
-          - "Repaso · banco de preguntas · soluciones": PMDM/1a-evaluacion/repaso/banco-preguntas-solucion.md
-          - "Repaso · simulacro del P1": PMDM/1a-evaluacion/repaso/simulacro-P1.md
-          - "Repaso · simulacro del P2": PMDM/1a-evaluacion/repaso/simulacro-P2.md
-          - "Repaso · simulacro del P3": PMDM/1a-evaluacion/repaso/simulacro-P3.md
+        - "Simulacros":
+          - "Repaso · banco de preguntas": PMDM/1a-evaluacion/simulacros/banco-preguntas.md
+          - "Repaso · banco de preguntas · soluciones": PMDM/1a-evaluacion/simulacros/banco-preguntas-solucion.md
           - "Puertas lógicas":
-            - PMDM/1a-evaluacion/repaso/puertas-logicas/README.md
+            - PMDM/1a-evaluacion/simulacros/puertas-logicas/README.md
             - "Flutter":
-              - "Práctica": PMDM/1a-evaluacion/repaso/puertas-logicas/flutter/practica.md
-              - "Teoría": PMDM/1a-evaluacion/repaso/puertas-logicas/flutter/teoria.md
+              - "Práctica": PMDM/1a-evaluacion/simulacros/puertas-logicas/flutter/practica.md
+              - "Teoría": PMDM/1a-evaluacion/simulacros/puertas-logicas/flutter/teoria.md
             - "Android":
-              - "Práctica": PMDM/1a-evaluacion/repaso/puertas-logicas/android/practica.md
-              - "Teoría": PMDM/1a-evaluacion/repaso/puertas-logicas/android/teoria.md
+              - "Práctica": PMDM/1a-evaluacion/simulacros/puertas-logicas/android/practica.md
+              - "Teoría": PMDM/1a-evaluacion/simulacros/puertas-logicas/android/teoria.md
       - "Currículo oficial": PMDM/curriculo-oficial.md
   - "Libros": libros.md

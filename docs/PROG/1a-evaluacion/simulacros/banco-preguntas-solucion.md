@@ -1,6 +1,6 @@
 # PROG · Repaso · banco de preguntas · soluciones
 
-Las respuestas del [simulacro](banco-preguntas.md), cada una con su porqué y el apartado de los apuntes donde se explica.
+Las respuestas del [banco de preguntas](banco-preguntas.md), cada una con su porqué y el apartado de los apuntes donde se explica.
 
 ---
 

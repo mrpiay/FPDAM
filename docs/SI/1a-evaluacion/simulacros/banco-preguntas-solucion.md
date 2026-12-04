@@ -1,6 +1,6 @@
 # SI · Repaso · banco de preguntas · soluciones
 
-Las respuestas del [simulacro](banco-preguntas.md), cada una con su porqué.
+Las respuestas del [banco de preguntas](banco-preguntas.md), cada una con su porqué.
 
 ---
 

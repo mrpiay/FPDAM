@@ -1,6 +1,6 @@
 # PMDM · Repaso · banco de preguntas · soluciones
 
-Las 80 preguntas del [simulacro](banco-preguntas.md), con la respuesta correcta marcada y una breve explicación, con el enlace al apartado de los apuntes en que se apoya.
+Las 80 preguntas del [banco de preguntas](banco-preguntas.md), con la respuesta correcta marcada y una breve explicación, con el enlace al apartado de los apuntes en que se apoya.
 
 - **Verdadero o falso** (1 punto): se marca V o F. Cada acierto suma 1 punto, cada error resta 0,5 y una pregunta en blanco vale 0. Los errores solo restan dentro de esta parte, que nunca baja de 0: no quitan puntos de unir pares ni del resto del examen.
 - **Unir pares** (1 punto): cada elemento de la izquierda va con uno de la derecha. La derecha tiene una opción de más, que no va con ninguno. Cada pareja bien unida vale 0,25, y las mal unidas no restan.
