@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.tmp
+.vscode/
+.idea/
+
+site/
+
+# CV personal (contiene datos de contacto)
+JavierPiay_CV_*.md
+
+# Notas personales del autor (enlaces de trabajo)
+links.md

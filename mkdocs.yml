@@ -1,0 +1,348 @@
+site_name: DAM · Apuntes, prácticas y proyectos
+site_url: https://mrpiay.github.io/FPDAM/
+repo_url: https://github.com/mrpiay/FPDAM
+docs_dir: docs
+use_directory_urls: true
+
+# Tema y estilos de FPDAM: rojo #c22622, gris oscuro #333333, pie propio y segunda barra
+theme:
+  name: material
+  custom_dir: web/overrides
+  language: es
+  icon:
+    logo: material/school
+  # JetBrains Mono para el código: tiene los caracteres de las cajas (─ │ ┌ ┐) y las flechas
+  # con el mismo ancho que las letras; Roboto Mono no los tiene y las cajas se descuadran
+  font:
+    text: Roboto
+    code: JetBrains Mono
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - toc.integrate
+    - content.code.copy
+
+extra_css:
+  - assets/extra.css
+
+extra_javascript:
+  - assets/external-links.js
+  - assets/partes.js
+  - assets/subbarra.js
+
+plugins:
+  - search:
+      lang: es
+
+markdown_extensions:
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+      # Anclajes como los de GitHub (con tildes), que son los que usan los enlaces de los md
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+not_in_nav: |
+  /**/LEEME.md
+  /**/README-buscador.md
+
+nav:
+  - "Inicio": index.md
+  - "1º DAM":
+    - "SI · Sistemas informáticos":
+      - SI/index.md
+      - "1ª evaluación":
+        - SI/1a-evaluacion/README.md
+        - "UD1 · Sistemas informáticos: hardware y software":
+          - SI/1a-evaluacion/UD1-hardware-y-software/README.md
+          - "Actividades":
+            - "A11 · Historia y tipos de sistemas informáticos": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A11-historia-y-tipos-de-sistemas-informaticos.md
+            - "A12 · Hardware y software del equipo": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A12-hardware-y-software-del-equipo.md
+            - "A13 · Sistemas de numeración": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A13-sistemas-de-numeracion.md
+            - "A14 · Mi equipo por dentro": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A14-mi-equipo-por-dentro.md
+            - "A15 · Periféricos": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A15-perifericos.md
+            - "A16 · Montaje y puesta en marcha": SI/1a-evaluacion/UD1-hardware-y-software/actividades/A16-montaje-y-puesta-en-marcha.md
+          - "Apuntes":
+            - "Sistemas informáticos: hardware y software": SI/1a-evaluacion/UD1-hardware-y-software/apuntes.md
+            - "El equipo por dentro": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-el-equipo-por-dentro.md
+            - "Sistemas de numeración y unidades de información": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-sistemas-de-numeracion.md
+            - "Ampliación: las tarjetas de red con una máquina virtual": SI/1a-evaluacion/UD1-hardware-y-software/apuntes-tarjetas-de-red.md
+          - "Cuestionario C1":
+            - "Preguntas": SI/1a-evaluacion/UD1-hardware-y-software/C1.md
+            - "Soluciones": SI/1a-evaluacion/UD1-hardware-y-software/C1-solucion.md
+        - "UD2 · Sistemas operativos: instalación":
+          - SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/README.md
+          - "Actividades":
+            - "A21 · Ubuntu, WSL, Java y VS Code": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A21-ubuntu-wsl-java-y-vscode.md
+            - "A22 · Los sistemas operativos del equipo": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A22-los-sistemas-operativos-del-equipo.md
+            - "A23 · Ubuntu Server en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A23-ubuntu-server-en-una-maquina-virtual.md
+            - "A24 · El arranque por dentro": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A24-el-arranque-por-dentro.md
+            - "A25 · Mini servidor web": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A25-mini-servidor-web.md
+            - "A26 · Windows en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A26-windows-en-una-maquina-virtual.md
+            - "A27 · Dos sistemas en la misma máquina: el arranque dual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/actividades/A27-arranque-dual.md
+          - "Apuntes":
+            - "Sistemas operativos: instalación": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/apuntes.md
+            - "Instalar Windows en una máquina virtual": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/apuntes-instalar-windows.md
+          - "Cuestionario C2":
+            - "Preguntas": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/C2.md
+            - "Soluciones": SI/1a-evaluacion/UD2-sistemas-operativos-instalacion/C2-solucion.md
+        - "UD3 · Linux: introducción a la terminal":
+          - SI/1a-evaluacion/UD3-linux-introduccion/README.md
+          - "Actividades":
+            - "A31 · Gestión de archivos en el terminal": SI/1a-evaluacion/UD3-linux-introduccion/actividades/A31-gestion-de-archivos-en-la-terminal.md
+          - "Apuntes":
+            - "Linux: el terminal": SI/1a-evaluacion/UD3-linux-introduccion/apuntes.md
+            - "Gestión de archivos en Linux": SI/1a-evaluacion/UD3-linux-introduccion/apuntes-gestion-de-archivos.md
+        - "Proyectos":
+          - "Proyecto · valora": SI/1a-evaluacion/proyectos/valora/guia.md
+        - "Modelos de examen":
+          - "Modelo de examen del P1": SI/1a-evaluacion/modelos-de-examen/modelo-P1.md
+          - "Modelo de examen del P1 · soluciones": SI/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
+          - "Modelo de examen del P2": SI/1a-evaluacion/modelos-de-examen/modelo-P2.md
+          - "Modelo de examen del P2 · soluciones": SI/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
+          - "Modelo de examen del F": SI/1a-evaluacion/modelos-de-examen/modelo-F.md
+          - "Modelo de examen del F · soluciones": SI/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
+      - "Currículo oficial": SI/curriculo-oficial.md
+    - "PROG · Programación":
+      - PROG/index.md
+      - "1ª evaluación":
+        - PROG/1a-evaluacion/README.md
+        - "UD1 · Fundamentos de Java":
+          - PROG/1a-evaluacion/UD1-fundamentos-de-java/README.md
+          - "Actividades":
+            - "A11 · Paquetes, carpetas y compilación en la terminal": PROG/1a-evaluacion/UD1-fundamentos-de-java/actividades/A11-paquetes-y-compilacion.md
+            - "A12 · Tipos, operadores y consola": PROG/1a-evaluacion/UD1-fundamentos-de-java/actividades/A12-tipos-operadores-y-consola.md
+            - "A13 · Conversiones y formatos": PROG/1a-evaluacion/UD1-fundamentos-de-java/actividades/A13-conversiones-y-formatos.md
+          - "Apuntes":
+            - "Fundamentos de Java": PROG/1a-evaluacion/UD1-fundamentos-de-java/apuntes.md
+            - "Ejemplos · Paquetes, carpetas y compilación": PROG/1a-evaluacion/UD1-fundamentos-de-java/apuntes-paquetes-y-compilacion.md
+          - "Cuestionario C1":
+            - "Preguntas": PROG/1a-evaluacion/UD1-fundamentos-de-java/C1.md
+            - "Soluciones": PROG/1a-evaluacion/UD1-fundamentos-de-java/C1-solucion.md
+        - "UD2 · Control de flujo y excepciones":
+          - PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/README.md
+          - "Actividades":
+            - "A21 · Decidir con if y switch": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/actividades/A21-seleccion.md
+            - "A22 · Repetir: bucles y saltos": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/actividades/A22-bucles-y-saltos.md
+            - "A23 · Excepciones y pruebas": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/actividades/A23-excepciones-y-pruebas.md
+            - "A24 · Lanzar y crear excepciones; aserciones": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/actividades/A24-lanzar-y-crear-excepciones.md
+            - "A25 · Depurar y documentar": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/actividades/A25-depurar-y-documentar.md
+          - "Apuntes":
+            - "Control de flujo y excepciones": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/apuntes.md
+            - "Depurar y documentar": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/apuntes-depurar-y-documentar.md
+          - "Cuestionario C2":
+            - "Preguntas": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/C2.md
+            - "Soluciones": PROG/1a-evaluacion/UD2-control-de-flujo-y-excepciones/C2-solucion.md
+        - "UD3 · Funciones":
+          - PROG/1a-evaluacion/UD3-funciones/README.md
+          - "Actividades":
+            - "A31 · Métodos": PROG/1a-evaluacion/UD3-funciones/actividades/A31-metodos.md
+            - "A32 · Sobrecarga y recursividad": PROG/1a-evaluacion/UD3-funciones/actividades/A32-sobrecarga-y-recursividad.md
+          - "Apuntes":
+            - "Funciones": PROG/1a-evaluacion/UD3-funciones/apuntes.md
+          - "Cuestionario C3":
+            - "Preguntas": PROG/1a-evaluacion/UD3-funciones/C3.md
+            - "Soluciones": PROG/1a-evaluacion/UD3-funciones/C3-solucion.md
+        - "UD4 · Arrays, cadenas y regex":
+          - PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/README.md
+          - "Actividades":
+            - "A41 · Arrays: las ausencias de la semana": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/actividades/A41-arrays-ausencias.md
+            - "A42 · Matrices: crear, recorrer y sumar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/actividades/A42-matrices.md
+            - "A43 · Cadenas y caracteres": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/actividades/A43-cadenas-y-caracteres.md
+            - "A44 · Ordenar y buscar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/actividades/A44-ordenar-y-buscar.md
+            - "A45 · Expresiones regulares: comprobar y limpiar": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/actividades/A45-expresiones-regulares.md
+          - "Apuntes":
+            - "Arrays y cadenas": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/apuntes.md
+            - "Expresiones regulares": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/apuntes-expresiones-regulares.md
+          - "Cuestionario C4":
+            - "Preguntas": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/C4.md
+            - "Soluciones": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/C4-solucion.md
+        - "Proyectos":
+          - "Proyecto · valora": PROG/1a-evaluacion/proyectos/valora/guia.md
+        - "Modelos de examen":
+          - "Modelo de examen del P1": PROG/1a-evaluacion/modelos-de-examen/modelo-P1.md
+          - "Modelo de examen del P1 · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
+          - "Modelo de examen del P2": PROG/1a-evaluacion/modelos-de-examen/modelo-P2.md
+          - "Modelo de examen del P2 · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
+          - "Modelo de examen del F": PROG/1a-evaluacion/modelos-de-examen/modelo-F.md
+          - "Modelo de examen del F · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
+      - "Más proyectos":
+        - PROG/mas-proyectos/README.md
+        - "CSV notas: arrays, una matriz y métodos auxiliares": PROG/mas-proyectos/01-csv-notas.md
+        - "Expresiones regulares en «CSV notas»": PROG/mas-proyectos/02-csv-notas-regex.md
+      - "Currículo oficial": PROG/curriculo-oficial.md
+  - "2º DAM":
+    - "DI · Desarrollo de interfaces":
+      - DI/index.md
+      - "1ª evaluación":
+        - DI/1a-evaluacion/README.md
+        - "UD1 · Diseño de interfaces, experiencia de usuario y accesibilidad":
+          - DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/README.md
+          - "Actividades":
+            - "A11 · Las heurísticas de Nielsen: evaluar dos aplicaciones": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/actividades/A11-heuristicas-de-nielsen.md
+            - "A12 · Una auditoría de accesibilidad": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/actividades/A12-auditoria-de-accesibilidad.md
+            - "A13 · Del wireframe al mockup y al prototipo, en Penpot": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/actividades/A13-del-wireframe-al-mockup.md
+            - "A14 · Rediseño accesible con una prueba con usuarios": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/actividades/A14-prueba-con-usuarios.md
+          - "Apuntes":
+            - "Diseño de interfaces, usabilidad y accesibilidad": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/apuntes.md
+            - "Prototipos y auditoría de accesibilidad": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/apuntes-prototipos-y-auditoria.md
+          - "Cuestionario C1":
+            - "Preguntas": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/C1.md
+            - "Soluciones": DI/1a-evaluacion/UD1-diseno-usabilidad-y-accesibilidad/C1-solucion.md
+        - "UD2 · Desarrollo de interfaces gráficas con PySide6 y Qt Designer":
+          - DI/1a-evaluacion/UD2-pyside6-y-qt-designer/README.md
+          - "Actividades":
+            - "A21 · MiniDI: una ventana y su ejecutable": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A21-minidi-y-su-ejecutable.md
+            - "A22 · Controles y layouts: un formulario de inscripción": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A22-controles-y-layouts.md
+            - "A23 · SQLite desde Python: una lista de lecturas": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A23-sqlite-desde-python.md
+            - "A24 · Menús, diálogos y ventanas: un bloc de notas": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A24-menus-dialogos-y-ventanas.md
+            - "A25 · Hojas de estilo: colores con contraste y estados": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A25-hojas-de-estilo.md
+            - "A26 · Qt Designer: un conversor de temperaturas": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A26-qt-designer.md
+            - "A27 · Model/View: buscar y ordenar un inventario": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A27-model-view.md
+          - "Apuntes":
+            - "Interfaces gráficas con PySide6 y Qt Designer": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md
+            - "UD2 y UD3 · Ampliación: contar con SQL y el componente en Qt Designer": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes-ampliacion.md
+          - "Cuestionario C2":
+            - "Preguntas": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/C2.md
+            - "Soluciones": DI/1a-evaluacion/UD2-pyside6-y-qt-designer/C2-solucion.md
+        - "UD3 · Creación de componentes visuales reutilizables":
+          - DI/1a-evaluacion/UD3-componentes-reutilizables/README.md
+          - "Actividades":
+            - "A31 · Un componente propio": DI/1a-evaluacion/UD3-componentes-reutilizables/actividades/A31-un-componente-propio.md
+            - "A32 · Probar, documentar y empaquetar un componente": DI/1a-evaluacion/UD3-componentes-reutilizables/actividades/A32-probar-documentar-y-empaquetar.md
+          - "Apuntes":
+            - "Componentes visuales reutilizables": DI/1a-evaluacion/UD3-componentes-reutilizables/apuntes.md
+          - "Cuestionario C3":
+            - "Preguntas": DI/1a-evaluacion/UD3-componentes-reutilizables/C3.md
+            - "Soluciones": DI/1a-evaluacion/UD3-componentes-reutilizables/C3-solucion.md
+        - "UD4 · Interfaces naturales y multimodales":
+          - DI/1a-evaluacion/UD4-interfaces-naturales/README.md
+          - "Actividades":
+            - "A41 · Un modelo propio con Teachable Machine": DI/1a-evaluacion/UD4-interfaces-naturales/actividades/A41-teachable-machine.md
+            - "A42 · Gestos de la mano: una luz que se enciende con la palma": DI/1a-evaluacion/UD4-interfaces-naturales/actividades/A42-gestos-de-la-mano.md
+            - "A43 · La voz: órdenes que cambian un color": DI/1a-evaluacion/UD4-interfaces-naturales/actividades/A43-la-voz.md
+            - "A44 · El cuerpo: contar flexiones del brazo": DI/1a-evaluacion/UD4-interfaces-naturales/actividades/A44-el-cuerpo.md
+            - "A45 · Realidad aumentada con marcadores ArUco": DI/1a-evaluacion/UD4-interfaces-naturales/actividades/A45-realidad-aumentada.md
+          - "Apuntes":
+            - "Interfaces naturales": DI/1a-evaluacion/UD4-interfaces-naturales/apuntes.md
+            - "Reconocer, diseñar y probar una interfaz natural": DI/1a-evaluacion/UD4-interfaces-naturales/apuntes-reconocer-disenar-y-probar.md
+          - "Cuestionario C4":
+            - "Preguntas": DI/1a-evaluacion/UD4-interfaces-naturales/C4.md
+            - "Soluciones": DI/1a-evaluacion/UD4-interfaces-naturales/C4-solucion.md
+        - "Proyectos":
+          - "Proyecto · valora": DI/1a-evaluacion/proyectos/valora/guia.md
+        - "Modelos de examen":
+          - "Modelo de examen del P1": DI/1a-evaluacion/modelos-de-examen/modelo-P1.md
+          - "Modelo de examen del P1 · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
+          - "Modelo de examen del P2": DI/1a-evaluacion/modelos-de-examen/modelo-P2.md
+          - "Modelo de examen del P2 · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
+          - "Modelo de examen del F": DI/1a-evaluacion/modelos-de-examen/modelo-F.md
+          - "Modelo de examen del F · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
+      - "Más proyectos":
+        - DI/mas-proyectos/README.md
+        - "TodoDI: una lista de tareas paso a paso, de MiniDI a SQLite": DI/mas-proyectos/01-tododi.md
+      - "Currículo oficial": DI/curriculo-oficial.md
+    - "PMDM · Programación multimedia y dispositivos móviles":
+      - PMDM/index.md
+      - "1ª evaluación":
+        - PMDM/1a-evaluacion/README.md
+        - "UD1 · Tecnologías y entornos de desarrollo para dispositivos móviles":
+          - PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/README.md
+          - "Actividades":
+            - "A11 · hola": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/actividades/A11-hola.md
+            - "A12 · Tecnologías móviles: dispositivo": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/actividades/A12-tecnologias-moviles.md
+            - "A13 · Kotlin imprescindible: kotlin-basico": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/actividades/A13-kotlin-imprescindible.md
+            - "A14 · Anatomía de una app: faro": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/actividades/A14-anatomia-de-una-app.md
+          - "Apuntes":
+            - "Tecnologías y entornos de desarrollo": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/apuntes.md
+          - "Cuestionario C1":
+            - "Preguntas": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/C1.md
+            - "Soluciones": PMDM/1a-evaluacion/UD1-tecnologias-y-entornos/C1-solucion.md
+        - "UD2 · Desarrollo de aplicaciones móviles e interfaces de usuario":
+          - PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/README.md
+          - "Actividades":
+            - "A21 · estrellas": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A21-estrellas.md
+            - "A22 · giro": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A22-giro.md
+            - "A23 · formulario": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A23-formulario.md
+            - "A24 · navegacion": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A24-navegacion.md
+            - "A25 · dialogos-y-material": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A25-dialogos-y-material.md
+            - "A26 · tableta": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A26-tableta.md
+            - "A27 · intents": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A27-intents.md
+            - "A28 · flutter": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md
+          - "Apuntes":
+            - "Aplicaciones móviles e interfaces de usuario": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md
+          - "Cuestionario C2":
+            - "Preguntas": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/C2.md
+            - "Soluciones": PMDM/1a-evaluacion/UD2-aplicaciones-e-interfaces/C2-solucion.md
+        - "UD3 · Persistencia, conectividad y servicios del dispositivo móvil":
+          - PMDM/1a-evaluacion/UD3-persistencia-y-servicios/README.md
+          - "Actividades":
+            - "A31 · almacen": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A31-almacen.md
+            - "A32 · ajustes": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A32-ajustes.md
+            - "A33 · descarga": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A33-descarga.md
+            - "A34 · sensores": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A34-sensores.md
+            - "A35 · ubicacion": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A35-ubicacion.md
+            - "A36 · aviso": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A36-aviso.md
+            - "A37 · conectividad": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/actividades/A37-conectividad.md
+          - "Apuntes":
+            - "Persistencia, conectividad y servicios del dispositivo móvil": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md
+          - "Cuestionario C3":
+            - "Preguntas": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/C3.md
+            - "Soluciones": PMDM/1a-evaluacion/UD3-persistencia-y-servicios/C3-solucion.md
+        - "UD4 · Desarrollo de aplicaciones multimedia":
+          - PMDM/1a-evaluacion/UD4-multimedia/README.md
+          - "Actividades":
+            - "A41 · sonido": PMDM/1a-evaluacion/UD4-multimedia/actividades/A41-sonido.md
+            - "A42 · animacion": PMDM/1a-evaluacion/UD4-multimedia/actividades/A42-animacion.md
+            - "A43 · pizarra": PMDM/1a-evaluacion/UD4-multimedia/actividades/A43-canvas-y-gestos.md
+            - "A44 · camara": PMDM/1a-evaluacion/UD4-multimedia/actividades/A44-camara.md
+            - "A45 · video": PMDM/1a-evaluacion/UD4-multimedia/actividades/A45-video.md
+            - "A46 · grabadora": PMDM/1a-evaluacion/UD4-multimedia/actividades/A46-grabar-audio.md
+          - "Apuntes":
+            - "Desarrollo de aplicaciones multimedia": PMDM/1a-evaluacion/UD4-multimedia/apuntes.md
+          - "Cuestionario C4":
+            - "Preguntas": PMDM/1a-evaluacion/UD4-multimedia/C4.md
+            - "Soluciones": PMDM/1a-evaluacion/UD4-multimedia/C4-solucion.md
+        - "Proyectos":
+          - "Proyecto · valora": PMDM/1a-evaluacion/proyectos/valora/guia.md
+        - "Modelos de examen":
+          - "Modelo de examen del P1": PMDM/1a-evaluacion/modelos-de-examen/modelo-P1.md
+          - "Modelo de examen del P1 · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
+          - "Modelo de examen del P2": PMDM/1a-evaluacion/modelos-de-examen/modelo-P2.md
+          - "Modelo de examen del P2 · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
+          - "Modelo de examen del F": PMDM/1a-evaluacion/modelos-de-examen/modelo-F.md
+          - "Modelo de examen del F · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
+      - "Más proyectos":
+        - PMDM/mas-proyectos/README.md
+        - "ValoraDart: las valoraciones publicadas, en la consola y en Dart": PMDM/mas-proyectos/01-valora-dart.md
+        - "Puertas lógicas":
+          - PMDM/mas-proyectos/puertas-logicas/README.md
+          - "Flutter":
+            - "Práctica": PMDM/mas-proyectos/puertas-logicas/flutter/practica.md
+            - "Teoría": PMDM/mas-proyectos/puertas-logicas/flutter/teoria.md
+          - "Android":
+            - "Práctica": PMDM/mas-proyectos/puertas-logicas/android/practica.md
+            - "Teoría": PMDM/mas-proyectos/puertas-logicas/android/teoria.md
+      - "Currículo oficial": PMDM/curriculo-oficial.md
+  - "Libros": libros.md
