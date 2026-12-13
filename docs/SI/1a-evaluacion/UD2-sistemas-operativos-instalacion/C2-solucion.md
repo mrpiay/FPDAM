@@ -256,14 +256,14 @@ Antes del paso 5, `sudo update-grub` avisaba `Warning: os-prober will not be exe
 
 ([valora, semana 8](../proyectos/valora/guia.md#semana-8--el-sistema-operativo-del-servidor), [UD2, «Comparar sistemas»](apuntes.md#comparar-sistemas-requisitos-uso-y-licencia) y [apartado 4](apuntes.md#4-licencias-de-software).)
 
-**11.** De la [semana 9 de valora](../proyectos/valora/guia.md#semana-9--instalar-el-servidor-en-una-máquina-virtual): la máquina `valora-servidor` (2048 MB, 2 procesadores, disco de 25 GB, **Use EFI** marcado), con los dos JSON descargados dentro con `wget` desde la dirección de las valoraciones, `https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/`. Las órdenes, en el servidor, y el final de lo que escriben los tres `wget`:
+**11.** De la [semana 9 de valora](../proyectos/valora/guia.md#semana-9--instalar-el-servidor-en-una-máquina-virtual): la máquina `valora-servidor` (2048 MB, 2 procesadores, disco de 25 GB, **Use EFI** marcado), con los dos JSON descargados dentro con `wget` desde la dirección de las valoraciones, `https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/`. Las órdenes, en el servidor, y el final de lo que escriben los tres `wget`:
 
 ```bash
 hostname
 cd ~/dam/si/valora/publicadas
-wget https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/valora1.json
-wget https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/valora2.json
-wget https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/valora3.json
+wget https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/valora1.json
+wget https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/valora2.json
+wget https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/valora3.json
 ```
 
 ```text

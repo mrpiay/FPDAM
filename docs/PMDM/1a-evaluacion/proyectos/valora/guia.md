@@ -1528,7 +1528,7 @@ interface ServicioValora {
 
 // Dónde están publicadas las valoraciones, un archivo por evaluación (termina en /)
 private const val URL_BASE =
-    "https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/"
+    "https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/"
 
 // Un solo objeto Retrofit para toda la app, con el conversor que pasa el JSON a objetos
 private val servicio: ServicioValora = Retrofit.Builder()

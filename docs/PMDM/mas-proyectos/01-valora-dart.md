@@ -42,7 +42,7 @@ Evaluación 3: sin archivo (404)
 | R4 | Si el archivo de una evaluación no existe (404), lo dice y pasa a la siguiente |
 | R5 | Si la descarga falla (sin conexión, error del servidor), escribe el motivo y sigue: el programa no se cierra |
 
-**Los datos.** Hay un archivo JSON por evaluación, `valora1.json`, `valora2.json`…, en la misma carpeta de GitHub (la **URL base**). Cada uno es una lista de valoraciones anónimas, con un número (`id`) y la nota de 1 a 5 (`nota`): `[{"id": 1, "nota": 4}, {"id": 2, "nota": 5}, …]`. Hay `valora1.json` y `valora2.json`, con 13 valoraciones cada uno; `valora3.json` no existe, y así se ve qué pasa con un 404. Para ver uno, abre [valora1.json](https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/valora1.json) en el navegador.
+**Los datos.** Hay un archivo JSON por evaluación, `valora1.json`, `valora2.json`…, en la misma carpeta de la web (la **URL base**). Cada uno es una lista de valoraciones anónimas, con un número (`id`) y la nota de 1 a 5 (`nota`): `[{"id": 1, "nota": 4}, {"id": 2, "nota": 5}, …]`. Hay `valora1.json` y `valora2.json`, con 13 valoraciones cada uno; `valora3.json` no existe, y así se ve qué pasa con un 404. Para ver uno, abre [valora1.json](https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/valora1.json) en el navegador.
 
 **Los archivos.** El código se reparte en tres, cada uno con un trabajo:
 
@@ -356,10 +356,10 @@ import 'package:http/http.dart' as http;
 
 import 'valoracion.dart';
 
-/// La carpeta de GitHub con los archivos valora1.json, valora2.json…
+/// La carpeta de la web con los archivos valora1.json, valora2.json…
 /// Son las mismas valoraciones de ejemplo que usa la miniapp descarga de la UD3
 const urlBase =
-    'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/';
+    'https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/';
 
 /// Descarga las valoraciones de una evaluación.
 /// Es asíncrona: devuelve un Future, que se resuelve cuando llega la respuesta.
@@ -521,8 +521,8 @@ void mostrar(Evaluacion evaluacion) {
 
 **Qué hay que hacer.**
 
-1. **Un servidor que no existe.** En `lib/servicio_valora.dart`, cambia en `urlBase` `githubusercontent.com` por `githubusercontent.cmo` y ejecuta `dart run`.
-2. **Una carpeta que no existe.** Deja otra vez `githubusercontent.com`, cambia `valora/ejemplo/` por `valora/ejemplos/` y ejecuta `dart run`.
+1. **Un servidor que no existe.** En `lib/servicio_valora.dart`, cambia en `urlBase` `github.io` por `github.oi` y ejecuta `dart run`.
+2. **Una carpeta que no existe.** Deja otra vez `github.io`, cambia `valora/publicadas/` por `valora/publicada/` y ejecuta `dart run`.
 3. Deja la URL base como estaba y ejecuta `dart run` otra vez.
 
 **Comprueba que…**
@@ -530,7 +530,7 @@ void mostrar(Evaluacion evaluacion) {
 - con el servidor mal escrito, en las tres evaluaciones sale `no se ha podido descargar` con un `ClientException`, y el programa termina normalmente. La primera queda así (en una sola línea):
 
   ```
-  Evaluación 1: no se ha podido descargar (ClientException with SocketException: Failed host lookup: 'raw.githubusercontent.cmo' (OS Error: No such host is known, errno = 11001), uri=https://raw.githubusercontent.cmo/mrpiay/NTFOR_DAM2627_PMDM/main/valora/ejemplo/valora1.json)
+  Evaluación 1: no se ha podido descargar (ClientException with SocketException: Failed host lookup: 'mrpiay.github.oi' (OS Error: No such host is known, errno = 11001), uri=https://mrpiay.github.oi/FPDAM/PMDM/1a-evaluacion/proyectos/valora/publicadas/valora1.json)
   ```
 
   Sin conexión a Internet sale el mismo tipo de mensaje, `ClientException`, porque tampoco se llega al servidor;
