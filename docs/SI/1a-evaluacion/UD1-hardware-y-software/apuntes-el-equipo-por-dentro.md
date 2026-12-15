@@ -12,7 +12,7 @@ Hay tres tipos de contenido:
 
 ## 1. Caja, fuente y placa: que todo encaje
 
-**En una frase:** la caja, la fuente y la placa base tienen que ser del mismo **factor de forma**, y la fuente tiene que dar la potencia y los conectores que piden los componentes.
+**En una frase:** la caja, la fuente y la placa base tienen que ser de **factores de forma** compatibles, y la fuente tiene que dar la potencia y los conectores que piden los componentes.
 
 **Lo que tienes que saber**
 
@@ -29,6 +29,12 @@ Hay tres tipos de contenido:
 | ATX | 30,5 × 24,4 cm | El más usado en sobremesa |
 | Micro-ATX | 24,4 × 24,4 cm | Compatible con cajas y fuentes ATX, con menos ranuras |
 | Mini-ITX | 17 × 17 cm | Equipos pequeños |
+
+![Cinco placas base a la misma escala, de mayor a menor: ATX, Micro-ATX, Mini-ITX, Nano-ITX y Pico-ITX, junto a una pluma](img/factores-de-forma.jpg)
+
+*Los factores de forma, a la misma escala. Las placas de la foto son antiguas, pero las medidas no han cambiado. Foto: [VIA Gallery](https://commons.wikimedia.org/wiki/File:VIA_Mini-ITX_Form_Factor_Comparison.jpg), CC BY 2.0.*
+
+Una placa más pequeña entra en una caja más grande, porque comparten la posición de varios tornillos: una Mini-ITX se puede montar en una caja ATX. Al revés, no.
 
 **Compara: los conectores de la fuente**
 
@@ -90,7 +96,7 @@ Hay tres tipos de contenido:
 
 - La RAM es **DRAM** (dinámica): sus celdas pierden la carga y hay que refrescarlas continuamente. La **SRAM** (estática) no necesita refresco y es mucho más rápida, pero más grande y cara: se usa para la **caché** y los **registros**. Las tarjetas gráficas usan **GDDR**, una variante de DDR para mover muchos datos a la vez.
 - **DDR** (*Double Data Rate*) hace **dos transferencias por ciclo** de reloj. Por eso una **DDR4-3200** hace 3200 millones de transferencias por segundo (**MT/s**) con un reloj de 1600 MHz: los MT/s son el doble de los MHz.
-- Cada generación (DDR3, DDR4, DDR5) tiene distinto número de contactos, la **muesca** en otro sitio y otra velocidad y frecuencia: **no son intercambiables**. Un módulo solo entra en la ranura de su generación y en una posición.
+- Cada generación (DDR3, DDR4, DDR5) tiene la **muesca** en otro sitio, otra velocidad y frecuencia y, casi siempre, distinto número de contactos: **no son intercambiables**. Un módulo solo entra en la ranura de su generación y en una posición.
 - **Módulos:** **DIMM** (*Dual In-line Memory Module*: los contactos de cada cara van por separado) en sobremesa y **SO-DIMM**, más pequeño, en portátiles y equipos pequeños. En muchos portátiles la RAM va **soldada** a la placa y no se puede ampliar.
 - **ECC:** RAM que detecta y corrige errores: más fiable, pero más cara. Se usa en servidores y estaciones de trabajo; en los equipos personales, RAM sin ECC.
 - **Doble canal:** con dos módulos iguales en las ranuras indicadas por la placa (suelen ser del mismo color), el procesador lee de los dos a la vez y el ancho de banda se duplica. Algunas placas tienen cuatro canales.
@@ -103,6 +109,12 @@ Hay tres tipos de contenido:
 | Contactos (DIMM / SO-DIMM) | 240 / 204 | 288 / 260 | 288 / 262 |
 | Voltaje | 1,5 V | 1,2 V | 1,1 V |
 | Velocidad | 800–2400 MT/s | 1600–3200 MT/s | 4800 MT/s o más |
+
+![Módulos DIMM de DDR, DDR2, DDR3 y DDR4, uno debajo de otro: la muesca de cada uno está en un sitio distinto](img/muescas-ddr.png)
+
+*La muesca de cada generación, en módulos DIMM. Dibujo: [Martini](https://commons.wikimedia.org/wiki/File:Desktop_DDR_Memory_Comparison.svg), dominio público.*
+
+DDR4 y DDR5 tienen los mismos 288 contactos, pero la muesca no coincide: un módulo DDR5 no entra en una ranura DDR4. Lo primero que se mira al ampliar la memoria es la generación, no los contactos.
 
 **Cómo se calcula la latencia en nanosegundos.** Una DDR4-3200 CL16:
 
@@ -132,6 +144,35 @@ Una DDR4-2666 CL16 tarda 16 × 0,75 ns = 12 ns, y una DDR4-2133 CL15, 15 × 0,94
 - **Ópticos:** CD (*Compact Disc*; 700 MB), DVD (*Digital Versatile Disc*; 4,7–17 GB) y Blu-ray (25–128 GB), leídos con un láser. En desuso.
 - **Almacenamiento en red:** **NAS** (un equipo con discos al que se accede por la red, con su sistema de archivos: típico para copias de seguridad en pequeñas empresas), **SAN** (una red de discos de alta velocidad, que los servidores usan como si fueran discos propios) y la **nube** (Google Drive, OneDrive, iCloud…).
 
+### Forma, conexión y protocolo
+
+Son tres cosas distintas, y se confunden porque las tres salen en el nombre de un disco:
+
+| Qué | A qué responde | Ejemplos |
+|---|---|---|
+| **Forma** | ¿Qué tamaño tiene y dónde cabe? | 3,5″, 2,5″ y M.2 |
+| **Conexión** | ¿Por dónde viajan los datos? | SATA y PCI Express |
+| **Protocolo** | ¿Cómo se piden los datos? | AHCI (*Advanced Host Controller Interface*), con SATA; NVMe, con PCI Express |
+
+Por eso «un disco M.2» no dice si es rápido: M.2 es solo la forma.
+
+| Disco | Forma | Conexión | Protocolo | Velocidad máxima aproximada |
+|---|---|---|---|---|
+| Disco duro | 3,5″ o 2,5″ | SATA | AHCI | 250 MB/s |
+| SSD SATA de 2,5″ | 2,5″ | SATA | AHCI | 550 MB/s |
+| SSD M.2 SATA | M.2 | SATA | AHCI | 550 MB/s |
+| SSD M.2 NVMe | M.2 | PCI Express x4 | NVMe | 3500 MB/s (PCIe 3.0) o 7000 MB/s (PCIe 4.0) |
+
+El número de un M.2 son sus medidas en milímetros: un **2280** tiene 22 de ancho y 80 de largo; un 2242, 42 de largo.
+
+![Las muescas del conector M.2: B, con seis contactos a un lado; M, con cinco al otro lado; y B y M, con las dos muescas](img/muescas-m2.png)
+
+*Las muescas (keys) del M.2: arriba, los zócalos; debajo, los bordes de las tarjetas. Dibujo: [NikNaks](https://commons.wikimedia.org/wiki/File:M2_Edge_Connector_Keying.svg), CC BY-SA 3.0.*
+
+- **Muesca M:** la habitual de los SSD NVMe, con cuatro líneas PCI Express. No entra en un zócalo B.
+- **Muescas B y M, las dos:** la habitual de los SSD M.2 SATA. Entra en los dos zócalos.
+- **Que entre no significa que funcione:** un SSD M.2 SATA entra en un zócalo M, pero si ese zócalo solo lleva PCI Express, la placa no lo detecta. Lo dice el manual de la placa.
+
 **RAID (*Redundant Array of Independent Disks*, conjunto redundante de discos): varios discos que trabajan juntos**
 
 Un **RAID** (*Redundant Array of Independent Disks*, matriz redundante de discos independientes) agrupa discos para ganar velocidad, tolerancia a fallos o las dos. La **redundancia** es duplicar datos (o incluso componentes) para que el sistema siga funcionando si algo falla; la **paridad** es un cálculo con los datos guardados que permite detectar errores o reconstruir lo perdido. Se monta por **hardware** (una tarjeta controladora o una placa que lo admita, activándolo en el firmware) o por **software**. Su inconveniente es el coste: hacen falta más discos. **Un RAID no es una copia de seguridad:** si se borra un archivo, se borra en todos los discos.
@@ -144,7 +185,7 @@ Un **RAID** (*Redundant Array of Independent Disks*, matriz redundante de discos
 | RAID 6 | Como el 5, con doble paridad | Aguanta el fallo de 2 discos | 4 |
 | RAID 10 | Un RAID 0 de varios RAID 1 | Aguanta un fallo en cada espejo | 4 |
 
-**En el libro:** Paraninfo, capítulo 1, 1.3.6 «Memorias auxiliares y dispositivos de almacenamiento»: los magnéticos, los ópticos (CD y DVD) y los de memoria flash (p. 47); el disco duro, con sus discos, las revoluciones por minuto, el cabezal, los sectores y las pistas, y el SSD, en «Unidades de almacenamiento principal» (p. 47, Figura 1.46: HDD, SSD SATA y SSD NVMe M.2); el SSD SATA o NVMe M.2 y el adaptador a PCIe (p. 48, Figura 1.47); y «RAID» (pp. 48–50): la definición, el coste, el recuadro «Recuerda» de redundancia y paridad, el RAID por hardware o software (p. 48), el RAID 0 y la Figura 1.49 (p. 49), y el RAID 1, el RAID 5, el RAID 6 y los RAID anidados, con el RAID 10 (p. 50). Los cilindros y clústeres, el intervalo de rpm, los tipos de celda y el TBW, las velocidades de SATA y NVMe, las capacidades de los ópticos y el Blu-ray, el almacenamiento en red y que un RAID no sea una copia de seguridad no aparecen en el libro.
+**En el libro:** Paraninfo, capítulo 1, 1.3.6 «Memorias auxiliares y dispositivos de almacenamiento»: los magnéticos, los ópticos (CD y DVD) y los de memoria flash (p. 47); el disco duro, con sus discos, las revoluciones por minuto, el cabezal, los sectores y las pistas, y el SSD, en «Unidades de almacenamiento principal» (p. 47, Figura 1.46: HDD, SSD SATA y SSD NVMe M.2); el SSD SATA o NVMe M.2 y el adaptador a PCIe (p. 48, Figura 1.47); y «RAID» (pp. 48–50): la definición, el coste, el recuadro «Recuerda» de redundancia y paridad, el RAID por hardware o software (p. 48), el RAID 0 y la Figura 1.49 (p. 49), y el RAID 1, el RAID 5, el RAID 6 y los RAID anidados, con el RAID 10 (p. 50). Los cilindros y clústeres, el intervalo de rpm, los tipos de celda y el TBW, las velocidades de SATA y NVMe, la diferencia entre forma, conexión y protocolo, las muescas del M.2, las capacidades de los ópticos y el Blu-ray, el almacenamiento en red y que un RAID no sea una copia de seguridad no aparecen en el libro.
 
 ---
 
@@ -159,7 +200,20 @@ Un **RAID** (*Redundant Array of Independent Disks*, matriz redundante de discos
 - **Tarjeta de red** (*NIC*, *Network Interface Card*). Conecta el equipo a una red y a internet, por cable (RJ-45) o inalámbrica (wifi); puede ser interna o externa, por USB. Tiene una dirección física fija, la **MAC** (*Media Access Control*), única para cada tarjeta e independiente de la dirección IP (*Internet Protocol*, la dirección en la red): 48 bits escritos como 12 cifras hexadecimales, por ejemplo `A4-5E-60-12-34-56`, `A4:5E:60:12:34:56` o `A45E60123456`.
 - Otras: **sonido**, **capturadoras de vídeo** y **tarjetas de ampliación**, que añaden puertos USB, SATA o M.2.
 
-**En el libro:** Paraninfo, capítulo 1, 1.3.6 «Memorias auxiliares y dispositivos de almacenamiento», que incluye las tarjetas: «Tarjeta gráfica» (p. 50, Figura 1.50: la GPU y los FLOPS, y las salidas VGA, DVI, HDMI, DisplayPort y USB-C), «Tarjeta de red» (pp. 50–51: por cable o inalámbrica, interna o por USB, en la Figura 1.51; la MAC, en la p. 51) y «Ranuras y puertos de expansión diversos» (p. 51: PCIe x1, x4, x8 y x16, y AGP y PCI en desuso; p. 52: las versiones de PCIe, cada una más rápida que la anterior, y la Figura 1.52, tarjeta de puertos USB). El libro dice que la gráfica integrada va en la placa base; hoy va dentro del procesador, como dicen estos apuntes. La GDDR, que cada versión de PCIe duplique la velocidad, las tarjetas de sonido y capturadoras y los fabricantes no aparecen en el libro.
+![Ranuras amarillas de una placa base, de arriba abajo: PCIe x4, x16, x1 y x16, y una PCI antigua](img/ranuras-pcie.jpg)
+
+*De arriba abajo: PCIe x4, x16, x1, x16 y, la última, una PCI antigua. Foto: [snickerdo](https://commons.wikimedia.org/wiki/File:PCIExpress.jpg), CC BY-SA 3.0.*
+
+- **Una tarjeta corta entra en una ranura más larga:** una x1 funciona en una x16, con una sola línea. Una x16 no entra en una x1 normal, cerrada por el extremo.
+- **Las versiones son compatibles:** una tarjeta PCIe 4.0 funciona en una ranura 3.0, a la velocidad de la 3.0. Siempre manda la más lenta de las dos.
+
+| Versión | Por cada línea, aproximadamente | Con x4 | Con x16 |
+|---|---|---|---|
+| PCIe 3.0 | 1 GB/s | 4 GB/s | 16 GB/s |
+| PCIe 4.0 | 2 GB/s | 8 GB/s | 32 GB/s |
+| PCIe 5.0 | 4 GB/s | 16 GB/s | 64 GB/s |
+
+**En el libro:** Paraninfo, capítulo 1, 1.3.6 «Memorias auxiliares y dispositivos de almacenamiento», que incluye las tarjetas: «Tarjeta gráfica» (p. 50, Figura 1.50: la GPU y los FLOPS, y las salidas VGA, DVI, HDMI, DisplayPort y USB-C), «Tarjeta de red» (pp. 50–51: por cable o inalámbrica, interna o por USB, en la Figura 1.51; la MAC, en la p. 51) y «Ranuras y puertos de expansión diversos» (p. 51: PCIe x1, x4, x8 y x16, y AGP y PCI en desuso; p. 52: las versiones de PCIe, cada una más rápida que la anterior, y la Figura 1.52, tarjeta de puertos USB). El libro dice que la gráfica integrada va en la placa base; hoy va dentro del procesador, como dicen estos apuntes. La GDDR, que cada versión de PCIe duplique la velocidad, la velocidad por línea, las tarjetas de sonido y capturadoras y los fabricantes no aparecen en el libro.
 
 ---
 
