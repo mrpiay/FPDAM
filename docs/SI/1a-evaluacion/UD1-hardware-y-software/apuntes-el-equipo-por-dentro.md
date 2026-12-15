@@ -37,6 +37,8 @@ Hay tres tipos de contenido:
 
 *Los factores de forma, a la misma escala. Las placas de la foto son antiguas, pero las medidas no han cambiado. Foto: [VIA Gallery](https://commons.wikimedia.org/wiki/File:VIA_Mini-ITX_Form_Factor_Comparison.jpg), CC BY 2.0.*
 
+Son dos familias: **ATX**, creada por Intel, para los equipos de sobremesa y los servidores, e **ITX**, creada por VIA Technologies, para los equipos pequeños.
+
 Una placa más pequeña entra en una caja más grande, porque comparten la posición de varios tornillos: una Mini-ITX se puede montar en una caja ATX. Al revés, no.
 
 **Cómo se elige:** se empieza por el equipo que se quiere, no por la placa. Si hace falta una gráfica grande y sitio para ampliar, ATX; si es un ordenador normal y barato, Micro-ATX; si tiene que ocupar poco, Mini-ITX, con una sola ranura de expansión y, casi siempre, dos de memoria.
@@ -70,6 +72,10 @@ Una placa más pequeña entra en una caja más grande, porque comparten la posic
 - Antes la placa tenía dos chips: el **puente norte** (procesador con RAM [*Random Access Memory*, memoria de acceso aleatorio] y gráfica, lo más rápido) y el **puente sur** (discos, USB [*Universal Serial Bus*], audio, red, firmware).
 - Hoy **el puente norte está dentro del procesador**: la RAM y la ranura PCIe x16 de la gráfica se conectan directamente a él. Lo que hacía el puente sur lo hace un único chip, el **chipset** (Intel lo llama PCH, *Platform Controller Hub*, y AMD, FCH, *Fusion Controller Hub*).
 - Por eso el chipset decide sobre todo cuántos USB, SATA, M.2 y ranuras PCIe tiene la placa.
+
+![Esquema: al procesador se conectan la RAM, la tarjeta gráfica, el SSD NVMe principal y el monitor de la gráfica integrada; al chipset, los USB, los discos SATA, la red, el audio, el firmware, otras tarjetas y otro SSD NVMe; un enlace une el procesador y el chipset](img/chipset.svg)
+
+*Un ejemplo habitual en un PC de sobremesa. Lo más rápido va directo al procesador; lo demás pasa por el chipset y comparte un solo enlace. En cada placa cambia qué ranura M.2 va a cada sitio: lo dice su manual.*
 
 **En el libro:** Paraninfo, *Sistemas informáticos*, capítulo 1 (son las páginas impresas; en el lector hay que sumar 12): 1.3 «Hardware de un sistema informático» (p. 37, Figura 1.36), para el chipset y los puentes norte y sur; 1.3.1 «Carcasa o caja del ordenador» (p. 38, Figura 1.37), con «Tipos de carcasas», de torre a *all in one*; 1.3.2 «Fuente de alimentación» (pp. 38–40), para la conversión a continua, la fuente interna (ATX, SFX y TFX) y la externa (p. 39, Figura 1.38), la modular (Figura 1.39), la potencia (p. 39) y los conectores de 24 pines, del procesador, *molex*, de la gráfica y SATA (p. 40); y 1.3.3 «Placa base o *motherboard*», con «Factores de forma de las placas base» (pp. 40–41: qué indica el factor de forma, en la p. 40; los estándares y sus medidas, de AT [*Advanced Technology*] a E-ATX, y el recuadro «Recuerda» sobre la compatibilidad, en la p. 41) y «Conectores de alimentación» (p. 41). Los nombres PCH y FCH del chipset, los tornillos como parte del factor de forma y que los portátiles no tengan estándar no aparecen en el libro.
 
