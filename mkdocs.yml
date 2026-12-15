@@ -334,6 +334,7 @@ nav:
           - "ValoraDart: las valoraciones publicadas, en la consola y en Dart": PMDM/1a-evaluacion/mas-proyectos/01-valora-dart.md
           - "Puertas lógicas":
             - PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/README.md
+            - "Probar la app": /FPDAM/PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/app/
             - "Flutter":
               - "Práctica": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/flutter/practica.md
               - "Teoría": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/flutter/teoria.md

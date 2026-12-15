@@ -2,6 +2,15 @@
 
 **Puertas lógicas** es una calculadora de puertas lógicas. Tiene dos entradas, A y B, que valen 0 o 1, y una puerta que se elige deslizando: AND, OR, NOT o XOR. Abajo muestra la salida, 0 o 1, encendida o apagada, como un LED.
 
+## Probar la app
+
+[Abrir la app en el navegador](app/index.html): es la versión de Flutter compilada para web.
+
+- Se pulsa A o B para cambiar entre 0 y 1.
+- Se deslizan los nombres de las puertas para elegir una: cuenta la que queda en el marco del centro. También se pueden arrastrar con el ratón.
+
+## Cómo es el proyecto
+
 Está fuera del plan de la evaluación y no se califica: es para practicar más. La versión de Android se puede hacer al terminar la semana 3 del plan, con el estado y el ViewModel ya vistos; la de Flutter, al terminar la semana 6, con la actividad A28 ya hecha. Hace falta lo mismo que para las miniapps: Flutter, VS Code, Android Studio y el emulador, instalados como en el [paso 1 de A11 · `hola`](../../UD1-tecnologias-y-entornos/actividades/A11-hola.md#paso-1--android-studio-y-el-emulador) (Android Studio y el emulador) y en el [paso 1 de A28 · Flutter](../../UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md#paso-1--flutter-y-vs-code) (Flutter y VS Code). Algunas piezas no salen en las miniapps (por ejemplo, `ChangeNotifier` y `PageView` en Flutter): la teoría de cada versión las explica.
 
 La misma app está hecha dos veces, con los mismos archivos y los mismos pasos:
@@ -16,13 +25,6 @@ En siete archivos reúne lo esencial de una app bien organizada:
 - el estado de la pantalla;
 - el ViewModel;
 - cómo se conectan las capas, desde que se pulsa un panel hasta que cambia lo que se ve.
-
-## Probar la app
-
-[Abrir la app en el navegador](app/index.html): es la versión de Flutter compilada para web.
-
-- Se pulsa A o B para cambiar entre 0 y 1.
-- Se deslizan los nombres de las puertas para elegir una: cuenta la que queda en el marco del centro. También se pueden arrastrar con el ratón.
 
 ## Flutter
 
