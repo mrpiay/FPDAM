@@ -41,6 +41,20 @@ Una placa más pequeña entra en una caja más grande, porque comparten la posic
 
 **Cómo se elige:** se empieza por el equipo que se quiere, no por la placa. Si hace falta una gráfica grande y sitio para ampliar, ATX; si es un ordenador normal y barato, Micro-ATX; si tiene que ocupar poco, Mini-ITX, con una sola ranura de expansión y, casi siempre, dos de memoria.
 
+**Los ejemplos, en fotos**
+
+| Foto | Qué es |
+|---|---|
+| ![Cuatro servidores en torre, de distintos tamaños](img/ejemplo-servidor-en-torre.jpg) | **Servidores en torre.** Cajas grandes, con sitio para una placa E-ATX o una propia del fabricante y para muchos discos. La puerta lleva cerradura, para que nadie saque un disco. *Foto: [Trique303](https://commons.wikimedia.org/wiki/File:Tower_Server_Fujitsu_Primergy.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).* |
+| ![Interior de un PC para jugar, con una tarjeta gráfica grande en horizontal](img/ejemplo-pc-para-jugar.jpg) | **PC para jugar**, en una semitorre, con una placa grande. La tarjeta gráfica va en la ranura PCIe x16 y ocupa el hueco de varias. A la derecha del disipador, las ranuras de RAM; debajo de él, un SSD M.2. *Foto: [PantheraLeo1359531](https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).* |
+| ![Minitorre junto a un monitor, en la mesa de una biblioteca](img/ejemplo-ordenador-de-oficina.jpg) | **Ordenador de oficina o de aula**, en una minitorre. Es el tamaño habitual de la Micro-ATX, aunque algunas marcas ponen una placa propia. *Foto: [Toni Hermoso Pulido](https://commons.wikimedia.org/wiki/File:HP_ProDesk_and_HP_Compaq_monitor_in_library.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).* |
+| ![Placa Mini-ITX atornillada en una caja mucho más grande que ella](img/ejemplo-mini-itx.jpg) | **Placa Mini-ITX en una caja Micro-ATX.** Sobra casi todo el sitio, pero los tornillos coinciden. El procesador va soldado, bajo el disipador de cobre, y la memoria es SO-DIMM, la de los portátiles. *Foto: [Hans Haase](https://commons.wikimedia.org/wiki/File:J1900_SoC_ITX_Mainboard_in_Micro-ATX_Computer_Case_IMG_1957.JPG), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).* |
+| ![Cuatro quioscos de pedidos con pantalla táctil en un restaurante](img/ejemplo-quiosco-de-pedidos.jpg) | **Quioscos de pedidos** de un restaurante. Dentro del mueble hay un ordenador pequeño, con una placa como la Mini-ITX o la Nano-ITX. *Foto: [JIP](https://commons.wikimedia.org/wiki/File:Hesburger_automated_order_machines.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).* |
+| ![Placa Pico-ITX, con los conectores en los bordes](img/ejemplo-pico-itx.jpg) | **Placa Pico-ITX**, de 10 × 7,2 cm. Es un ordenador entero que cabe en la palma de la mano y se monta dentro de una máquina. *Foto: [VIA Gallery](https://commons.wikimedia.org/wiki/File:VIA_EPIA-P820_Pico-ITX_Board_%284246215717%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).* |
+| ![Portátil abierto, con la placa arriba y la batería abajo](img/ejemplo-portatil-abierto.jpg) | **Portátil abierto.** La placa, propia del fabricante, ocupa la parte de arriba, alrededor del ventilador; debajo de él, un SSD M.2, y en la mitad inferior, la batería. *Foto: [Ogidya](https://commons.wikimedia.org/wiki/File:Framework_Laptop_13_-_2023_AMD_Ryzen_-_Internal_motherboard_and_component_view.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).* |
+
+*Las fotos son de Wikimedia Commons y están reducidas de tamaño.*
+
 **Compara: los conectores de la fuente**
 
 | Conector | Qué alimenta |
