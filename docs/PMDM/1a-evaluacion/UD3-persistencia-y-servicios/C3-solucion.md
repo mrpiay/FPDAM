@@ -2,7 +2,7 @@
 
 Los errores de compilación son los reales: los que da Gradle al compilar, en una copia recién hecha de la semana de valora o del proyecto terminado de la actividad que dice la pregunta, con el cambio que pide; la ruta de cada error es la de la copia en `C:\dam\pmdm\c3`. Lo que se ve en el emulador es lo que dicen los «Comprueba que…» de las actividades y de la guía de valora.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

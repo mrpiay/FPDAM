@@ -2,7 +2,7 @@
 
 Las salidas de las máquinas virtuales (`ubuntu-arranque`, `valora-servidor`, `windows11` y `arranque-dual`) son las de las actividades y de la guía de valora. Las de Ubuntu (WSL) y de Windows son las de un equipo de prueba: los números que dependen del equipo (los PID, cuántos procesos hay, los núcleos) pueden ser otros en cada uno.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

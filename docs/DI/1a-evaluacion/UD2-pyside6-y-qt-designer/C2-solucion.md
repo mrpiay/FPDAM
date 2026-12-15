@@ -2,7 +2,7 @@
 
 Las salidas son las reales: las que da cada programa al ejecutarlo, con el entorno del proyecto, sobre la copia que dice la pregunta y con el cambio que pide. En los errores se copia solo la última línea, que dice qué ha fallado.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

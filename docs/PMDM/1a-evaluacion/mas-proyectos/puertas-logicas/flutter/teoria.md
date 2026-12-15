@@ -1,4 +1,4 @@
-# PMDM · Más proyectos · Puertas lógicas · teoría de Flutter
+# PMDM · Otros proyectos guiados · Puertas lógicas · teoría de Flutter
 
 Este documento explica lo que aparece en la [práctica](practica.md).
 

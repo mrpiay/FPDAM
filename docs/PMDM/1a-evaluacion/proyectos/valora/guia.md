@@ -1,4 +1,4 @@
-# PMDM · Proyecto · valora
+# PMDM · Proyecto guiado · valora
 
 **Para descargar:**
 

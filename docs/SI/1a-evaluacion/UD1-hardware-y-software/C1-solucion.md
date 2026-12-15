@@ -2,7 +2,7 @@
 
 Las salidas son las de las actividades y de la guía de valora. Las órdenes de Ubuntu se han comprobado en WSL, con la plantilla de valora y con la carpeta de A31 rehecha; las de PowerShell, en un portátil con Windows 11, y donde la salida depende del equipo se dice. Lo que pasa al montar un equipo y en su firmware es lo que dice A16.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

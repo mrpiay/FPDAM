@@ -1,12 +1,12 @@
-# PMDM · Más proyectos · ValoraDart: las valoraciones publicadas, en la consola y en Dart
+# PMDM · Otros proyectos guiados · ValoraDart: las valoraciones publicadas, en la consola y en Dart
 
 **Para descargar:** el [proyecto terminado](01-valora-dart.zip), con la carpeta `valora-dart` (`bin`, `lib`, `pubspec.yaml`, `analysis_options.yaml` y `.gitignore`), para compararlo con el propio al final. No trae lo que se crea al descargar los paquetes o al ejecutar (`.dart_tool` y `pubspec.lock`): se vuelve a crear con `dart pub get`. Para no pisar la carpeta propia, se descomprime aparte, por ejemplo en `C:\dam\pmdm\terminado`.
 
 ## Introducción
 
-Está fuera del plan de la evaluación y no se califica: es para practicar más. Se puede hacer al terminar la semana 7 del plan, con la asincronía y los datos de Internet ya vistos.
+Está fuera del plan de la evaluación y no se califica: es para practicar más. Se puede hacer al terminar la semana 9 del plan, con Dart ([A28 · Flutter](../UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md)) y los datos de Internet ([A33 · `descarga`](../UD3-persistencia-y-servicios/actividades/A33-descarga.md)) ya vistos.
 
-**ValoraDart** (el programa **`valora-dart`**) es un programa de **consola** escrito en **Dart**: descarga de Internet las valoraciones anónimas de cada evaluación y muestra cuántas hay, su media, sus estrellas y cuántas veces se ha dado cada nota. Son las mismas valoraciones, en los mismos archivos JSON, que salen como «publicadas» en el [proyecto valora, semana 9](../1a-evaluacion/proyectos/valora/guia.md#semana-9--las-publicadas-agitar-y-el-centro-en-un-mapa).
+**ValoraDart** (el programa **`valora-dart`**) es un programa de **consola** escrito en **Dart**: descarga de Internet las valoraciones anónimas de cada evaluación y muestra cuántas hay, su media, sus estrellas y cuántas veces se ha dado cada nota. Son las mismas valoraciones, en los mismos archivos JSON, que salen como «publicadas» en el [proyecto valora, semana 9](../proyectos/valora/guia.md#semana-9--las-publicadas-agitar-y-el-centro-en-un-mapa).
 
 No tiene pantallas a propósito: así se ve **el lenguaje Dart solo**, sin widgets, con lo que después usa cualquier app de Flutter: variables y tipos, *null safety*, listas y mapas, funciones, clases, y `Future`, `async` y `await` para descargar. Al final, en **Para ampliar**, están los mismos tipos de datos en Kotlin, Dart y Java, lado a lado.
 
@@ -91,9 +91,9 @@ Los «Comprueba que…» de cada paso comprueban este flujo con `dart run`: cada
 
 **Lo que hay que saber.**
 
-- El SDK de Flutter de `C:\dam\flutter` trae **Dart**: con `C:\dam\flutter\bin` en el `Path` ya funcionan `flutter` y `dart` ([UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)). Si no está instalado, se instala como en el [paso 1 de A28 · Flutter](../1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md#paso-1--flutter-y-vs-code).
+- El SDK de Flutter de `C:\dam\flutter` trae **Dart**: con `C:\dam\flutter\bin` en el `Path` ya funcionan `flutter` y `dart` ([UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)). Si no está instalado, se instala como en el [paso 1 de A28 · Flutter](../UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md#paso-1--flutter-y-vs-code).
 - `dart create -t console` crea un programa para la **terminal**, sin pantallas: para eso está Flutter, que es el *framework* de interfaces que se programa en Dart. **Dart** es el lenguaje; **Flutter**, lo que se usa con él para hacer interfaces.
-- El nombre del paquete de Dart va en minúsculas y con `_`: si la carpeta es `valora-dart`, `dart create` llama al paquete `valora_dart`, igual que `estrellas_flutter` en la carpeta `estrellas-flutter` ([UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
+- El nombre del paquete de Dart va en minúsculas y con `_`: si la carpeta es `valora-dart`, `dart create` llama al paquete `valora_dart`, igual que `estrellas_flutter` en la carpeta `estrellas-flutter` ([UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
 - `dart run`, en la carpeta del proyecto, ejecuta `bin/valora_dart.dart`. La primera vez lo compila y tarda unos segundos.
 
 **Qué hay que hacer.**
@@ -139,9 +139,9 @@ Los «Comprueba que…» de cada paso comprueban este flujo con `dart run`: cada
 
 **Lo que hay que saber.**
 
-- Lo que no trae Dart se busca en [pub.dev](https://pub.dev), el catálogo de paquetes de Dart y Flutter, y se apunta en `pubspec.yaml`, en `dependencies` ([UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
+- Lo que no trae Dart se busca en [pub.dev](https://pub.dev), el catálogo de paquetes de Dart y Flutter, y se apunta en `pubspec.yaml`, en `dependencies` ([UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
 - `dart pub add nombre` lo apunta y lo descarga en un solo paso; `dart pub remove nombre`, lo quita.
-- El paquete **`http`** hace la petición GET con `http.get` y da el código de la respuesta y su contenido ([UD3, apartado 5](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)). Para convertir el JSON no hace falta ningún paquete: `jsonDecode` viene con Dart, en `dart:convert`.
+- El paquete **`http`** hace la petición GET con `http.get` y da el código de la respuesta y su contenido ([UD3, apartado 5](../UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)). Para convertir el JSON no hace falta ningún paquete: `jsonDecode` viene con Dart, en `dart:convert`.
 
 **Qué hay que hacer.**
 
@@ -189,10 +189,10 @@ Los «Comprueba que…» de cada paso comprueban este flujo con `dart run`: cada
 
 **Lo que hay que saber.**
 
-- Una clase de Dart se escribe como en Java, sin `new` al crear el objeto. Los campos `final` no cambian después de crearlo, como los de un widget ([UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
+- Una clase de Dart se escribe como en Java, sin `new` al crear el objeto. Los campos `final` no cambian después de crearlo, como los de un widget ([UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
 - **Constructores.** `Valoracion({required this.id, required this.nota})` tiene **argumentos con nombre** (se crea con `Valoracion(id: 1, nota: 4)`), los que más usa Flutter. `Evaluacion(this.numero, this.valoraciones)` es el **constructor simplificado**: los argumentos van directos a los campos. Dart no tiene sobrecarga de constructores; en su lugar hay **constructores con nombre**, como `Valoracion.fromJson(…)`, que crea el objeto a partir de un mapa (un objeto del JSON ya leído).
 - Un **getter** (`get`) es un método que se usa como un campo, sin paréntesis: `evaluacion.total`. Se calcula cada vez que se pide, así que nunca queda desactualizado.
-- ***Null safety*.** Una variable no puede valer `null`, salvo que su tipo lleve `?`, como la función de validar del formulario, que devuelve `String?` ([UD2, apartado 6](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#6-formularios-validar-al-enviar)). Sin valoraciones no hay media: por eso `media` es `double?`. Y `!` dice «aquí no es `null`, seguro».
+- ***Null safety*.** Una variable no puede valer `null`, salvo que su tipo lleve `?`, como la función de validar del formulario, que devuelve `String?` ([UD2, apartado 6](../UD2-aplicaciones-e-interfaces/apuntes.md#6-formularios-validar-al-enviar)). Sin valoraciones no hay media: por eso `media` es `double?`. Y `!` dice «aquí no es `null`, seguro».
 - En Dart, `/` siempre da un `double`, aunque los dos números sean `int` (la división entera es `~/`), y un texto por un número lo repite: `'*' * 4` es `'****'`.
 
 **Qué hay que hacer.**
@@ -335,8 +335,8 @@ La primera línea la escribe `toString` de cada valoración; `media` es `12 / 3`
 
 **Lo que hay que saber.**
 
-- Pedir un archivo a un servidor tarda, y no se sabe cuánto. La función devuelve un **`Future`**, un resultado que llegará, y dentro de una función **`async`**, **`await`** lo espera sin bloquear el programa ([UD3, apartado 4](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#4-lo-que-tarda-asincronía) y [UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
-- La respuesta trae un **código**: 200, correcto; 404, no existe; otros, error. Si no hay conexión, no llega respuesta y `http.get` lanza un `ClientException` ([UD3, apartado 5](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
+- Pedir un archivo a un servidor tarda, y no se sabe cuánto. La función devuelve un **`Future`**, un resultado que llegará, y dentro de una función **`async`**, **`await`** lo espera sin bloquear el programa ([UD3, apartado 4](../UD3-persistencia-y-servicios/apuntes.md#4-lo-que-tarda-asincronía) y [UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
+- La respuesta trae un **código**: 200, correcto; 404, no existe; otros, error. Si no hay conexión, no llega respuesta y `http.get` lanza un `ClientException` ([UD3, apartado 5](../UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
 - `jsonDecode` convierte el texto JSON en objetos de Dart: una lista (`List`) de mapas (`Map<String, dynamic>`). Cada mapa se convierte en una `Valoracion` con `fromJson`.
 - `descargar` devuelve `Future<List<Valoracion>?>`: el `Future` porque la lista llega más tarde, y el `?` porque, con un 404, no hay lista (`null`). Un 404 no es un error: la 3ª evaluación todavía no tiene archivo.
 - `http.get` pide un `Uri`, no un texto: `Uri.parse` convierte la dirección y la separa en sus partes (`https`, el servidor y la ruta). Toda URL (*Uniform Resource Locator*) es un URI (*Uniform Resource Identifier*), y Dart tiene una sola clase, `Uri`, para los dos.
@@ -435,8 +435,8 @@ null
 
 **Lo que hay que saber.**
 
-- `main` también puede ser `async`, y entonces devuelve `Future<void>`: así puede esperar con `await` a cada descarga, una detrás de otra ([UD3, apartado 4](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#4-lo-que-tarda-asincronía) y [UD2, apartado 12](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
-- `try { … } catch (e) { … }` recoge cualquier excepción del `try` (la de `descargar` o la de `http.get` sin conexión): el programa escribe el motivo y el `for` sigue ([UD3, apartado 5](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
+- `main` también puede ser `async`, y entonces devuelve `Future<void>`: así puede esperar con `await` a cada descarga, una detrás de otra ([UD3, apartado 4](../UD3-persistencia-y-servicios/apuntes.md#4-lo-que-tarda-asincronía) y [UD2, apartado 12](../UD2-aplicaciones-e-interfaces/apuntes.md#12-flutter-la-misma-idea-en-dart)).
+- `try { … } catch (e) { … }` recoge cualquier excepción del `try` (la de `descargar` o la de `http.get` sin conexión): el programa escribe el motivo y el `for` sigue ([UD3, apartado 5](../UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
 - El **ternario** `condición ? a : b`, como en Java. En `media == null ? '-' : media.toStringAsFixed(1)`, la segunda parte solo se ejecuta si `media` no es `null`, y Dart lo sabe: ahí `media` ya es `double` y no hace falta `!` (*promoción de tipos*).
 - `forEach((nota, veces) { … })` recorre un mapa: para cada pareja, una función sin nombre recibe la clave y el valor.
 
@@ -515,7 +515,7 @@ void mostrar(Evaluacion evaluacion) {
 
 **Lo que hay que saber.**
 
-- Sin conexión, o con un servidor que no existe, no llega respuesta: `http.get` lanza un `ClientException`, con el motivo (`Failed host lookup`: no se encuentra el servidor) ([UD3, apartado 5](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
+- Sin conexión, o con un servidor que no existe, no llega respuesta: `http.get` lanza un `ClientException`, con el motivo (`Failed host lookup`: no se encuentra el servidor) ([UD3, apartado 5](../UD3-persistencia-y-servicios/apuntes.md#5-datos-de-internet-http-y-json)).
 - Con un archivo que no existe, el servidor sí responde, con un 404: `descargar` devuelve `null` y no hay excepción.
 - `$e`, dentro del texto, escribe la excepción con su `toString`: el tipo y el motivo.
 
@@ -669,7 +669,7 @@ Crea `bin\valora_dart.exe` (termina con `Generated: …\bin\valora_dart.exe`), y
 
 ### Kotlin, Dart y Java, lado a lado
 
-Los tres lenguajes de los proyectos `valora`: **Java**, el de `valora` de PROG; **Kotlin**, el de `valora` de PMDM ([su guía](../1a-evaluacion/proyectos/valora/guia.md)); y **Dart**, el de [A28 · Flutter](../1a-evaluacion/UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md) y de este programa. Cada tabla pone lo mismo en los tres, también cuando coincide: así se ve qué se puede dar por sabido y dónde hay que tener cuidado.
+Los tres lenguajes de los proyectos `valora`: **Java**, el de `valora` de PROG; **Kotlin**, el de `valora` de PMDM ([su guía](../proyectos/valora/guia.md)); y **Dart**, el de [A28 · Flutter](../UD2-aplicaciones-e-interfaces/actividades/A28-flutter.md) y de este programa. Cada tabla pone lo mismo en los tres, también cuando coincide: así se ve qué se puede dar por sabido y dónde hay que tener cuidado.
 
 **Tipos básicos y división**
 
@@ -774,4 +774,4 @@ Con `[4, 5, 3, 4]`, los tres dan `4.0`. Con una lista vacía, Kotlin y Dart dan 
 - **McGraw-Hill**, *Programación multimedia y dispositivos móviles*: unidad 4, apartado 2 «El lenguaje de programación Dart» (variables y *null safety*, colecciones, funciones, clases y programación asíncrona). Sus ejemplos (`listas.dart`, `maps.dart`, `funciones_asincronas.dart`…) se ejecutan con `dart nombre.dart`.
 - [DartPad](https://dartpad.dev), un editor en el navegador que ejecuta Dart sin instalar nada: sirve para probar trozos sueltos.
 - La documentación oficial, en inglés: [el lenguaje Dart](https://dart.dev/language), [colecciones de Dart](https://dart.dev/language/collections) y [colecciones de Kotlin](https://kotlinlang.org/docs/collections-overview.html).
-- Los [apuntes de la UD3](../1a-evaluacion/UD3-persistencia-y-servicios/apuntes.md), apartados 4 y 5, para la asincronía y HTTP, y los [de la UD2](../1a-evaluacion/UD2-aplicaciones-e-interfaces/apuntes.md), apartado 12, para Dart y Flutter.
+- Los [apuntes de la UD3](../UD3-persistencia-y-servicios/apuntes.md), apartados 4 y 5, para la asincronía y HTTP, y los [de la UD2](../UD2-aplicaciones-e-interfaces/apuntes.md), apartado 12, para Dart y Flutter.

@@ -2,7 +2,7 @@
 
 Los errores de compilación y las salidas de Flutter son los reales: los que dan Gradle (Kotlin 2.2.10) y Flutter 3.50.1 sobre la copia que dice la pregunta, con el cambio que pide; en las rutas de los errores, la copia está en `C:\dam\pmdm\c2`. Lo que se ve en el emulador es lo que dicen las actividades y la guía de valora. En los errores se copia solo la línea que empieza por `e:`, que dice qué ha fallado.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

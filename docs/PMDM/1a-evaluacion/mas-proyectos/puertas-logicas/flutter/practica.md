@@ -1,4 +1,4 @@
-# PMDM · Más proyectos · Puertas lógicas · práctica en Flutter
+# PMDM · Otros proyectos guiados · Puertas lógicas · práctica en Flutter
 
 **puertas-logicas-flutter** es una calculadora de puertas lógicas: dos entradas, A y B, que valen 0 o 1, una puerta que se elige deslizando y, abajo, la salida: lo que da la puerta con esas entradas.
 

@@ -114,8 +114,8 @@ nav:
           - "Apuntes":
             - "Linux: el terminal": SI/1a-evaluacion/UD3-linux-introduccion/apuntes.md
             - "Gestión de archivos en Linux": SI/1a-evaluacion/UD3-linux-introduccion/apuntes-gestion-de-archivos.md
-        - "Proyectos":
-          - "Proyecto · valora": SI/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyecto guiado":
+          - "valora": SI/1a-evaluacion/proyectos/valora/guia.md
         - "Modelos de examen":
           - "Modelo de examen del P1": SI/1a-evaluacion/modelos-de-examen/modelo-P1.md
           - "Modelo de examen del P1 · soluciones": SI/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
@@ -178,8 +178,13 @@ nav:
           - "Cuestionario C4":
             - "Preguntas": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/C4.md
             - "Soluciones": PROG/1a-evaluacion/UD4-arrays-cadenas-y-regex/C4-solucion.md
-        - "Proyectos":
-          - "Proyecto · valora": PROG/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyecto guiado":
+          - "valora": PROG/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyectos no guiados":
+          - PROG/1a-evaluacion/mas-proyectos/README.md
+          - "CSV notas":
+            - "Enunciado": PROG/1a-evaluacion/mas-proyectos/01-csv-notas.md
+            - "Solución": PROG/1a-evaluacion/mas-proyectos/01-csv-notas-solucion.md
         - "Modelos de examen":
           - "Modelo de examen del P1": PROG/1a-evaluacion/modelos-de-examen/modelo-P1.md
           - "Modelo de examen del P1 · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
@@ -187,10 +192,6 @@ nav:
           - "Modelo de examen del P2 · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
           - "Modelo de examen del F": PROG/1a-evaluacion/modelos-de-examen/modelo-F.md
           - "Modelo de examen del F · soluciones": PROG/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
-      - "Más proyectos":
-        - PROG/mas-proyectos/README.md
-        - "CSV notas: arrays, una matriz y métodos auxiliares": PROG/mas-proyectos/01-csv-notas.md
-        - "Expresiones regulares en «CSV notas»": PROG/mas-proyectos/02-csv-notas-regex.md
       - "Currículo oficial": PROG/curriculo-oficial.md
   - "2º DAM":
     - "DI · Desarrollo de interfaces":
@@ -250,8 +251,13 @@ nav:
           - "Cuestionario C4":
             - "Preguntas": DI/1a-evaluacion/UD4-interfaces-naturales/C4.md
             - "Soluciones": DI/1a-evaluacion/UD4-interfaces-naturales/C4-solucion.md
-        - "Proyectos":
-          - "Proyecto · valora": DI/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyecto guiado":
+          - "valora": DI/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyectos no guiados":
+          - DI/1a-evaluacion/mas-proyectos/README.md
+          - "TodoDI":
+            - "Enunciado": DI/1a-evaluacion/mas-proyectos/01-tododi.md
+            - "Solución": DI/1a-evaluacion/mas-proyectos/01-tododi-solucion.md
         - "Modelos de examen":
           - "Modelo de examen del P1": DI/1a-evaluacion/modelos-de-examen/modelo-P1.md
           - "Modelo de examen del P1 · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
@@ -259,9 +265,6 @@ nav:
           - "Modelo de examen del P2 · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
           - "Modelo de examen del F": DI/1a-evaluacion/modelos-de-examen/modelo-F.md
           - "Modelo de examen del F · soluciones": DI/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
-      - "Más proyectos":
-        - DI/mas-proyectos/README.md
-        - "TodoDI: una lista de tareas paso a paso, de MiniDI a SQLite": DI/mas-proyectos/01-tododi.md
       - "Currículo oficial": DI/curriculo-oficial.md
     - "PMDM · Programación multimedia y dispositivos móviles":
       - PMDM/index.md
@@ -324,8 +327,19 @@ nav:
           - "Cuestionario C4":
             - "Preguntas": PMDM/1a-evaluacion/UD4-multimedia/C4.md
             - "Soluciones": PMDM/1a-evaluacion/UD4-multimedia/C4-solucion.md
-        - "Proyectos":
-          - "Proyecto · valora": PMDM/1a-evaluacion/proyectos/valora/guia.md
+        - "Proyecto guiado":
+          - "valora": PMDM/1a-evaluacion/proyectos/valora/guia.md
+        - "Otros proyectos guiados":
+          - PMDM/1a-evaluacion/mas-proyectos/README.md
+          - "ValoraDart: las valoraciones publicadas, en la consola y en Dart": PMDM/1a-evaluacion/mas-proyectos/01-valora-dart.md
+          - "Puertas lógicas":
+            - PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/README.md
+            - "Flutter":
+              - "Práctica": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/flutter/practica.md
+              - "Teoría": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/flutter/teoria.md
+            - "Android":
+              - "Práctica": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/android/practica.md
+              - "Teoría": PMDM/1a-evaluacion/mas-proyectos/puertas-logicas/android/teoria.md
         - "Modelos de examen":
           - "Modelo de examen del P1": PMDM/1a-evaluacion/modelos-de-examen/modelo-P1.md
           - "Modelo de examen del P1 · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-P1-solucion.md
@@ -333,16 +347,5 @@ nav:
           - "Modelo de examen del P2 · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-P2-solucion.md
           - "Modelo de examen del F": PMDM/1a-evaluacion/modelos-de-examen/modelo-F.md
           - "Modelo de examen del F · soluciones": PMDM/1a-evaluacion/modelos-de-examen/modelo-F-solucion.md
-      - "Más proyectos":
-        - PMDM/mas-proyectos/README.md
-        - "ValoraDart: las valoraciones publicadas, en la consola y en Dart": PMDM/mas-proyectos/01-valora-dart.md
-        - "Puertas lógicas":
-          - PMDM/mas-proyectos/puertas-logicas/README.md
-          - "Flutter":
-            - "Práctica": PMDM/mas-proyectos/puertas-logicas/flutter/practica.md
-            - "Teoría": PMDM/mas-proyectos/puertas-logicas/flutter/teoria.md
-          - "Android":
-            - "Práctica": PMDM/mas-proyectos/puertas-logicas/android/practica.md
-            - "Teoría": PMDM/mas-proyectos/puertas-logicas/android/teoria.md
       - "Currículo oficial": PMDM/curriculo-oficial.md
   - "Libros": libros.md

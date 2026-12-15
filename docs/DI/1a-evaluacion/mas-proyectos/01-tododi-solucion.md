@@ -1,22 +1,25 @@
-# DI · Más proyectos · TodoDI: una lista de tareas paso a paso, de MiniDI a SQLite
+# DI · Proyectos no guiados · TodoDI · solución
 
 **Para descargar:** el [proyecto terminado](01-tododi-terminado.zip), tal como queda al final del paso 5, para compararlo con el propio al terminar. Es la carpeta `tododi`, con `main.py`, `ventana.py`, `bd.py`, `estilos.py`, `requirements.txt` y un `.gitignore` (deja fuera de git `.venv`, `__pycache__` y `tareas.db`, por si el proyecto se sube a un repositorio). No trae el entorno virtual ni la base de datos: el entorno se crea como en el paso 1, y `tareas.db` aparece sola al ejecutar la aplicación. Para no pisar la carpeta propia, se descomprime aparte, por ejemplo en `C:\dam\di\terminado`.
 
-No hace falta plantilla: TodoDI se empieza copiando MiniDI.
-
 ## Introducción
 
-Está fuera del plan de la evaluación y no se califica: es para practicar más. Se puede hacer al terminar la semana 4 del plan, con las actividades A21, MiniDI, y A23, SQLite desde Python, ya hechas.
+Esta es la solución, paso a paso, del proyecto no guiado [TodoDI](01-tododi.md). **Primero se intenta sin guía**, con sus requisitos y sus pruebas; aquí se viene después, a comparar o a buscar el paso en el que se ha quedado atascada la aplicación. Los nombres y la forma de repartir el código son una solución posible: si la aplicación propia pasa las mismas pruebas, también está bien.
 
-**TodoDI** es una lista de tareas de escritorio, hecha con Python, **PySide6** (Qt para Python) y **SQLite**: se escribe una tarea, se añade a la lista, se guarda en una base de datos y se puede eliminar. Se construye a partir de **MiniDI**, la ventana vacía de la actividad A21 de la UD2, [MiniDI: una ventana y su ejecutable](../1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A21-minidi-y-su-ejecutable.md), añadiéndole **una sola cosa en cada paso**. Así se ve, de principio a fin, cómo crece una aplicación con interfaz gráfica, y cada paso se prueba antes de pasar al siguiente.
+Se construye a partir de **MiniDI**, la ventana vacía de la actividad [A21 · MiniDI](../UD2-pyside6-y-qt-designer/actividades/A21-minidi-y-su-ejecutable.md), añadiéndole **una sola cosa en cada paso**.
 
-Lo que se aprende:
+Qué paso resuelve cada requisito:
 
-- A colocar **controles** (un botón, un campo de texto y una lista) en una **distribución** (*layout*), y a conectar un botón con un método mediante **señales y slots**.
-- A **guardar** los datos en una base de datos SQLite, con todo el SQL en un archivo aparte, `bd.py`.
-- A guardar en cada fila de la lista el `id` de su tarea (los **roles**), para **eliminar** justo la elegida, y a activar o desactivar un botón según haya o no una tarea elegida.
-- A dar **color** a la ventana con una **hoja de estilo** QSS, en otro archivo aparte, `estilos.py`.
-- Qué es la **inyección SQL**, viéndola con un experimento, y por qué los datos van siempre en `?`.
+| Requisito | Pasos |
+|---|---|
+| R1 · La ventana | 1, 2 y 4 |
+| R2 · Añadir | 2 y 3 |
+| R3 · Guardar | 3 |
+| R4 · Eliminar la elegida | 4 |
+| R5 · El botón «Eliminar tarea» | 4 |
+| R6 · Los textos con apóstrofos y SQL | 3 |
+| R7 · Los colores | 5 |
+| R8 · Cada cosa en su archivo | 3 y 5 |
 
 ### El flujo
 
@@ -46,7 +49,7 @@ La ventana nunca escribe SQL: le pide a `bd.py` lo que necesita. Y `bd.py` no sa
 |---|---|---|
 | `main.py` | El punto de entrada: crea la base de datos, la aplicación y la ventana. Viene de MiniDI | 1 y 3 |
 | `ventana.py` | La clase `VentanaTodo`: qué controles tiene la ventana y qué hace cada uno. Viene de MiniDI | 1 a 5 |
-| `bd.py` | Todo lo que tiene que ver con la base de datos: crear la tabla, guardar, leer y borrar tareas | 3, 4 y 6 |
+| `bd.py` | Todo lo que tiene que ver con la base de datos: crear la tabla, guardar, leer y borrar tareas | 3 y 4 |
 | `estilos.py` | La hoja de estilo, con los colores de cada control | 5 |
 | `requirements.txt` | Las librerías del proyecto: `PySide6-Essentials==6.12.*`. Viene de MiniDI y no cambia | 1 |
 | `tareas.db` | La base de datos. No se escribe a mano: la crea la aplicación la primera vez | 3 |
@@ -65,9 +68,9 @@ En cada paso, los cambios se muestran uno a uno, con lo que había antes y cómo
 
 **Lo que hay que saber.**
 
-- Una **distribución** (*layout*) coloca los controles y los adapta al tamaño de la ventana. `QVBoxLayout` los pone uno debajo de otro, en el orden en que se añaden con `addWidget`. Sin distribución, el botón quedaría en una esquina. [UD2, apartado 3](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts).
-- Cuando pasa algo en un control, este emite una **señal**, y se ejecuta el **slot** (el método) conectado a ella: `self.boton.clicked.connect(self.anadir_tarea)` se lee «cuando el botón emita `clicked`, ejecuta `anadir_tarea`». El método se pasa **sin paréntesis**: con paréntesis se ejecutaría una vez, al crear la ventana, y `connect` recibiría lo que devuelve, `None`, y daría un `TypeError`. [UD2, apartado 4](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#4-señales-y-slots).
-- Lo que se guarda con **`self`** (`self.boton`) es parte de la ventana y se puede usar desde otros métodos; una variable sin `self` (`capa`) solo existe dentro del método donde se crea. [UD2, apartado 10](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#10-lo-básico-de-python-para-una-ventana-clases-self-y-métodos).
+- Una **distribución** (*layout*) coloca los controles y los adapta al tamaño de la ventana. `QVBoxLayout` los pone uno debajo de otro, en el orden en que se añaden con `addWidget`. Sin distribución, el botón quedaría en una esquina. [UD2, apartado 3](../UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts).
+- Cuando pasa algo en un control, este emite una **señal**, y se ejecuta el **slot** (el método) conectado a ella: `self.boton.clicked.connect(self.anadir_tarea)` se lee «cuando el botón emita `clicked`, ejecuta `anadir_tarea`». El método se pasa **sin paréntesis**: con paréntesis se ejecutaría una vez, al crear la ventana, y `connect` recibiría lo que devuelve, `None`, y daría un `TypeError`. [UD2, apartado 4](../UD2-pyside6-y-qt-designer/apuntes.md#4-señales-y-slots).
+- Lo que se guarda con **`self`** (`self.boton`) es parte de la ventana y se puede usar desde otros métodos; una variable sin `self` (`capa`) solo existe dentro del método donde se crea. [UD2, apartado 10](../UD2-pyside6-y-qt-designer/apuntes.md#10-lo-básico-de-python-para-una-ventana-clases-self-y-métodos).
 - Un **entorno virtual** (`.venv`) no funciona si se copia a otra carpeta: al copiar MiniDI se copian solo los tres archivos del proyecto y se crea un entorno nuevo.
 
 **Qué hay que hacer.**
@@ -237,7 +240,7 @@ En cada paso, los cambios se muestran uno a uno, con lo que había antes y cómo
 
 **Lo que hay que saber.**
 
-- **`QLineEdit`** es un campo de texto de una línea: `text()` devuelve lo escrito y `clear()` lo vacía. **`QListWidget`** es una lista: `addItem(texto)` añade una fila al final. [UD2, apartado 3](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts).
+- **`QLineEdit`** es un campo de texto de una línea: `text()` devuelve lo escrito y `clear()` lo vacía. **`QListWidget`** es una lista: `addItem(texto)` añade una fila al final. [UD2, apartado 3](../UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts).
 - `QVBoxLayout` coloca los controles **en el orden en que se añaden**: cambiando el orden de los `addWidget`, cambia la ventana sin tocar nada más.
 - `strip()` quita los espacios del principio y del final: «  Repasar DI  » se guarda como «Repasar DI», y un texto con solo espacios se queda vacío. En Python, un texto vacío cuenta como falso: `if texto:` significa «si hay algo escrito».
 - Las tareas están en la memoria del programa. Al cerrar la ventana, el programa termina y se pierden: guardarlas es el paso 3.
@@ -326,10 +329,10 @@ class VentanaTodo(QWidget):
 
 **Lo que hay que saber.**
 
-- **SQLite** es una base de datos en un solo archivo, sin servidor. Python la trae: `import sqlite3`, sin instalar nada. Todo el SQL va en un archivo aparte, `bd.py`: la ventana se ocupa de la interfaz y `bd.py`, de los datos. [UD2, apartado 7](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#7-datos-con-sqlite).
-- Cualquier consulta son los mismos pasos: abrir la conexión (`connect`), ejecutar la consulta (`execute`), leer las filas (`fetchall`), confirmar (`commit`; sin él, los cambios se descartan) y cerrar (`close`). Van una sola vez en una **función auxiliar**, `ejecutar_sql`, y las demás la usan. [UD2, apartado 11](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
+- **SQLite** es una base de datos en un solo archivo, sin servidor. Python la trae: `import sqlite3`, sin instalar nada. Todo el SQL va en un archivo aparte, `bd.py`: la ventana se ocupa de la interfaz y `bd.py`, de los datos. [UD2, apartado 7](../UD2-pyside6-y-qt-designer/apuntes.md#7-datos-con-sqlite).
+- Cualquier consulta son los mismos pasos: abrir la conexión (`connect`), ejecutar la consulta (`execute`), leer las filas (`fetchall`), confirmar (`commit`; sin él, los cambios se descartan) y cerrar (`close`). Van una sola vez en una **función auxiliar**, `ejecutar_sql`, y las demás la usan. [UD2, apartado 11](../UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
 - `fetchall()` devuelve una lista con una **tupla** por fila: `SELECT texto FROM tareas` da `[('Estudiar SI',), ('Repasar DI',)]`, y un `INSERT` o un `CREATE TABLE`, `[]`. `fila[0]` es el primer valor de la tupla.
-- Los datos van en un **`?`**, en una tupla aparte, nunca pegados en el SQL. La tupla lleva coma aunque tenga un solo valor: `(texto,)`; `(texto)` es solo `texto` entre paréntesis. Por qué es tan importante se ve en el paso 6.
+- Los datos van en un **`?`**, en una tupla aparte, nunca pegados en el SQL. La tupla lleva coma aunque tenga un solo valor: `(texto,)`; `(texto)` es solo `texto` entre paréntesis. Por qué es tan importante se ve en [A23, paso 5](../UD2-pyside6-y-qt-designer/actividades/A23-sqlite-desde-python.md#paso-5--la-inyección-sql).
 - `CREATE TABLE IF NOT EXISTS` crea la tabla la primera vez y, las siguientes, como ya existe, no hace nada. El `id` con `AUTOINCREMENT` lo numera la base de datos sola; todavía no se usa, pero hará falta para eliminar, en el paso 4.
 
 **Qué hay que hacer.**
@@ -481,10 +484,10 @@ class VentanaTodo(QWidget):
 **Lo que hay que saber.**
 
 - Para borrar una tarea hay que decirle a la base de datos **qué `id`** borrar. Por el texto no sirve: con dos tareas que se llaman «Estudiar SI» (los `id` 1 y 3), `DELETE … WHERE texto = ?` borraría las dos. Hay que borrar **la que tiene el `id` 3**.
-- La lista solo muestra el texto, pero cada fila es un **`QListWidgetItem`** que guarda varios datos, cada uno con su **rol**: en `DisplayRole`, el texto que se ve; en `UserRole`, un hueco libre que no se ve, donde va el `id`. Se escribe con `elemento.setData(Qt.ItemDataRole.UserRole, id_tarea)` y se lee con `elemento.data(Qt.ItemDataRole.UserRole)`. [UD2, apartado 12](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#12-las-filas-de-una-lista-roles-y-casillas).
+- La lista solo muestra el texto, pero cada fila es un **`QListWidgetItem`** que guarda varios datos, cada uno con su **rol**: en `DisplayRole`, el texto que se ve; en `UserRole`, un hueco libre que no se ve, donde va el `id`. Se escribe con `elemento.setData(Qt.ItemDataRole.UserRole, id_tarea)` y se lee con `elemento.data(Qt.ItemDataRole.UserRole)`. [UD2, apartado 12](../UD2-pyside6-y-qt-designer/apuntes.md#12-las-filas-de-una-lista-roles-y-casillas).
 - **Recargar:** después de añadir o eliminar, la lista se vacía (`clear()`) y se vuelve a llenar desde la base de datos. Así cada fila tiene siempre su `id`, también la de una tarea recién añadida, cuyo `id` lo pone la base de datos al guardarla.
 - `selectedItems()` devuelve las filas elegidas (una lista vacía si no hay ninguna), y la lista emite la señal **`itemSelectionChanged`** cada vez que cambia la selección. `setEnabled(True)` activa un botón y `setEnabled(False)` lo desactiva. Desactivar lo que no se puede hacer es más claro que dejarlo pulsar y mostrar un error.
-- `for id_tarea, texto in bd.obtener_tareas():` reparte cada tupla `(id, texto)` en dos variables. [UD2, apartado 11](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
+- `for id_tarea, texto in bd.obtener_tareas():` reparte cada tupla `(id, texto)` en dos variables. [UD2, apartado 11](../UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
 
 **Qué hay que hacer.** `main.py` se queda igual.
 
@@ -663,7 +666,7 @@ class VentanaTodo(QWidget):
 
 **Lo que hay que saber.**
 
-- Qt da color y forma a los controles con **hojas de estilo**, en un lenguaje llamado **QSS** (*Qt Style Sheets*), muy parecido al CSS de las páginas web. Cada regla tiene un **selector** (a qué control se aplica) y, entre llaves, sus **propiedades**, cada una con su valor y un `;`. [UD2, apartado 15](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#15-hojas-de-estilo-qss).
+- Qt da color y forma a los controles con **hojas de estilo**, en un lenguaje llamado **QSS** (*Qt Style Sheets*), muy parecido al CSS de las páginas web. Cada regla tiene un **selector** (a qué control se aplica) y, entre llaves, sus **propiedades**, cada una con su valor y un `;`. [UD2, apartado 15](../UD2-pyside6-y-qt-designer/apuntes.md#15-hojas-de-estilo-qss).
 - `#boton_anadir` elige el control cuyo **nombre de objeto** (*objectName*) es `boton_anadir`. Ese nombre se le pone con `setObjectName("boton_anadir")`. El nombre de la variable (`self.boton_anadir`) es para Python; el de objeto, para Qt y su hoja de estilo. Aquí se ponen iguales para no liarse, pero son dos cosas distintas.
 - Un **estado** va detrás de `:`. `#boton_eliminar:disabled` solo se aplica mientras el botón está desactivado: el botón cambia de aspecto solo, sin código, cada vez que `setEnabled` lo activa o lo desactiva.
 - `setStyleSheet` aplicado a la ventana vale para ella y para todo lo que contiene: basta una línea. Los colores van en `estilos.py` por lo mismo que el SQL va en `bd.py`: para cambiar un color se toca un solo archivo.
@@ -714,7 +717,7 @@ class VentanaTodo(QWidget):
 
    Con un rojo más claro, el botón desactivado sigue pareciendo desactivado; si fuera del mismo rojo, parecería que se puede pulsar.
 
-   Estos colores, por su nombre, sirven para ver cómo funciona la hoja, pero no llegan al contraste mínimo de las WCAG (*Web Content Accessibility Guidelines*): el blanco sobre `red` da 4,0:1, y hacen falta 4,5:1. Estos otros sí llegan: blanco sobre `#b3261e` y, desactivado, `#595959` sobre `#ebebeb` ([UD2, apartado 15](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#15-hojas-de-estilo-qss)).
+   Estos colores, por su nombre, sirven para ver cómo funciona la hoja, pero no llegan al contraste mínimo de las WCAG (*Web Content Accessibility Guidelines*): el blanco sobre `red` da 4,0:1, y hacen falta 4,5:1. Estos otros sí llegan: blanco sobre `#b3261e` y, desactivado, `#595959` sobre `#ebebeb` ([UD2, apartado 15](../UD2-pyside6-y-qt-designer/apuntes.md#15-hojas-de-estilo-qss)).
 
 2. **En `ventana.py`**, importa `estilos` debajo de `import bd` y, en el `__init__`, después de crear los controles y antes de la distribución, pon a cada control su nombre de objeto y aplica la hoja a la ventana:
 
@@ -828,110 +831,6 @@ Con esto, TodoDI está terminado: compáralo con el [proyecto terminado](01-todo
 
 ---
 
-## Paso 6 · La inyección SQL, como experimento
-
-**Qué se consigue.** Ver qué pasa cuando el texto que escribe quien usa la aplicación se **pega** dentro de una consulta SQL: se estropea TodoDI a propósito, se prueba y se vuelve a dejar bien.
-
-**Lo que hay que saber.**
-
-- Desde el paso 3, `insertar_tarea` pasa el texto en un `?`. Con `?`, `sqlite3` manda el texto **aparte**, como un valor, y nunca lo trata como SQL. Si el texto se pega dentro de la consulta, quien escribe la tarea puede escribir SQL, y la base de datos lo ejecuta: es la **inyección SQL**, uno de los fallos de seguridad más conocidos y más graves. [UD2, apartado 16](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#16-la-inyección-sql).
-- En SQL, los textos van entre comillas simples: un apóstrofo en el texto **cierra el texto** antes de tiempo.
-- `;` termina una sentencia, y `--` empieza un **comentario**: lo que sigue se ignora.
-- **`executescript`** ejecuta todas las sentencias que haya en el texto, una detrás de otra; **`execute`**, solo una. `executescript` solo es seguro con un SQL fijo, escrito por el programa, nunca con texto que venga de quien usa la aplicación.
-
-**Qué hay que hacer.**
-
-1. **Haz una copia de la base de datos**, porque el experimento borra todas las tareas. Con la aplicación cerrada, en la terminal de VS Code, desde la carpeta del proyecto:
-
-   ```powershell
-   Copy-Item tareas.db tareas-copia.db
-   ```
-
-2. **La versión mal hecha.** En `bd.py`, sustituye `insertar_tarea` por esta versión, con una función nueva, `ejecutar_script`, encima:
-
-   ```python
-   def ejecutar_script(sql):
-       # MAL: executescript ejecuta todas las sentencias SQL que haya en el texto, una detrás de otra
-       conexion = sqlite3.connect(RUTA)
-       conexion.executescript(sql)
-       conexion.close()
-
-
-   def insertar_tarea(texto):
-       # MAL: el texto de la tarea se pega dentro del SQL, entre comillas simples
-       ejecutar_script("INSERT INTO tareas (texto) VALUES ('" + texto + "')")
-   ```
-
-   Hay **dos** errores, y hacen falta los dos para que el ataque funcione:
-
-   | Error | Qué hace |
-   |---|---|
-   | El texto se **pega** dentro del SQL con `+` | Lo que escribe quien usa la aplicación pasa a formar parte de la consulta |
-   | Se ejecuta con **`executescript`** | Ejecuta todas las sentencias que haya en el texto, separadas por `;` |
-
-3. **Prueba 1 · Un apóstrofo.** Ejecuta la aplicación, añade un par de tareas normales y después `Revisar l'agenda`. La tarea no se añade, el texto se queda en el campo y en la terminal aparece `sqlite3.OperationalError: near "agenda": syntax error`; la aplicación sigue abierta. Al pegar el texto, la consulta queda así:
-
-   ```sql
-   INSERT INTO tareas (texto) VALUES ('Revisar l'agenda')
-   ```
-
-   Para SQL, el texto es `'Revisar l'`, y después viene `agenda')`, que no significa nada: error de sintaxis.
-
-4. **Prueba 2 · Un texto que borra todas las tareas.** Borra el campo y añade `x'); DELETE FROM tareas; --`. La lista se queda **vacía**, y al cerrar y volver a abrir sigue vacía. La consulta queda así:
-
-   ```sql
-   INSERT INTO tareas (texto) VALUES ('x'); DELETE FROM tareas; --')
-   ```
-
-   | Trozo | Qué es para SQL |
-   |---|---|
-   | `INSERT INTO tareas (texto) VALUES ('x');` | Una sentencia completa: guarda la tarea `x`. El `'` y el `)` del texto cierran el valor y el paréntesis, y el `;` termina la sentencia |
-   | `DELETE FROM tareas;` | **Una sentencia nueva**, escrita por quien usa la aplicación: sin `WHERE`, borra todas las filas de la tabla |
-   | `--')` | Un comentario: el `')` que añadía el programa se ignora y no da error |
-
-   La tabla queda vacía, pero sigue existiendo: se pueden añadir tareas nuevas. Con `DROP TABLE tareas` en lugar del `DELETE`, el ataque borraría la tabla entera.
-
-5. **Vuelve a la versión buena.** En `bd.py`, borra `ejecutar_script` y deja `insertar_tarea` como estaba:
-
-   ```python
-   def insertar_tarea(texto):
-       # Guarda una tarea nueva; el texto va en el ?
-       ejecutar_sql("INSERT INTO tareas (texto) VALUES (?)", (texto,))
-   ```
-
-   Con la aplicación cerrada, recupera las tareas desde la copia (`-Force` sobrescribe `tareas.db` sin preguntar):
-
-   ```powershell
-   Copy-Item tareas-copia.db tareas.db -Force
-   ```
-
-6. Vuelve a ejecutar la aplicación y prueba los dos textos.
-
-Lo que pasa con cada texto, según cómo se haga la consulta:
-
-| Cómo se hace la consulta | `Revisar l'agenda` | `x'); DELETE FROM tareas; --` |
-|---|---|---|
-| Texto pegado, con `executescript` (la versión mal hecha) | Error de sintaxis | **Borra todas las tareas** |
-| Texto pegado, con `execute` | Error de sintaxis | Error: `You can only execute one statement at a time` |
-| Con `?` (la versión de TodoDI) | Se guarda tal cual | Se guarda tal cual |
-
-`execute` frena este ataque concreto, porque solo admite una sentencia, pero el apóstrofo sigue rompiendo la consulta y hay inyecciones que caben en una sola sentencia, por ejemplo cambiando la condición de un `WHERE` para que se cumpla siempre. La única forma segura es la de la tercera fila: **los datos siempre en `?`, nunca pegados en el SQL**.
-
-**Comprueba que…**
-
-- Con la versión mal hecha, `Revisar l'agenda` da el error de sintaxis en la terminal y `x'); DELETE FROM tareas; --` deja la lista vacía.
-- Con la versión buena, los dos textos se añaden como **tareas normales**, con su apóstrofo y su punto y coma, y las demás tareas siguen ahí.
-- Después de recuperar la copia, están las tareas que había antes del experimento.
-- `bd.py` vuelve a ser igual que al final del paso 4, sin `ejecutar_script`.
-
-**Si falla…**
-
-- La prueba 2 no borra nada y sale `You can only execute one statement at a time`: `insertar_tarea` llama a `ejecutar_sql` (que usa `execute`) en lugar de a `ejecutar_script`.
-- `Copy-Item` dice que el archivo está en uso: la aplicación sigue abierta y tiene `tareas.db` abierta. Se cierra la ventana y se repite.
-- La copia no existe: el punto 1 se hizo desde otra carpeta. `Copy-Item` trabaja en la carpeta en la que está la terminal, que tiene que ser `C:\dam\di\tododi`.
-
----
-
 ## Si algo falla
 
 | Qué pasa | Qué hacer |
@@ -948,7 +847,7 @@ Lo que pasa con cada texto, según cómo se haga la consulta:
 | La lista repite las tareas | Falta `clear()` al principio de `cargar_tareas` (paso 4) |
 | Se borran dos tareas con el mismo texto | El `DELETE` usa el texto en lugar del `id` (paso 4) |
 | Un color no se aplica | El `setObjectName` no coincide con la regla, o falta una llave o un `;` en la hoja (paso 5) |
-| Las tareas tienen un error con un apóstrofo | `insertar_tarea` sigue con la versión mal hecha del paso 6 |
+| Una tarea con un apóstrofo da un error de SQL | El texto se pega dentro de la consulta: va en un `?` (paso 3 y [A23, paso 5](../UD2-pyside6-y-qt-designer/actividades/A23-sqlite-desde-python.md#paso-5--la-inyección-sql)) |
 
 ---
 
@@ -962,10 +861,10 @@ Con el proyecto terminado, se comprueba:
 | La ventana se titula «TodoDI» y tiene, de arriba abajo, el campo, «Añadir tarea», la lista y «Eliminar tarea» (pasos 1, 2 y 4) |  |
 | Una tarea escrita se añade al final de la lista y el campo se vacía; una vacía o con solo espacios, no (paso 2) |  |
 | Las tareas siguen ahí al cerrar y volver a abrir, en el mismo orden (paso 3) |  |
-| `ventana.py` no tiene SQL: todo está en `bd.py`, y los datos van en `?` (pasos 3 y 6) |  |
+| `ventana.py` no tiene SQL: todo está en `bd.py`, y los datos van en `?` (paso 3) |  |
 | «Eliminar tarea» solo está activado con una tarea elegida, y borra solo esa, también si hay otra con el mismo texto (paso 4) |  |
 | Los colores son los de la tabla del paso 5, y el botón desactivado se ve rojo claro (paso 5) |  |
-| `Revisar l'agenda` y `x'); DELETE FROM tareas; --` se guardan como tareas normales (paso 6) |  |
+| `Revisar l'agenda` y `x'); DELETE FROM tareas; --` se guardan como tareas normales (paso 3) |  |
 
 ---
 
@@ -978,7 +877,7 @@ Un cambio pequeño en el proyecto terminado, para comprobar que se han entendido
 1. Que el campo, mientras está vacío, muestre en gris el texto de ejemplo **«Escribe una tarea»**.
 2. Que, al pulsar **Intro** en el campo, la tarea se añada igual que con el botón.
 
-**Pista.** Un texto de ejemplo es la propiedad `placeholderText` del campo, que se pone con su método `set…` ([UD2, apartado 3](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts)). Al pulsar Intro, un `QLineEdit` emite la señal `returnPressed`. ¿Con qué método se conecta, si tiene que hacer lo mismo que el botón? No hace falta ningún método nuevo.
+**Pista.** Un texto de ejemplo es la propiedad `placeholderText` del campo, que se pone con su método `set…` ([UD2, apartado 3](../UD2-pyside6-y-qt-designer/apuntes.md#3-controles-propiedades-y-layouts)). Al pulsar Intro, un `QLineEdit` emite la señal `returnPressed`. ¿Con qué método se conecta, si tiene que hacer lo mismo que el botón? No hace falta ningún método nuevo.
 
 **Debe pasar:** al abrir, el campo vacío muestra «Escribe una tarea» en gris; al escribir, desaparece. Al escribir `Comprar pan` y pulsar Intro, la tarea aparece al final de la lista, se guarda y el campo se vacía. Con el campo vacío, Intro no añade nada.
 
@@ -997,7 +896,7 @@ Y junto a las otras señales, debajo de la conexión de `boton_anadir`:
         self.campo.returnPressed.connect(self.anadir_tarea)
 ```
 
-- Una señal se conecta con el slot que haga falta, y varias señales pueden ir al mismo slot: el botón y la tecla Intro ejecutan el mismo `anadir_tarea`, así que hacen exactamente lo mismo, también no añadir nada con el campo vacío ([UD2, apartado 4](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#4-señales-y-slots)).
+- Una señal se conecta con el slot que haga falta, y varias señales pueden ir al mismo slot: el botón y la tecla Intro ejecutan el mismo `anadir_tarea`, así que hacen exactamente lo mismo, también no añadir nada con el campo vacío ([UD2, apartado 4](../UD2-pyside6-y-qt-designer/apuntes.md#4-señales-y-slots)).
 - El texto de ejemplo no es el texto del campo: `self.campo.text()` sigue devolviendo `""` mientras se ve «Escribe una tarea».
 
 </details>
@@ -1042,7 +941,7 @@ Y en `cargar_tareas`, después del `for`:
         self.etiqueta_total.setText(f"Tareas: {self.lista.count()}")
 ```
 
-- Va en `cargar_tareas` porque por ahí pasan el `__init__`, `anadir_tarea` y `eliminar_tarea`: un solo sitio y siempre al día. Por eso se recarga la lista después de cada cambio ([UD2, apartado 12](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#12-las-filas-de-una-lista-roles-y-casillas)).
+- Va en `cargar_tareas` porque por ahí pasan el `__init__`, `anadir_tarea` y `eliminar_tarea`: un solo sitio y siempre al día. Por eso se recarga la lista después de cada cambio ([UD2, apartado 12](../UD2-pyside6-y-qt-designer/apuntes.md#12-las-filas-de-una-lista-roles-y-casillas)).
 - La etiqueta tiene que existir antes de la primera llamada a `cargar_tareas`, al final del `__init__`; si se crea después, da `AttributeError`.
 
 </details>
@@ -1051,7 +950,7 @@ Y en `cargar_tareas`, después del `for`:
 
 Añade un botón **«Eliminar todas»**, debajo de «Eliminar tarea», que borra todas las tareas de la lista y de la base de datos. Solo está activado si la lista tiene alguna tarea.
 
-**Pista.** En `bd.py`, una función nueva, `eliminar_todas()`, con un `DELETE` sin `WHERE` (el del paso 6, pero bien hecho: es un SQL fijo, sin texto de nadie). En `ventana.py`, el botón, su conexión con un método nuevo de la ventana y, en `cargar_tareas`, su `setEnabled` según `self.lista.count()`.
+**Pista.** En `bd.py`, una función nueva, `eliminar_todas()`, con un `DELETE` sin `WHERE`, que borra todas las filas. En `ventana.py`, el botón, su conexión con un método nuevo de la ventana y, en `cargar_tareas`, su `setEnabled` según `self.lista.count()`.
 
 **Debe pasar:** con tareas en la lista, el botón está activado; al pulsarlo, la lista se queda vacía y el botón se desactiva. Al cerrar y volver a abrir, sigue vacía y el botón sigue desactivado. Al añadir una tarea, se vuelve a activar.
 
@@ -1106,7 +1005,7 @@ Y un método nuevo en la clase:
 
 ## Para ampliar
 
-- **Confirmar antes de borrar.** Con `QMessageBox.question`, «Eliminar tarea» y «Eliminar todas» pueden preguntar antes de hacerlo, con «No» como botón por defecto: [UD2, apartado 13](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#13-diálogos-estándar-confirmar-y-pedir-un-texto).
-- **La base de datos siempre junto al código.** Con `RUTA = Path(__file__).with_name("tareas.db")`, `tareas.db` se encuentra aunque la aplicación se lance desde otra carpeta, y con `try` / `finally` la conexión se cierra aunque la consulta falle: [UD2, apartado 11](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
-- **Las capas de una aplicación.** TodoDI ya separa la presentación (`ventana.py`, `estilos.py`) de los datos (`bd.py`); cómo se lee una aplicación por capas, siguiendo sus `import`: [UD2, apartado 17](../1a-evaluacion/UD2-pyside6-y-qt-designer/apuntes.md#17-una-aplicación-por-capas-quién-importa-a-quién-y-la-interfaz-de-un-módulo).
-- **Una lista con tabla, búsqueda y orden.** La actividad [A27 · Model/View](../1a-evaluacion/UD2-pyside6-y-qt-designer/actividades/A27-model-view.md) muestra los datos en una tabla con un modelo, y permite buscar y ordenar.
+- **Confirmar antes de borrar.** Con `QMessageBox.question`, «Eliminar tarea» y «Eliminar todas» pueden preguntar antes de hacerlo, con «No» como botón por defecto: [UD2, apartado 13](../UD2-pyside6-y-qt-designer/apuntes.md#13-diálogos-estándar-confirmar-y-pedir-un-texto).
+- **La base de datos siempre junto al código.** Con `RUTA = Path(__file__).with_name("tareas.db")`, `tareas.db` se encuentra aunque la aplicación se lance desde otra carpeta, y con `try` / `finally` la conexión se cierra aunque la consulta falle: [UD2, apartado 11](../UD2-pyside6-y-qt-designer/apuntes.md#11-sqlite-desde-python-ruta-conexión-y-tuplas).
+- **Las capas de una aplicación.** TodoDI ya separa la presentación (`ventana.py`, `estilos.py`) de los datos (`bd.py`); cómo se lee una aplicación por capas, siguiendo sus `import`: [UD2, apartado 17](../UD2-pyside6-y-qt-designer/apuntes.md#17-una-aplicación-por-capas-quién-importa-a-quién-y-la-interfaz-de-un-módulo).
+- **Una lista con tabla, búsqueda y orden.** La actividad [A27 · Model/View](../UD2-pyside6-y-qt-designer/actividades/A27-model-view.md) muestra los datos en una tabla con un modelo, y permite buscar y ordenar.

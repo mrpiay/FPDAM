@@ -2,7 +2,7 @@
 
 Las salidas son las reales: las que dan `python -m pytest -v` y `python main.py` al ejecutarlos, con el entorno de cada proyecto, en una copia recién hecha de la semana de valora o del proyecto terminado de la actividad que dice la pregunta, y con el cambio que pide.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### A31 · El `CampoContador` y el `Interruptor`
 

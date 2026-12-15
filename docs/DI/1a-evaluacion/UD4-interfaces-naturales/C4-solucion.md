@@ -2,7 +2,7 @@
 
 Las salidas son las reales: las que dan Python y pytest al ejecutar cada cambio sobre una copia del programa terminado de cada actividad o de `pasos\semanaNN\` de valora, sin cámara ni micrófono. Los tiempos de pytest (`in 2.13s`) cambian de un equipo a otro y de una vez a otra.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

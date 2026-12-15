@@ -2,7 +2,7 @@
 
 Los errores y avisos de compilación son los reales: los que da Gradle al compilar cada cambio sobre una copia del proyecto terminado de cada actividad o de `valora-pasos\semanaNN\` de valora (en la ventana **Build** salen con la ruta de la copia). Lo que pasa en el emulador se explica con lo que dicen las actividades, sus «Más práctica» y la guía de valora.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

@@ -28,9 +28,9 @@ hide:
 
     Todo lo práctico, paso a paso y con su comprobación en cada paso. Axy es la actividad nº y de la unidad x.
 
--   :material-puzzle:{ .lg .middle } **Proyectos**
+-   :material-puzzle:{ .lg .middle } **Proyecto guiado**
 
-    Antes de cada examen parcial, una actividad más completa que junta sus unidades.
+    Uno por evaluación, **valora**: se presenta en la semana 1 y crece semana a semana con lo visto.
 
 -   :material-book-open-variant:{ .lg .middle } **Apuntes**
 
@@ -54,7 +54,7 @@ hide:
 
     [:octicons-arrow-right-24: Entrar en el módulo](SI/index.md)
 
--   :material-language-java:{ .lg .middle } **PROG · Programación**
+-   :material-language-java:{ .lg .middle } **PROG · "CSV notas"**
 
     ---
 
@@ -72,7 +72,7 @@ hide:
 
 <div class="grid cards" markdown>
 
--   :material-application-outline:{ .lg .middle } **DI · Desarrollo de interfaces**
+-   :material-application-outline:{ .lg .middle } **DI · "TodoDI"**
 
     ---
 
@@ -80,7 +80,7 @@ hide:
 
     [:octicons-arrow-right-24: Entrar en el módulo](DI/index.md)
 
--   :material-cellphone:{ .lg .middle } **PMDM · Programación multimedia y dispositivos móviles**
+-   :material-cellphone:{ .lg .middle } **PMDM · "ValoraDart: las valoraciones publicadas, en la consola y en Dart"**
 
     ---
 

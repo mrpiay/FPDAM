@@ -1,4 +1,4 @@
-# PROG · Proyecto · valora
+# PROG · Proyecto guiado · valora
 
 **Para descargar:**
 

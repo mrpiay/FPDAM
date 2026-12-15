@@ -1,4 +1,4 @@
-# SI · Proyecto · valora
+# SI · Proyecto guiado · valora
 
 **Para descargar:**
 

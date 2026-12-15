@@ -2,7 +2,7 @@
 
 Las salidas son las reales: las de valora en una copia de la semana 6, con el cambio que pide la pregunta. Los contrastes son los que da el comprobador de WebAIM, que usa la fórmula de las WCAG (*Web Content Accessibility Guidelines*).
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

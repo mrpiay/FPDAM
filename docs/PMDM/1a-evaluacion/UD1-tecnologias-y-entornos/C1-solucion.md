@@ -2,7 +2,7 @@
 
 Los errores de compilación y los avisos de Lint son los reales: los que da Gradle al compilar y al revisar el código, en una copia del proyecto terminado de la actividad o de la semana de valora que dice la pregunta, con el cambio que pide; la ruta de cada error es la de la copia en `C:\dam\pmdm\c1`. Lo que se ve en el emulador es lo que dicen los «Comprueba que…» de las actividades y de la guía de valora.
 
-## Cuestiones sobre los proyectos
+## Cuestiones sobre las actividades y el proyecto
 
 ### Las actividades
 

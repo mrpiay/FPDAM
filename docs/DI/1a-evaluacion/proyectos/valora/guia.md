@@ -1,4 +1,4 @@
-# DI · Proyecto · valora
+# DI · Proyecto guiado · valora
 
 **Para descargar:**
 
