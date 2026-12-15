@@ -23,18 +23,23 @@ Hay tres tipos de contenido:
 
 **Compara: los factores de forma de placa más usados**
 
-| Factor de forma | Medidas | Uso |
-|---|---|---|
-| E-ATX | 30,5 × 33 cm | Servidores y equipos de alto rendimiento |
-| ATX | 30,5 × 24,4 cm | El más usado en sobremesa |
-| Micro-ATX | 24,4 × 24,4 cm | Compatible con cajas y fuentes ATX, con menos ranuras |
-| Mini-ITX | 17 × 17 cm | Equipos pequeños |
+| Factor de forma | Medidas | Uso | Dónde se suele ver |
+|---|---|---|---|
+| E-ATX | 30,5 × 33 cm | Servidores y equipos de alto rendimiento | Una estación de trabajo para 3D o edición de vídeo, o un servidor en torre |
+| ATX | 30,5 × 24,4 cm | El más usado en sobremesa | Un PC para jugar, en una semitorre, con una gráfica grande y sitio para ampliar |
+| Micro-ATX | 24,4 × 24,4 cm | Compatible con cajas y fuentes ATX, con menos ranuras | El ordenador de una oficina o de un aula, en una minitorre |
+| Mini-ITX | 17 × 17 cm | Equipos pequeños | Un PC de salón conectado a la tele, un NAS casero o la caja de una tienda (TPV) |
+| Nano-ITX | 12 × 12 cm | Equipos integrados | El quiosco de pedidos de un restaurante de comida rápida, o una pantalla de publicidad |
+| Pico-ITX | 10 × 7,2 cm | Equipos integrados muy pequeños | Dentro de una máquina: de venta automática, industrial o en un vehículo |
+| Propio del fabricante | Cada uno, las suyas | Equipos que no siguen un estándar | Un portátil, un mini-PC, un *all in one* o una consola |
 
 ![Cinco placas base a la misma escala, de mayor a menor: ATX, Micro-ATX, Mini-ITX, Nano-ITX y Pico-ITX, junto a una pluma](img/factores-de-forma.jpg)
 
 *Los factores de forma, a la misma escala. Las placas de la foto son antiguas, pero las medidas no han cambiado. Foto: [VIA Gallery](https://commons.wikimedia.org/wiki/File:VIA_Mini-ITX_Form_Factor_Comparison.jpg), CC BY 2.0.*
 
 Una placa más pequeña entra en una caja más grande, porque comparten la posición de varios tornillos: una Mini-ITX se puede montar en una caja ATX. Al revés, no.
+
+**Cómo se elige:** se empieza por el equipo que se quiere, no por la placa. Si hace falta una gráfica grande y sitio para ampliar, ATX; si es un ordenador normal y barato, Micro-ATX; si tiene que ocupar poco, Mini-ITX, con una sola ranura de expansión y, casi siempre, dos de memoria.
 
 **Compara: los conectores de la fuente**
 
