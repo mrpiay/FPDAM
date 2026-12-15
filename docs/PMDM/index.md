@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# PMDM · "ValoraDart: las valoraciones publicadas, en la consola y en Dart"
+# PMDM · Programación multimedia y dispositivos móviles
 
 2º DAM. Cada evaluación tiene su [plan semanal](1a-evaluacion/README.md), y cada unidad, sus actividades, sus apuntes y su cuestionario.
 

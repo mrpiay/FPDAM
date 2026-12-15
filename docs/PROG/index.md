@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# PROG · "CSV notas"
+# PROG · Programación
 
 1º DAM. Cada evaluación tiene su [plan semanal](1a-evaluacion/README.md), y cada unidad, sus actividades, sus apuntes y su cuestionario.
 

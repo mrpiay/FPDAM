@@ -54,7 +54,7 @@ hide:
 
     [:octicons-arrow-right-24: Entrar en el módulo](SI/index.md)
 
--   :material-language-java:{ .lg .middle } **PROG · "CSV notas"**
+-   :material-language-java:{ .lg .middle } **PROG · Programación**
 
     ---
 
@@ -72,7 +72,7 @@ hide:
 
 <div class="grid cards" markdown>
 
--   :material-application-outline:{ .lg .middle } **DI · "TodoDI"**
+-   :material-application-outline:{ .lg .middle } **DI · Desarrollo de interfaces**
 
     ---
 
@@ -80,7 +80,7 @@ hide:
 
     [:octicons-arrow-right-24: Entrar en el módulo](DI/index.md)
 
--   :material-cellphone:{ .lg .middle } **PMDM · "ValoraDart: las valoraciones publicadas, en la consola y en Dart"**
+-   :material-cellphone:{ .lg .middle } **PMDM · Programación multimedia y dispositivos móviles**
 
     ---
 

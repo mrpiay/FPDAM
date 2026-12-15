@@ -6,17 +6,17 @@ var FP_CURSOS = {
   },
   {
    "ruta": "PROG/",
-   "nombre": "PROG · \"CSV notas\""
+   "nombre": "PROG · Programación"
   }
  ],
  "2º DAM": [
   {
    "ruta": "DI/",
-   "nombre": "DI · \"TodoDI\""
+   "nombre": "DI · Desarrollo de interfaces"
   },
   {
    "ruta": "PMDM/",
-   "nombre": "PMDM · \"ValoraDart: las valoraciones publicadas, en la consola y en Dart\""
+   "nombre": "PMDM · Programación multimedia y dispositivos móviles"
   }
  ]
 };

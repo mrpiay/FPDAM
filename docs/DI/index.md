@@ -4,7 +4,7 @@ hide:
   - toc
 ---
 
-# DI · "TodoDI"
+# DI · Desarrollo de interfaces
 
 2º DAM. Cada evaluación tiene su [plan semanal](1a-evaluacion/README.md), y cada unidad, sus actividades, sus apuntes y su cuestionario.
 
